@@ -30,14 +30,14 @@ The TCon 3 implementation now uses:
 
 ## Second concrete feature: Webbed
 
-The original source is `tools/modifiers/ModWebbed.java`, registered in `tools/TinkerModifiers.java`. It applies Slowness II for 20 ticks per modifier level, up to level 3, and is free (no modifier slot).
+The original source is `tools/modifiers/ModWebbed.java`, registered in `tools/TinkerModifiers.java`. It applies Slowness II for 20 ticks per modifier level, up to level 3. Each application consumes one modifier slot.
 
 TinkPort ports it through `WebbedModifier`:
 
 - `MeleeHitModifierHook` handles player melee hits.
 - `MonsterMeleeHitModifierHook.RedirectAfter` handles monster attacks without introducing the modern fully-charged condition used by TCon 3's generic mob-effect module.
 - `ProjectileHitModifierHook` handles projectile hits.
-- Its recipe consumes one cobweb, caps at three levels, and specifies no slot cost.
+- Its recipe consumes one cobweb per application, caps at three levels, and allocates one upgrade slot per application.
 
 Build/package verification passed for commit `2be7df5c41d11d28d5950c1f48db6ece3c312df3` (workflow run [51308500465](https://github.com/pashalle/tinkport/actions/runs/51308500465)). In-game behaviour remains unverified.
 
@@ -45,7 +45,7 @@ Build/package verification passed for commit `2be7df5c41d11d28d5950c1f48db6ece3c
 
 The original implementation is `tools/modifiers/ModMendingMoss.java`; the conversion is in `tools/ToolEvents.java`; items are registered in `shared/TinkerCommons.java`.
 
-- Free modifier, maximum level 3.
+- Maximum level 3; each application consumes one upgrade slot because its original `ModifierTrait` uses `freeModifier`.
 - XP storage capacity: 100 / 300 / 900 at levels 1 / 2 / 3.
 - XP pickup stores from main hand, then offhand.
 - While held in a player hotbar/offhand (or a non-player's hand), each 150-tick delay consumes 1 stored XP if damaged and unbroken.
@@ -88,6 +88,10 @@ TCon 3's existing `tconstruct:shulking` is a defense-slot armor modifier for cro
 The new recipe uses the TCon 3 incremental modifier serializer, one popped chorus fruit per progress, a maximum of one level, and one upgrade slot. The hit hook reads the incremental amount with a fallback of 50 for a completed level, reproducing the old duration formula. Player melee, monster melee, and projectile hits are covered by TCon 3 hooks.
 
 The first CI result for this implementation is pending; runtime verification has not been performed.
+
+## Modifier-slot semantics correction
+
+The old name `ModifierAspect.freeModifier` is misleading: its `FreeModifierAspect` requires at least one available free modifier slot, subtracts that slot, and increments used modifier count. Consequently, `ModWebbed` and `ModMendingMoss` each consume one slot per applied level. Their TinkPort recipes now explicitly allocate `upgrades: 1`. This does **not** apply to Fortify or Embossment, whose old aspects did not consume a modifier slot.
 
 ## Source areas to audit
 

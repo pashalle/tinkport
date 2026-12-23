@@ -35,3 +35,15 @@ TCon 2 additionally hooked `LivingDeathEvent` for the case where `keepInventory`
 ## Shulking name conflict
 
 TCon 3's `tconstruct:shulking` is a defense-slot armor modifier: it grants damage protection while crouching and reduces attack damage while crouching. TCon 2's `ModShulking` was instead an offensive hit effect applying Levitation I. TinkPort does not replace the TCon 3 modifier; the old effect is registered separately as `tinkport:legacy_shulking`. It uses the legacy 50-popped-chorus-fruit incremental recipe, one upgrade slot, and the old `progress / 2 + 10` tick duration.
+
+
+## Legacy modifier-slot accounting
+
+TCon 2's `ModifierAspect.freeModifier` is an aspect that consumes an available free modifier slot; it does not make a modifier slotless. The source `ModifierTrait` constructor adds this aspect whenever `countPerLevel == 0`. Therefore:
+
+- Webbed (`maxLevel=3,countPerLevel=0`): one slot per applied level.
+- Mending Moss (`maxLevel=3,countPerLevel=0`): one slot per applied level.
+- Shulking (`maxLevel=1,countPerLevel=50`): its `MultiAspect` consumes one slot when the 50-item threshold is reached.
+- Fortify and Embossment use no `freeModifier` aspect and remain slotless.
+
+The Webbed and Mending Moss TinkPort recipes declare one `upgrades` slot for each application, correcting the initial slotless recipe declarations.
