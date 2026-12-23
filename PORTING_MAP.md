@@ -116,3 +116,6 @@ The old name `ModifierAspect.freeModifier` is misleading: its `FreeModifierAspec
 - **Compatibility-verified:** tested against relevant TCon features and addons.
 
 The project should not mark a feature complete until its applicable status and test evidence are recorded.
+
+
+> **Full source coverage:** the exhaustive 1.12 file-level inventory is maintained in [PORT_INVENTORY_1_12.md](PORT_INVENTORY_1_12.md). It covers all 643 Java files and 2,270 resource/asset files from the pinned legacy source tree. This document is the coverage checklist; similarly named TCon 3 features are not considered parity until their behavior is compared with the 1.12 implementation.

@@ -150,3 +150,6 @@ Build/package verification is pending for the first implementation. Runtime beha
 - **Compatibility-verified**: checked against the relevant TCon 3 mechanics and addon interactions.
 
 A feature is not complete until the statuses required by its behaviour are evidenced. A successful Java compile does not prove in-game behaviour.
+
+
+> **Full source coverage:** the exhaustive 1.12 file-level inventory is maintained in [PORT_INVENTORY_1_12.md](PORT_INVENTORY_1_12.md). It covers all 643 Java files and 2,270 resource/asset files from the pinned legacy source tree. This document is the coverage checklist; similarly named TCon 3 features are not considered parity until their behavior is compared with the 1.12 implementation.
