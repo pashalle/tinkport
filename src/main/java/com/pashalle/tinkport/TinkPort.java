@@ -1,14 +1,17 @@
 package com.pashalle.tinkport;
 
+import com.pashalle.tinkport.event.MendingMossEvents;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
  * Standalone legacy-feature addon for Tinkers' Construct 3.
  *
- * Keep TCon's own registries and mechanics authoritative; this mod supplies
- * compatibility implementations and restored legacy features.
+ * TCon remains the source of truth for tool, material, and modifier internals.
  */
 @Mod(TinkPort.MOD_ID)
 public final class TinkPort {
@@ -16,6 +19,12 @@ public final class TinkPort {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public TinkPort() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        TinkPortModifiers.register(modEventBus);
+        TinkPortItems.register(modEventBus);
+        TinkPortRecipes.register(modEventBus);
+
+        MinecraftForge.EVENT_BUS.register(new MendingMossEvents());
         LOGGER.info("TinkPort initialized");
     }
 }
