@@ -38,7 +38,7 @@ public final class FortifyModifier extends Modifier implements ToolStatsModifier
         }
 
         MaterialRegistry.getInstance()
-                .getMaterialStats(material, HeadMaterialStats.ID)
+                .<HeadMaterialStats>getMaterialStats(material, HeadMaterialStats.ID)
                 .ifPresent(stats -> ToolStats.HARVEST_TIER.update(builder, stats.tier()));
     }
 }
