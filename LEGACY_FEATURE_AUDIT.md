@@ -14,6 +14,7 @@ The audit compares the actual source trees, not only public wiki feature lists. 
 | Tool-part embossment | `tools/modifiers/ModExtraTrait.java`, `ModExtraTraitDisplay.java`, `library/tinkering/PartMaterialType.java`, `library/utils/ToolBuilder.java` | `IToolPart`, `MaterialRegistry`, `ModifierTraitHook`, `ValidateModifierHook`, `ToolStack`, `ITinkerStationRecipe` | Implemented and build-verified; runtime and parity audit pending |
 | Webbed | `tools/modifiers/ModWebbed.java`, `tools/TinkerModifiers.java` | `MeleeHitModifierHook`, `MonsterMeleeHitModifierHook`, `ProjectileHitModifierHook`, static modifier registration | Implemented and build-verified; runtime parity pending |
 | Mending Moss | `tools/modifiers/ModMendingMoss.java`, `tools/ToolEvents.java`, `shared/TinkerCommons.java` | persistent `ToolStack` data, `PlayerXpEvent.PickupXp`, `LivingTickEvent`, `ToolDamageUtil`, interaction event | Implemented and build-verified; XP-orb and repair timing runtime parity pending |
+| Fortify | `tools/modifiers/ModFortify.java`, `tools/common/item/SharpeningKit.java`, `tools/TinkerModifiers.java` | `ToolStatsModifierHook`, `HeadMaterialStats`, `ToolStats.HARVEST_TIER`, material-bearing TCon 3 Repair Kit, custom Tinker Station recipe | Implemented and build-verified; modern max-tier merge differs from legacy overwrite and runtime parity pending |
 | Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Audit required |
 | Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Audit required |
 | Modifiers and slots | `library/modifiers`, `tools/modifiers`, modifier aspects | `Modifier`, `ModifierManager`, modifier modules, slot and validation hooks | Audit required |
@@ -75,12 +76,28 @@ TinkPort ports these systems using `ToolStack` persistent data, `PlayerXpEvent.P
 
 The modifier tooltip shows the XP currently stored on the tool. GitHub Actions compiled and packaged this implementation at commit `a9cd57dcf218b8ab2ea597ab8dfd89c8074228ab` (workflow run [51310165625](https://github.com/pashalle/tinkport/actions/runs/51310165625)). In-game behaviour and save/reload parity remain unverified.
 
+## Fortify: source behaviour traced
+
+The original implementation is `tools/modifiers/ModFortify.java`, with `tools/common/item/SharpeningKit.java` and registration in `tools/TinkerModifiers.java`.
+
+- A Fortify variant was generated for each material with `HEAD` stats.
+- The old recipe matched that material's Sharpening Kit plus one flint.
+- It was harvest-tool-only and stored its own material-specific modifier ID.
+- Applying it wrote the selected material's `HeadMaterialStats.harvestLevel` to the tool.
+- When a new material-specific Fortify was applied, earlier Fortify variants were removed; the most recently selected material controlled the resulting harvest level.
+
+TCon 3 no longer has a Sharpening Kit. TinkPort uses its material-bearing `tconstruct:repair_kit` counterpart, requiring the encoded material to have `HeadMaterialStats`, plus flint. A single wrapper modifier stores the chosen material ID in persistent tool data and contributes that material's tier through `ToolStatsModifierHook` and `ToolStats.HARVEST_TIER`. Reapplying with another kit replaces the stored material selection instead of stacking another Fortify entry.
+
+**Known semantic difference:** TCon 3's `ToolTierStat.update` merges tiers by maximum. It can raise a tool's harvest tier but cannot lower a higher tier already supplied by the tool's base materials or other modifiers. The old implementation assigned the selected Fortify tier directly. This difference is intentional and documented rather than hidden.
+
+GitHub Actions compiled and packaged Fortify at commit `fc27cf41b1041a36acb207d451ab77d51106b358` (workflow run [51312673244](https://github.com/pashalle/tinkport/actions/runs/51312673244)). In-game recipe behaviour, repair-kit material compatibility, and harvest-tier result parity remain unverified.
+
 ### Known parity gaps
 
 - TCon 2 exposed reciprocal modifier/trait/enchantment compatibility methods. TCon 3 does not expose the same pairwise API. TinkPort has added tag-based compatibility hooks, but the tags are intentionally empty until the relevant old trait/modifier implementations are audited and mapped. Do not treat compatibility parity as complete.
 - TCon 2 `PartMaterialType` could collect traits from multiple stat categories for some components (for example, bow-related categories). TCon 3's `IToolPart#getStatType()` exposes a specific stat type. The current implementation uses that TCon 3 stat type; multi-stat legacy cases need separate review.
 - The recipe has no dedicated JEI display implementation yet.
-- GitHub Actions has compiled and packaged the embossment, Webbed, and Mending Moss implementations, but no client/server runtime test has yet verified their recipes, trait rebuild, hit callback, XP-orb replacement, repair timing, tooltip, or save/reload behaviour in-game.
+- GitHub Actions has compiled and packaged the embossment, Webbed, Mending Moss, and Fortify implementations, but no client/server runtime test has yet verified their recipes, trait rebuild, hit callback, XP-orb replacement, repair timing, Fortify tier result, tooltip, or save/reload behaviour in-game.
 
 ## Evidence and status rules
 
