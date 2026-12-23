@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "minecraft:cobweb"
+    }
+  ],
+  "level": {
+    "max": 3
+  },
+  "result": "tinkport:webbed",
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}
