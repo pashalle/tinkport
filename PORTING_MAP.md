@@ -28,6 +28,19 @@ The TCon 3 implementation now uses:
 
 <badge>Build-verified</badge> Code is committed and GitHub Actions compiled and packaged it successfully at commit `49243a94b7693dad091f4b89d09bed7abe66467d` (workflow run [51306860326](https://github.com/pashalle/tinkport/actions/runs/51306860326)). Runtime, JEI display, multi-stat legacy part cases, and complete old-style compatibility parity are still pending. See [COMPATIBILITY.md](COMPATIBILITY.md) and [LEGACY_FEATURE_AUDIT.md](LEGACY_FEATURE_AUDIT.md).
 
+## Second concrete feature: Webbed
+
+The original source is `tools/modifiers/ModWebbed.java`, registered in `tools/TinkerModifiers.java`. It applies Slowness II for 20 ticks per modifier level, up to level 3, and is free (no modifier slot).
+
+TinkPort ports it through `WebbedModifier`:
+
+- `MeleeHitModifierHook` handles player melee hits.
+- `MonsterMeleeHitModifierHook.RedirectAfter` handles monster attacks without introducing the modern fully-charged condition used by TCon 3's generic mob-effect module.
+- `ProjectileHitModifierHook` handles projectile hits.
+- Its recipe consumes one cobweb, caps at three levels, and specifies no slot cost.
+
+Build/package verification passed for commit `2be7df5c41d11d28d5950c1f48db6ece3c312df3` (workflow run [51308500465](https://github.com/pashalle/tinkport/actions/runs/51308500465)). In-game behaviour remains unverified.
+
 ## Source areas to audit
 
 | TCon 2 source area | Porting work |
