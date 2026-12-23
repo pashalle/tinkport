@@ -1,0 +1,56 @@
+# Tinkers' Construct 2 → Tinkers' Construct 3 Port Audit
+
+## Source pins
+
+- TCon 2: `SlimeKnights/TinkersConstruct`, branch `1.12`, commit `c01173c0408352c50a2e8c5017552323ce42f5b4`.
+- TCon 3: `SlimeKnights/TinkersConstruct`, branch `1.20.1`, commit `3975c82d58b343fbc87e53919b211fb04ae42751`.
+
+The audit compares the actual source trees, not only public wiki feature lists. The 1.12 branch contains 643 Java source files; the pinned 1.20.1 branch contains 1,938. A simple filename comparison finds many renamed or relocated classes, so a filename missing from the new branch is **not** by itself evidence that its behaviour was removed.
+
+## Porting priorities
+
+| Area | TCon 2 source area | TCon 3 integration surface | Current status |
+|---|---|---|---|
+| Tool-part embossment | `tools/modifiers/ModExtraTrait.java`, `ModExtraTraitDisplay.java`, `library/tinkering/PartMaterialType.java`, `library/utils/ToolBuilder.java` | `IToolPart`, `MaterialRegistry`, `ModifierTraitHook`, `ValidateModifierHook`, `ToolStack`, `ITinkerStationRecipe` | Initial implementation committed; build verified; runtime and parity audit pending |
+| Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Audit required |
+| Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Audit required |
+| Modifiers and slots | `library/modifiers`, `tools/modifiers`, modifier aspects | `Modifier`, `ModifierManager`, modifier modules, slot and validation hooks | Audit required |
+| Tool parts and tool definitions | `library/tools`, `tools/TinkerTools.java` | tool definitions, part items, stat modules, `ToolStack` | Audit required |
+| Tool progression | tool XP/level and modifier-slot logic across tools and modifiers | tool modifiers, slot modules, tool data | Audit required |
+| Workstations and recipes | `tools/common/inventory`, `tools/common/block`, recipe match classes | TCon recipe serializers and recipe types; Tinker Station and Modifier Worktable APIs | Embossment uses Tinker Station; remaining recipes need audit |
+| Smeltery and fluids | `smeltery`, `library/smeltery` | current fluid, melting, casting, alloying, and tank APIs | Audit required |
+| World generation | `world` | current world-generation and biome/structure systems | Audit required |
+| Gadgets and supporting blocks | `gadgets` | blocks, block entities, item capabilities, interactions | Audit required |
+| Book, JEI, and integrations | `library/book`, `plugin` | current book, JEI, and integration APIs | Audit required |
+| Rendering and assets | `resources/assets`, `resources/data` | resource-pack models, textures, materials, modifier sprites, data files | Audit required |
+
+## Embossment: source behaviour traced
+
+The old implementation was more than a recipe that writes material traits into tool NBT:
+
+1. `TinkerModifiers.registerExtraTraitModifiers()` generated an extra-trait wrapper for a material/trait set and associated it with compatible tool cores and parts.
+2. `ModExtraTrait.addCombination()` matched a material-bearing tool part plus green, blue, and magma slime crystals and a gold block.
+3. `ModExtraTrait.canApplyTogether()` checked every wrapped trait against existing modifiers and enchantments in both directions.
+4. `ExtraTraitAspect` prevented a second embossment, irrespective of which material was selected.
+5. `applyEffect()` called `ToolBuilder.addTrait()` for every wrapped trait.
+6. `ToolBuilder.addTrait()` did not increase an already-present trait's level; it only created a trait entry when that trait was absent.
+
+The TinkPort implementation uses one TCon 3 wrapper modifier, stores the selected material ID and part-stat ID in persistent tool data, and rebuilds the wrapped traits using TCon 3's trait hook. Its builder check avoids increasing the level of a trait already present on the tool.
+
+### Known parity gaps
+
+- TCon 2 exposed reciprocal modifier/trait/enchantment compatibility methods. TCon 3 does not expose the same pairwise API. TinkPort has added tag-based compatibility hooks, but the tags are intentionally empty until the relevant old trait/modifier implementations are audited and mapped. Do not treat compatibility parity as complete.
+- TCon 2 `PartMaterialType` could collect traits from multiple stat categories for some components (for example, bow-related categories). TCon 3's `IToolPart#getStatType()` exposes a specific stat type. The current implementation uses that TCon 3 stat type; multi-stat legacy cases need separate review.
+- The recipe has no dedicated JEI display implementation yet.
+- GitHub Actions has compiled and packaged the addon, but no client/server runtime test has yet verified the recipe, trait rebuild, tooltip, or save/reload behaviour in-game.
+
+## Evidence and status rules
+
+- **Not audited**: the old behaviour and target extension point have not been traced.
+- **Audited**: the old behaviour and a target integration point are documented.
+- **Implemented**: code exists in TinkPort.
+- **Build-verified**: GitHub Actions compiled and packaged the current source.
+- **Runtime-verified**: exercised in a 1.20.1 Forge client/server runtime.
+- **Compatibility-verified**: checked against the relevant TCon 3 mechanics and addon interactions.
+
+A feature is not complete until the statuses required by its behaviour are evidenced. A successful Java compile does not prove in-game behaviour.
