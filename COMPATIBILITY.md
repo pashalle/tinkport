@@ -14,3 +14,12 @@ Modifier tags belong under `data/<namespace>/tinkering/tags/modifiers/`. Enchant
 TinkPort's initial tag is deliberately empty rather than guessing at compatibility rules that no longer exist in the target API. As legacy traits and their old `canApplyTogether` implementations are ported, their known incompatibilities should be added here and regression-tested. Modpack authors can also extend these tags with datapacks.
 
 The initial embossment recipe maps the old green, blue, and magma slime crystals to TCon 3's earth, sky, and ichor slime crystals respectively. This mapping reflects the closest colour/type equivalents in the two versions, not an assertion that the slime systems are otherwise identical.
+
+
+## Fortify tier compatibility
+
+The 1.12 Fortify modifier directly assigned the selected sharpening-kit material's harvest level and removed earlier material-specific Fortify variants. TCon 3 has no Sharpening Kit and its `ToolTierStat.update` combines tiers using the maximum. TinkPort therefore uses a material-bearing Repair Kit with `HeadMaterialStats`, stores one selected material in persistent tool data, and contributes its harvest tier through the tool-stat hook. Reapplying replaces the stored selection, but the effective harvest tier cannot be reduced below a higher tier from the tool's base materials or other modifiers.
+
+## AOE expansion compatibility
+
+The old 1.12 `harvest_width` and `harvest_height` modifiers were separate markers. ToolEvents interpreted them differently for pickaxe/hatchet/shovel/kama, mattock, and larger AOE tools. TCon 3's `expanded` modifier is a combined expansion counter interpreted by each tool's AOE iterator. It is not a one-to-one replacement, so TinkPort does not currently alias either old modifier to `expanded`.
