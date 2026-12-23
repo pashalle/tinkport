@@ -9,5 +9,12 @@
   "modifier.tinkport.embossment.error.invalid_data": "The embossment data on this tool is invalid.",
   "modifier.tinkport.embossment.error.forbidden_trait": "The material trait %s cannot be embossed.",
   "modifier.tinkport.embossment.error.incompatible": "The material trait %s is incompatible with %s.",
-  "modifier.tinkport.embossment.error.incompatible_enchantment": "The material trait is incompatible with the enchantment %s."
+  "modifier.tinkport.embossment.error.incompatible_enchantment": "The material trait is incompatible with the enchantment %s.",
+  "modifier.tinkport.mending_moss": "Mending Moss",
+  "modifier.tinkport.mending_moss.flavor": "Moss that drinks experience and repairs the tool over time.",
+  "modifier.tinkport.mending_moss.description": "Stores experience orbs, then repairs durability over time while held.",
+  "modifier.tinkport.mending_moss.stored_xp": "Stored XP: %s",
+  "item.tinkport.moss": "Moss",
+  "item.tinkport.mending_moss": "Mending Moss",
+  "message.tinkport.mending_moss.not_enough_levels": "You need %s experience levels to empower this moss."
 }
