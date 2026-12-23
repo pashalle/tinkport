@@ -23,5 +23,8 @@
   "modifier.tinkport.fortify.error.harvest_tool_only": "Fortify can only be applied to harvest tools.",
   "modifier.tinkport.legacy_shulking": "Shulking (Legacy)",
   "modifier.tinkport.legacy_shulking.flavor": "The old offensive power of a Shulker.",
-  "modifier.tinkport.legacy_shulking.description": "Hits apply Levitation I. Duration rises with popped chorus fruit invested, up to 35 ticks."
+  "modifier.tinkport.legacy_shulking.description": "Hits apply Levitation I. Duration rises with popped chorus fruit invested, up to 35 ticks.",
+  "modifier.tinkport.legacy_glowing": "Glowing (Legacy)",
+  "modifier.tinkport.legacy_glowing.flavor": "A tool that sheds light as its bearer moves through darkness.",
+  "modifier.tinkport.legacy_glowing.description": "While held in darkness, periodically places a temporary light nearby and takes 1 durability damage."
 }

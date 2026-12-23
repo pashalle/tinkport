@@ -16,6 +16,7 @@ The audit compares the actual source trees, not only public wiki feature lists. 
 | Mending Moss | `tools/modifiers/ModMendingMoss.java`, `tools/ToolEvents.java`, `shared/TinkerCommons.java` | persistent `ToolStack` data, `PlayerXpEvent.PickupXp`, `LivingTickEvent`, `ToolDamageUtil`, interaction event | Implemented and build-verified; XP-orb and repair timing runtime parity pending |
 | Fortify | `tools/modifiers/ModFortify.java`, `tools/common/item/SharpeningKit.java`, `tools/TinkerModifiers.java` | `ToolStatsModifierHook`, `HeadMaterialStats`, `ToolStats.HARVEST_TIER`, material-bearing TCon 3 Repair Kit, custom Tinker Station recipe | Implemented and build-verified; modern max-tier merge differs from legacy overwrite and runtime parity pending |
 | Beheading | `tools/modifiers/ModBeheading.java` | Native TCon 3 `severing` modifier and `PlayerBeheadingRecipe`; TinkPort `LivingDeathEvent` compatibility adapter for `keepInventory` | Native equivalent reused; old special player-head drop restored and build-verified; runtime parity pending |
+| Glowing (ambient legacy) | `tools/modifiers/ModGlowing.java` | TCon 3 `glowing` is a right-click interaction and is not equivalent; TCon 3 `GlowBlock` and `ToolDamageUtil` support the old selected-tool ambient-light behavior | Implemented as `tinkport:legacy_glowing`; build/runtime parity pending |
 | Shulking (offensive legacy) | `tools/modifiers/ModShulking.java`, `tools/TinkerModifiers.java` | TCon 3 incremental modifier recipe, `ModifierEntry#getAmount`, melee/monster/projectile hit hooks | Implemented; first build pending; intentionally separate from modern defensive `tconstruct:shulking` |
 | Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Audit required |
 | Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Audit required |
@@ -153,3 +154,8 @@ A feature is not complete until the statuses required by its behaviour are evide
 
 
 > **Full source coverage:** the exhaustive 1.12 file-level inventory is maintained in [PORT_INVENTORY_1_12.md](PORT_INVENTORY_1_12.md). It covers all 643 Java files and 2,270 resource/asset files from the pinned legacy source tree. This document is the coverage checklist; similarly named TCon 3 features are not considered parity until their behavior is compared with the 1.12 implementation.
+
+
+## Legacy Glowing: ambient light restoration
+
+The 1.12 `ModGlowing` is not equivalent to TCon 3's modifier with the same name. The old modifier ran while its tool was selected, checked local light, attempted to place a glow block at the holder and adjacent positions, and damaged the tool by one durability point on success (except in creative mode). TCon 3's native `glowing` is a block-interaction ability. TinkPort therefore registers `tinkport:legacy_glowing` with the original glowstone-dust / ender-eye / glowstone-dust recipe and restores the ambient behavior through the living-tick event. The implementation uses TCon 3's own `GlowBlock` and `ToolDamageUtil`; it does not replace or shadow the modern modifier. Runtime timing, light checks, and non-player holders remain to be tested in-game.
