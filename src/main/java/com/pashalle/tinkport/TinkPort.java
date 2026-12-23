@@ -1,6 +1,7 @@
 package com.pashalle.tinkport;
 
 import com.pashalle.tinkport.event.MendingMossEvents;
+import com.pashalle.tinkport.event.BeheadingCompatibilityEvents;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -25,6 +26,7 @@ public final class TinkPort {
         TinkPortRecipes.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(new MendingMossEvents());
+        MinecraftForge.EVENT_BUS.register(new BeheadingCompatibilityEvents());
         LOGGER.info("TinkPort initialized");
     }
 }
