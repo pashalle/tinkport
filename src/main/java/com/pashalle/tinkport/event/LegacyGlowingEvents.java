@@ -4,6 +4,7 @@ import com.pashalle.tinkport.TinkPortModifiers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -61,7 +62,7 @@ public final class LegacyGlowingEvents {
             Direction face = Direction.values()[level.random.nextInt(Direction.values().length)];
             if (TinkerCommons.glowBlock.get().addGlow(level, candidate, face)) {
                 // The original modifier did not damage creative players' tools.
-                if (!holder.getAbilities().instabuild) {
+                if (!(holder instanceof Player player) || !player.getAbilities().instabuild) {
                     ToolDamageUtil.damage(tool, 1, holder, stack,
                             TinkPortModifiers.LEGACY_GLOWING.getId());
                 }
