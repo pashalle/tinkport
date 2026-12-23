@@ -7,7 +7,7 @@
   ],
   "key": {
     "A": {
-      "item": "minecraft:mossy_cobblestone"
+      "tag": "tinkport:mossy_blocks"
     }
   },
   "result": {
