@@ -79,6 +79,16 @@ The missing 1.12 behavior is the player `keepInventory` special case. TinkPort a
 
 Build/package verification passed for commit `82afda58669afdb5d638544a9e6ff71636ae592e` (workflow run [51313801355](https://github.com/pashalle/tinkport/actions/runs/51313801355)). Runtime ordering and modded projectile cases remain pending.
 
+## Sixth concrete feature: Shulking (offensive legacy)
+
+The original `tools/modifiers/ModShulking.java` is a single-level modifier built from 50 popped chorus fruit. The old recipe is registered in `tools/TinkerModifiers.java`. Its current progress controls the duration: `current / 2 + 10` ticks of Levitation I. Completing the 50-item level consumes one modifier slot.
+
+TCon 3's existing `tconstruct:shulking` is a defense-slot armor modifier for crouching protection, not the old Levitation effect. TinkPort keeps both behaviors distinct by registering the port as `tinkport:legacy_shulking`.
+
+The new recipe uses the TCon 3 incremental modifier serializer, one popped chorus fruit per progress, a maximum of one level, and one upgrade slot. The hit hook reads the incremental amount with a fallback of 50 for a completed level, reproducing the old duration formula. Player melee, monster melee, and projectile hits are covered by TCon 3 hooks.
+
+The first CI result for this implementation is pending; runtime verification has not been performed.
+
 ## Source areas to audit
 
 | TCon 2 source area | Porting work |

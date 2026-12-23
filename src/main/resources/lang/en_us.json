@@ -20,5 +20,8 @@
   "modifier.tinkport.fortify": "Fortify",
   "modifier.tinkport.fortify.flavor": "A material-specific harvest reinforcement.",
   "modifier.tinkport.fortify.description": "Raises harvest tier to the tier of the selected material, if higher.",
-  "modifier.tinkport.fortify.error.harvest_tool_only": "Fortify can only be applied to harvest tools."
+  "modifier.tinkport.fortify.error.harvest_tool_only": "Fortify can only be applied to harvest tools.",
+  "modifier.tinkport.legacy_shulking": "Shulking (Legacy)",
+  "modifier.tinkport.legacy_shulking.flavor": "The old offensive power of a Shulker.",
+  "modifier.tinkport.legacy_shulking.description": "Hits apply Levitation I. Duration rises with popped chorus fruit invested, up to 35 ticks."
 }

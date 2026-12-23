@@ -30,3 +30,8 @@ The old 1.12 `harvest_width` and `harvest_height` modifiers were separate marker
 TCon 3's `severing` modifier and its entity-specific recipes replace most of TCon 2's `ModBeheading` functionality. Its `player_beheading` recipe already creates a player head with the player's skin profile.
 
 TCon 2 additionally hooked `LivingDeathEvent` for the case where `keepInventory` prevented the ordinary drops event from running. TinkPort restores that narrow behavior through `BeheadingCompatibilityEvents`, only when `keepInventory` is enabled. It uses the existing TCon 3 player-head recipe and the legacy 10%-per-level roll, without a looting bonus. The event ordering and projectile resolution still require runtime testing.
+
+
+## Shulking name conflict
+
+TCon 3's `tconstruct:shulking` is a defense-slot armor modifier: it grants damage protection while crouching and reduces attack damage while crouching. TCon 2's `ModShulking` was instead an offensive hit effect applying Levitation I. TinkPort does not replace the TCon 3 modifier; the old effect is registered separately as `tinkport:legacy_shulking`. It uses the legacy 50-popped-chorus-fruit incremental recipe, one upgrade slot, and the old `progress / 2 + 10` tick duration.

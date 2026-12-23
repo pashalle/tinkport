@@ -16,6 +16,7 @@ The audit compares the actual source trees, not only public wiki feature lists. 
 | Mending Moss | `tools/modifiers/ModMendingMoss.java`, `tools/ToolEvents.java`, `shared/TinkerCommons.java` | persistent `ToolStack` data, `PlayerXpEvent.PickupXp`, `LivingTickEvent`, `ToolDamageUtil`, interaction event | Implemented and build-verified; XP-orb and repair timing runtime parity pending |
 | Fortify | `tools/modifiers/ModFortify.java`, `tools/common/item/SharpeningKit.java`, `tools/TinkerModifiers.java` | `ToolStatsModifierHook`, `HeadMaterialStats`, `ToolStats.HARVEST_TIER`, material-bearing TCon 3 Repair Kit, custom Tinker Station recipe | Implemented and build-verified; modern max-tier merge differs from legacy overwrite and runtime parity pending |
 | Beheading | `tools/modifiers/ModBeheading.java` | Native TCon 3 `severing` modifier and `PlayerBeheadingRecipe`; TinkPort `LivingDeathEvent` compatibility adapter for `keepInventory` | Native equivalent reused; old special player-head drop restored and build-verified; runtime parity pending |
+| Shulking (offensive legacy) | `tools/modifiers/ModShulking.java`, `tools/TinkerModifiers.java` | TCon 3 incremental modifier recipe, `ModifierEntry#getAmount`, melee/monster/projectile hit hooks | Implemented; first build pending; intentionally separate from modern defensive `tconstruct:shulking` |
 | Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Audit required |
 | Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Audit required |
 | Modifiers and slots | `library/modifiers`, `tools/modifiers`, modifier aspects | `Modifier`, `ModifierManager`, modifier modules, slot and validation hooks | Audit required |
@@ -108,6 +109,23 @@ TCon 3 already supplies the ordinary beheading path through its `severing` modif
 TinkPort adds `BeheadingCompatibilityEvents` for the old `keepInventory` special case. On a player death with `keepInventory` enabled, it reads the attacker's TCon 3 `severing` level (preferring a Tinkers projectile display tool, then the attacker's main-hand tool), uses the existing player-head severing recipe to preserve the skin profile, and applies the old 10%-per-level roll without a looting bonus.
 
 GitHub Actions compiled and packaged the adapter at commit `82afda58669afdb5d638544a9e6ff71636ae592e` (workflow run [51313801355](https://github.com/pashalle/tinkport/actions/runs/51313801355)). The event's ordering relative to vanilla player death loot and modded projectile handling still needs in-game runtime testing.
+
+## Shulking: offensive legacy modifier
+
+The original source is `tools/modifiers/ModShulking.java`, registered in `tools/TinkerModifiers.java`.
+
+- It is a single-level `ModifierTrait` with 50 items of progress per level.
+- Its recipe input is exactly `minecraft:chorus_fruit_popped`.
+- The 50-item level consumes one modifier slot.
+- On hit it applies Levitation I (amplifier 0).
+- Duration is `currentProgress / 2 + 10` ticks, so a full level gives 35 ticks.
+- It is available on ordinary tools and projectile-capable tools; its old book entry demonstrates a pickaxe, broadsword, and arrow.
+
+TCon 3 already has a modifier named `shulking`, but that is a defensive armor modifier granting crouch protection and reducing crouching attack damage. It is not the old offensive Levitation effect. TinkPort therefore registers the restored behavior as `tinkport:legacy_shulking` to avoid replacing or conflicting with the modern modifier.
+
+The recipe uses TCon 3's `incremental_modifier` serializer with 50 popped chorus fruit, a maximum result level of 1, and one `upgrades` slot. The modifier reads partial progress from `ModifierEntry#getAmount(50)`, preserving the old duration formula while allowing incremental application. It uses melee, monster-melee, and projectile-hit hooks.
+
+Build/package verification is pending for the first implementation. Runtime behavior and parity for every projectile/tool type remain unverified.
 
 ### Known parity gaps
 

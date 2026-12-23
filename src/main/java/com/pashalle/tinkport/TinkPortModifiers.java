@@ -2,6 +2,7 @@ package com.pashalle.tinkport;
 
 import com.pashalle.tinkport.modifier.EmbossmentModifier;
 import com.pashalle.tinkport.modifier.FortifyModifier;
+import com.pashalle.tinkport.modifier.LegacyShulkingModifier;
 import com.pashalle.tinkport.modifier.MendingMossModifier;
 import net.minecraftforge.eventbus.api.IEventBus;
 import com.pashalle.tinkport.modifier.WebbedModifier;
@@ -20,6 +21,9 @@ public final class TinkPortModifiers {
 
     public static final StaticModifier<FortifyModifier> FORTIFY =
             MODIFIERS.register("fortify", FortifyModifier::new);
+
+    public static final StaticModifier<LegacyShulkingModifier> LEGACY_SHULKING =
+            MODIFIERS.register("legacy_shulking", LegacyShulkingModifier::new);
 
     public static final StaticModifier<MendingMossModifier> MENDING_MOSS =
             MODIFIERS.register("mending_moss", MendingMossModifier::new);

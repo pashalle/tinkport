@@ -1,0 +1,19 @@
+{
+  "type": "tconstruct:incremental_modifier",
+  "allow_crystal": true,
+  "amount_per_item": 1,
+  "input": {
+    "item": "minecraft:chorus_fruit_popped"
+  },
+  "needed_per_level": 50,
+  "level": {
+    "max": 1
+  },
+  "result": "tinkport:legacy_shulking",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}
