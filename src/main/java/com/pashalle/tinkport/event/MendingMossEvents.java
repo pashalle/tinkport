@@ -121,7 +121,10 @@ public final class MendingMossEvents {
 
         held.shrink(1);
         player.giveExperienceLevels(-CONVERSION_LEVEL_COST);
-        player.getInventory().add(new ItemStack(TinkPortItems.MENDING_MOSS.get()));
+        ItemStack reward = new ItemStack(TinkPortItems.MENDING_MOSS.get());
+        if (!player.getInventory().add(reward) && !reward.isEmpty()) {
+            player.drop(reward, false);
+        }
         level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP,
                 SoundSource.PLAYERS, 1.0f, 1.0f);
 
