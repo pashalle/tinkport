@@ -69,6 +69,16 @@ TCon 3's `ToolTierStat` merges by maximum, so this port can raise harvest tier b
 
 Build/package verification passed for commit `fc27cf41b1041a36acb207d451ab77d51106b358` (workflow run [51312673244](https://github.com/pashalle/tinkport/actions/runs/51312673244)). Runtime testing remains pending.
 
+## Fifth concrete feature: Beheading / Severing compatibility
+
+The original 1.12 class is `tools/modifiers/ModBeheading.java`. It used the attacking tool or Tinkers projectile, rolled a 10%-per-level chance, avoided duplicate head drops for non-player entities, and explicitly handled player deaths under `keepInventory`.
+
+TCon 3 already has a data-driven `severing` modifier, entity-specific severing recipes, and a `PlayerBeheadingRecipe` that preserves the player's skin profile. TinkPort reuses those systems rather than duplicating the ordinary head-drop modifier.
+
+The missing 1.12 behavior is the player `keepInventory` special case. TinkPort adds a `LivingDeathEvent` adapter that runs only when that gamerule is enabled, reads the attacker's native TCon 3 severing level, obtains the existing player-head recipe output, and applies the old 10%-per-level chance. It prefers a Tinkers projectile's display tool before falling back to the attacker's main hand.
+
+Build/package verification passed for commit `82afda58669afdb5d638544a9e6ff71636ae592e` (workflow run [51313801355](https://github.com/pashalle/tinkport/actions/runs/51313801355)). Runtime ordering and modded projectile cases remain pending.
+
 ## Source areas to audit
 
 | TCon 2 source area | Porting work |
