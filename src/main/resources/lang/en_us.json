@@ -16,5 +16,9 @@
   "modifier.tinkport.mending_moss.stored_xp": "Stored XP: %s",
   "item.tinkport.moss": "Moss",
   "item.tinkport.mending_moss": "Mending Moss",
-  "message.tinkport.mending_moss.not_enough_levels": "You need %s experience levels to empower this moss."
+  "message.tinkport.mending_moss.not_enough_levels": "You need %s experience levels to empower this moss.",
+  "modifier.tinkport.fortify": "Fortify",
+  "modifier.tinkport.fortify.flavor": "A material-specific harvest reinforcement.",
+  "modifier.tinkport.fortify.description": "Raises harvest tier to the tier of the selected material, if higher.",
+  "modifier.tinkport.fortify.error.harvest_tool_only": "Fortify can only be applied to harvest tools."
 }
