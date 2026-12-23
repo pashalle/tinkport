@@ -59,6 +59,16 @@ The Forge 1.20.1 pickup event does not permit changing an XP orb's value in plac
 
 Build/package verification passed for commit `a9cd57dcf218b8ab2ea597ab8dfd89c8074228ab` (workflow run [51310165625](https://github.com/pashalle/tinkport/actions/runs/51310165625)). Runtime and save/reload behaviour are pending.
 
+## Fourth concrete feature: Fortify
+
+The original is `tools/modifiers/ModFortify.java`; its material-bearing input is `tools/common/item/SharpeningKit.java`. Each valid material with head stats received its own Fortify modifier variant. The Tinker Station recipe required that material's Sharpening Kit plus flint, and applying another variant removed the previous Fortify variant. The modifier copied that material's harvest level to the tool.
+
+TinkPort uses the material-bearing TCon 3 Repair Kit as the replacement input, but accepts it only when its material has `HeadMaterialStats`. A single `FortifyModifier` stores the selected material ID and contributes its head tier through `ToolStatsModifierHook`. Reapplying updates the stored material instead of adding a duplicate modifier.
+
+TCon 3's `ToolTierStat` merges by maximum, so this port can raise harvest tier but cannot reduce a higher tier already present on the tool. That is a target-API semantic difference from the old direct overwrite.
+
+Build/package verification passed for commit `fc27cf41b1041a36acb207d451ab77d51106b358` (workflow run [51312673244](https://github.com/pashalle/tinkport/actions/runs/51312673244)). Runtime testing remains pending.
+
 ## Source areas to audit
 
 | TCon 2 source area | Porting work |
