@@ -11,13 +11,14 @@ The audit compares the actual source trees, not only public wiki feature lists. 
 
 | Area | TCon 2 source area | TCon 3 integration surface | Current status |
 |---|---|---|---|
-| Tool-part embossment | `tools/modifiers/ModExtraTrait.java`, `ModExtraTraitDisplay.java`, `library/tinkering/PartMaterialType.java`, `library/utils/ToolBuilder.java` | `IToolPart`, `MaterialRegistry`, `ModifierTraitHook`, `ValidateModifierHook`, `ToolStack`, `ITinkerStationRecipe` | Initial implementation committed; build verified; runtime and parity audit pending |
+| Tool-part embossment | `tools/modifiers/ModExtraTrait.java`, `ModExtraTraitDisplay.java`, `library/tinkering/PartMaterialType.java`, `library/utils/ToolBuilder.java` | `IToolPart`, `MaterialRegistry`, `ModifierTraitHook`, `ValidateModifierHook`, `ToolStack`, `ITinkerStationRecipe` | Implemented and build-verified; runtime and parity audit pending |
+| Webbed | `tools/modifiers/ModWebbed.java`, `tools/TinkerModifiers.java` | `MeleeHitModifierHook`, `MonsterMeleeHitModifierHook`, `ProjectileHitModifierHook`, static modifier registration | Implemented and build-verified; runtime parity pending |
 | Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Audit required |
 | Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Audit required |
 | Modifiers and slots | `library/modifiers`, `tools/modifiers`, modifier aspects | `Modifier`, `ModifierManager`, modifier modules, slot and validation hooks | Audit required |
 | Tool parts and tool definitions | `library/tools`, `tools/TinkerTools.java` | tool definitions, part items, stat modules, `ToolStack` | Audit required |
 | Tool progression | tool XP/level and modifier-slot logic across tools and modifiers | tool modifiers, slot modules, tool data | Audit required |
-| Workstations and recipes | `tools/common/inventory`, `tools/common/block`, recipe match classes | TCon recipe serializers and recipe types; Tinker Station and Modifier Worktable APIs | Embossment uses Tinker Station; remaining recipes need audit |
+| Workstations and recipes | `tools/common/inventory`, `tools/common/block`, recipe match classes | TCon recipe serializers and recipe types; Tinker Station and Modifier Worktable APIs | Embossment uses Tinker Station; Webbed uses a slotless modifier recipe; remaining recipes need audit |
 | Smeltery and fluids | `smeltery`, `library/smeltery` | current fluid, melting, casting, alloying, and tank APIs | Audit required |
 | World generation | `world` | current world-generation and biome/structure systems | Audit required |
 | Gadgets and supporting blocks | `gadgets` | blocks, block entities, item capabilities, interactions | Audit required |
@@ -37,12 +38,30 @@ The old implementation was more than a recipe that writes material traits into t
 
 The TinkPort implementation uses one TCon 3 wrapper modifier, stores the selected material ID and part-stat ID in persistent tool data, and rebuilds the wrapped traits using TCon 3's trait hook. Its builder check avoids increasing the level of a trait already present on the tool.
 
+## Webbed: source behaviour traced
+
+The old implementation is `tools/modifiers/ModWebbed.java`:
+
+- It extends `ModifierTrait` with a maximum level of 3 and zero per-level item cost.
+- Its `onHit` callback applies Slowness II (amplifier 1) for `modifier level × 20` ticks.
+- `TinkerModifiers.registerModifiers()` registers it as a modifier with cobweb as its recipe input.
+- `ModifierTrait` adds the free-modifier aspect, so it consumes no upgrade slot.
+
+TinkPort ports this as a native TCon 3 modifier rather than using the generic `weapon_mob_effect` module. That module's monster-melee path gates effects on fully charged attacks, which would change the old callback semantics. The TinkPort implementation uses:
+
+- `MeleeHitModifierHook` for player melee hits.
+- `MonsterMeleeHitModifierHook.RedirectAfter` for monster attacks.
+- `ProjectileHitModifierHook` for projectile hits.
+- One cobweb, a maximum of three levels, and no slot allocation in the modifier recipe.
+
+The implementation preserves the old effect duration and amplifier. Runtime testing is still required to confirm it behaves correctly across every TCon 3 tool/projectile implementation.
+
 ### Known parity gaps
 
 - TCon 2 exposed reciprocal modifier/trait/enchantment compatibility methods. TCon 3 does not expose the same pairwise API. TinkPort has added tag-based compatibility hooks, but the tags are intentionally empty until the relevant old trait/modifier implementations are audited and mapped. Do not treat compatibility parity as complete.
 - TCon 2 `PartMaterialType` could collect traits from multiple stat categories for some components (for example, bow-related categories). TCon 3's `IToolPart#getStatType()` exposes a specific stat type. The current implementation uses that TCon 3 stat type; multi-stat legacy cases need separate review.
 - The recipe has no dedicated JEI display implementation yet.
-- GitHub Actions has compiled and packaged the addon, but no client/server runtime test has yet verified the recipe, trait rebuild, tooltip, or save/reload behaviour in-game.
+- GitHub Actions has compiled and packaged both current implementations, but no client/server runtime test has yet verified either recipe, trait rebuild, hit callback, tooltip, or save/reload behaviour in-game.
 
 ## Evidence and status rules
 
