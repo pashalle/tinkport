@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "tinkport:mending_moss"
+    }
+  ],
+  "level": {
+    "max": 3
+  },
+  "result": "tinkport:mending_moss",
+  "tools": {
+    "tag": "tconstruct:modifiable/durability"
+  }
+}
