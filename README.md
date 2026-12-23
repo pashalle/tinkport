@@ -45,9 +45,11 @@ See [PORTING_MAP.md](PORTING_MAP.md) for the initial source-to-target map and [L
 
 **Webbed:** restores the TCon 2 cobweb modifier. It applies Slowness II for 20 ticks per level on melee and projectile hits, supports three levels, and consumes no upgrade slot. Its hook implementation avoids TCon 3's fully-charged restriction on the generic weapon-effect module.
 
+**Mending Moss:** ports the legacy Moss item, its enchanting-power conversion into Mending Moss (10 experience levels), XP storage on tools, and gradual repair while held. Capacity scales from 100 to 900 stored XP over three free modifier levels; each consumed XP repairs 3–5 durability. The current 1.20.1 XP-pickup workaround replaces partially consumed orbs, so that behavior still needs in-game verification.
+
 **Embossment / extra material traits:** an initial port is available through the Tinker Station. It uses a loose Tinkers' tool part, earth/sky/ichor slime crystals (the closest TCon 3 equivalents to the old green/blue/magma crystals), and a gold block. The selected part material and stat type are stored on the tool, and the wrapper modifier rebuilds that material's traits.
 
-GitHub Actions compiled and packaged the embossment implementation at commit `49243a94b7693dad091f4b89d09bed7abe66467d` (run [51306860326](https://github.com/pashalle/tinkport/actions/runs/51306860326)) and the Webbed implementation at commit `2be7df5c41d11d28d5950c1f48db6ece3c312df3` (run [51308500465](https://github.com/pashalle/tinkport/actions/runs/51308500465)). These are compile/package checks only: in-game runtime behaviour, JEI display, multi-stat legacy components, and full old-style modifier/enchantment compatibility have not yet been verified. Compatibility tag conventions are documented in [COMPATIBILITY.md](COMPATIBILITY.md).
+GitHub Actions compiled and packaged embossment (run [51306860326](https://github.com/pashalle/tinkport/actions/runs/51306860326)), Webbed (run [51308500465](https://github.com/pashalle/tinkport/actions/runs/51308500465)), and Mending Moss (run [51310165625](https://github.com/pashalle/tinkport/actions/runs/51310165625)). These are compile/package checks only: in-game runtime behaviour, JEI display, multi-stat legacy components, XP-orb edge cases, repair timing, and full old-style modifier/enchantment compatibility have not yet been verified. Compatibility tag conventions are documented in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## Project status
 
