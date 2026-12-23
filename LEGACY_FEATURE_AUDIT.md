@@ -13,6 +13,7 @@ The audit compares the actual source trees, not only public wiki feature lists. 
 |---|---|---|---|
 | Tool-part embossment | `tools/modifiers/ModExtraTrait.java`, `ModExtraTraitDisplay.java`, `library/tinkering/PartMaterialType.java`, `library/utils/ToolBuilder.java` | `IToolPart`, `MaterialRegistry`, `ModifierTraitHook`, `ValidateModifierHook`, `ToolStack`, `ITinkerStationRecipe` | Implemented and build-verified; runtime and parity audit pending |
 | Webbed | `tools/modifiers/ModWebbed.java`, `tools/TinkerModifiers.java` | `MeleeHitModifierHook`, `MonsterMeleeHitModifierHook`, `ProjectileHitModifierHook`, static modifier registration | Implemented and build-verified; runtime parity pending |
+| Mending Moss | `tools/modifiers/ModMendingMoss.java`, `tools/ToolEvents.java`, `shared/TinkerCommons.java` | persistent `ToolStack` data, `PlayerXpEvent.PickupXp`, `LivingTickEvent`, `ToolDamageUtil`, interaction event | Implemented and build-verified; XP-orb and repair timing runtime parity pending |
 | Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Audit required |
 | Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Audit required |
 | Modifiers and slots | `library/modifiers`, `tools/modifiers`, modifier aspects | `Modifier`, `ModifierManager`, modifier modules, slot and validation hooks | Audit required |
@@ -56,12 +57,30 @@ TinkPort ports this as a native TCon 3 modifier rather than using the generic `w
 
 The implementation preserves the old effect duration and amplifier. Runtime testing is still required to confirm it behaves correctly across every TCon 3 tool/projectile implementation.
 
+## Mending Moss: source behaviour traced
+
+The original source is `tools/modifiers/ModMendingMoss.java`, with the Moss-to-Mending-Moss conversion in `tools/ToolEvents.java` and item registration in `shared/TinkerCommons.java`.
+
+- The modifier has a maximum level of 3 and is free (no modifier-slot cost).
+- XP pickup checks the player's main hand first, then offhand. The XP orb is reduced by the amount stored on eligible tools.
+- Stored-XP capacity is 100 XP at level 1, 300 at level 2, and 900 at level 3.
+- A damaged, unbroken tool in a player's hotbar/offhand (or a non-player living entity's held slots) consumes 1 stored XP after each 150-tick delay.
+- Each consumed XP repairs (2 + modifier level) durability.
+- Right-clicking a block with an enchanting-power bonus of at least 1 while holding Moss converts one Moss into Mending Moss, costing 10 player experience levels.
+- The old Moss recipe used the ore-dictionary ingredient `blockMossy` in a 3×3 recipe.
+
+TinkPort ports these systems using `ToolStack` persistent data, `PlayerXpEvent.PickupXp`, `LivingEvent.LivingTickEvent`, `ToolDamageUtil.repair`, and `PlayerInteractEvent.RightClickBlock`. It registers separate `tinkport:moss` and `tinkport:mending_moss` items. Moss is crafted from a 3×3 `tinkport:mossy_blocks` item tag containing vanilla mossy cobblestone and mossy stone bricks; modpacks may extend that tag.
+
+**Known platform difference:** Forge 1.20.1's XP-pickup event exposes the orb value as read-only. When a tool stores only part of an orb, TinkPort cancels the original pickup, discards that orb, and creates a new orb containing the unconsumed remainder. This preserves the XP amount in principle but changes entity identity and requires in-game testing for edge cases such as orb merging, repeated collisions, and pickup timing.
+
+The modifier tooltip shows the XP currently stored on the tool. GitHub Actions compiled and packaged this implementation at commit `a9cd57dcf218b8ab2ea597ab8dfd89c8074228ab` (workflow run [51310165625](https://github.com/pashalle/tinkport/actions/runs/51310165625)). In-game behaviour and save/reload parity remain unverified.
+
 ### Known parity gaps
 
 - TCon 2 exposed reciprocal modifier/trait/enchantment compatibility methods. TCon 3 does not expose the same pairwise API. TinkPort has added tag-based compatibility hooks, but the tags are intentionally empty until the relevant old trait/modifier implementations are audited and mapped. Do not treat compatibility parity as complete.
 - TCon 2 `PartMaterialType` could collect traits from multiple stat categories for some components (for example, bow-related categories). TCon 3's `IToolPart#getStatType()` exposes a specific stat type. The current implementation uses that TCon 3 stat type; multi-stat legacy cases need separate review.
 - The recipe has no dedicated JEI display implementation yet.
-- GitHub Actions has compiled and packaged both current implementations, but no client/server runtime test has yet verified either recipe, trait rebuild, hit callback, tooltip, or save/reload behaviour in-game.
+- GitHub Actions has compiled and packaged the embossment, Webbed, and Mending Moss implementations, but no client/server runtime test has yet verified their recipes, trait rebuild, hit callback, XP-orb replacement, repair timing, tooltip, or save/reload behaviour in-game.
 
 ## Evidence and status rules
 
