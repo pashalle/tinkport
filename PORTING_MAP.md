@@ -1,8 +1,8 @@
 # Porting Map
 
-This document records the first source audit and is expanded as source files and behaviour are traced. A row is not complete merely because a similarly named TCon 3 class exists.
+This document records the source-to-target mappings established so far. The broader package and feature audit is maintained in [LEGACY_FEATURE_AUDIT.md](LEGACY_FEATURE_AUDIT.md). A row is not complete merely because a similarly named TCon 3 class exists.
 
-## First concrete feature trace: embossment / extra material traits
+## First concrete feature: embossment / extra material traits
 
 The original 1.12 implementation is not a generic direct "add a trait to NBT" operation. Its central pieces include:
 
@@ -13,15 +13,20 @@ The original 1.12 implementation is not a generic direct "add a trait to NBT" op
 - `tools/common/inventory/ContainerToolStation.java`: invokes the tool modification path in the Tinkers' Station / Forge.
 - `tools/TinkerModifiers.java`, `tools/TinkerMaterials.java`, and the tool/part registries: create the per-material extra-trait modifiers and connect them to tools and parts.
 
-The initial TCon 3 integration candidates are:
+The TCon 3 implementation now uses:
 
-- `IToolPart#getMaterial` and `IToolPart#getStatType`
-- `MaterialRegistry.getInstance().getTraits(materialId, statsId)`
-- `ModifierEntry` and the dynamic modifier registration/data systems
-- `ToolStack`, `ModifierNBT`, and TCon's modifier compatibility/slot rules
-- TCon's modifier recipes and existing workstations
+- `IToolPart#getMaterial` and `IToolPart#getStatType` to identify the selected part's material/stat pairing.
+- `MaterialRegistry.getInstance().getTraits(materialId, statsId)` to retrieve the material traits.
+- `ModifierTraitHook` to rebuild the extra traits from persistent data.
+- `ValidateModifierHook` to enforce the one-embossment limit and compatibility data.
+- `ToolStack` and `ToolDataNBT` to store the selected material/stat data and copy the modified tool.
+- A custom `ITinkerStationRecipe` and Mantle simple recipe serializer to preserve the old workstation interaction.
 
-**Important semantic constraint:** simply calling `ToolStack.addModifier` for each material trait is not automatically equivalent to the old implementation. In 1.12, the traits are grouped into a generated extra-trait modifier with explicit compatibility and duplicate-embossment checks. The 1.20.1 port must preserve or intentionally replace those semantics, rather than accidentally turning embossment into unrestricted modifier-level stacking.
+**Important semantic constraint:** TCon 2's `ToolBuilder.addTrait` did not raise the level of an existing trait. TinkPort checks the rebuilt modifier list before adding a trait, rather than relying on TCon 3's default level-merging behaviour.
+
+### Embossment status
+
+<badge>Build-verified</badge> Code is committed and GitHub Actions compiled and packaged it successfully at commit `49243a94b7693dad091f4b89d09bed7abe66467d` (workflow run [51306860326](https://github.com/pashalle/tinkport/actions/runs/51306860326)). Runtime, JEI display, multi-stat legacy part cases, and complete old-style compatibility parity are still pending. See [COMPATIBILITY.md](COMPATIBILITY.md) and [LEGACY_FEATURE_AUDIT.md](LEGACY_FEATURE_AUDIT.md).
 
 ## Source areas to audit
 
@@ -40,8 +45,8 @@ The initial TCon 3 integration candidates are:
 
 - **Not audited:** behaviour and dependencies have not yet been traced.
 - **Audited:** original behaviour and target integration points are documented.
-- **Ported:** implementation exists in TinkPort.
-- **Build-verified:** compiles against the pinned baseline.
+- **Implemented:** code exists in TinkPort.
+- **Build-verified:** compiles and packages against the pinned baseline.
 - **Runtime-verified:** tested in a Forge client/server runtime.
 - **Compatibility-verified:** tested against relevant TCon features and addons.
 
