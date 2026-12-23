@@ -15,6 +15,7 @@ The audit compares the actual source trees, not only public wiki feature lists. 
 | Webbed | `tools/modifiers/ModWebbed.java`, `tools/TinkerModifiers.java` | `MeleeHitModifierHook`, `MonsterMeleeHitModifierHook`, `ProjectileHitModifierHook`, static modifier registration | Implemented and build-verified; runtime parity pending |
 | Mending Moss | `tools/modifiers/ModMendingMoss.java`, `tools/ToolEvents.java`, `shared/TinkerCommons.java` | persistent `ToolStack` data, `PlayerXpEvent.PickupXp`, `LivingTickEvent`, `ToolDamageUtil`, interaction event | Implemented and build-verified; XP-orb and repair timing runtime parity pending |
 | Fortify | `tools/modifiers/ModFortify.java`, `tools/common/item/SharpeningKit.java`, `tools/TinkerModifiers.java` | `ToolStatsModifierHook`, `HeadMaterialStats`, `ToolStats.HARVEST_TIER`, material-bearing TCon 3 Repair Kit, custom Tinker Station recipe | Implemented and build-verified; modern max-tier merge differs from legacy overwrite and runtime parity pending |
+| Beheading | `tools/modifiers/ModBeheading.java` | Native TCon 3 `severing` modifier and `PlayerBeheadingRecipe`; TinkPort `LivingDeathEvent` compatibility adapter for `keepInventory` | Native equivalent reused; old special player-head drop restored and build-verified; runtime parity pending |
 | Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Audit required |
 | Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Audit required |
 | Modifiers and slots | `library/modifiers`, `tools/modifiers`, modifier aspects | `Modifier`, `ModifierManager`, modifier modules, slot and validation hooks | Audit required |
@@ -92,12 +93,28 @@ TCon 3 no longer has a Sharpening Kit. TinkPort uses its material-bearing `tcons
 
 GitHub Actions compiled and packaged Fortify at commit `fc27cf41b1041a36acb207d451ab77d51106b358` (workflow run [51312673244](https://github.com/pashalle/tinkport/actions/runs/51312673244)). In-game recipe behaviour, repair-kit material compatibility, and harvest-tier result parity remain unverified.
 
+## Beheading: native replacement and compatibility restoration
+
+The TCon 2 implementation is `tools/modifiers/ModBeheading.java`. It:
+
+- checked the attacking tool or Tinkers projectile for Beheading level;
+- dropped the entity's registered head when `level > random.nextInt(10)`;
+- avoided duplicate heads for non-player entities;
+- allowed a player head even when a player's own head was already among drops; and
+- used `LivingDeathEvent` to drop a player head when `keepInventory` suppressed the ordinary living-drops event.
+
+TCon 3 already supplies the ordinary beheading path through its `severing` modifier, entity-specific `SeveringRecipe` entries, and `PlayerBeheadingRecipe`. TinkPort reuses that native system rather than registering a duplicate Beheading modifier.
+
+TinkPort adds `BeheadingCompatibilityEvents` for the old `keepInventory` special case. On a player death with `keepInventory` enabled, it reads the attacker's TCon 3 `severing` level (preferring a Tinkers projectile display tool, then the attacker's main-hand tool), uses the existing player-head severing recipe to preserve the skin profile, and applies the old 10%-per-level roll without a looting bonus.
+
+GitHub Actions compiled and packaged the adapter at commit `82afda58669afdb5d638544a9e6ff71636ae592e` (workflow run [51313801355](https://github.com/pashalle/tinkport/actions/runs/51313801355)). The event's ordering relative to vanilla player death loot and modded projectile handling still needs in-game runtime testing.
+
 ### Known parity gaps
 
 - TCon 2 exposed reciprocal modifier/trait/enchantment compatibility methods. TCon 3 does not expose the same pairwise API. TinkPort has added tag-based compatibility hooks, but the tags are intentionally empty until the relevant old trait/modifier implementations are audited and mapped. Do not treat compatibility parity as complete.
 - TCon 2 `PartMaterialType` could collect traits from multiple stat categories for some components (for example, bow-related categories). TCon 3's `IToolPart#getStatType()` exposes a specific stat type. The current implementation uses that TCon 3 stat type; multi-stat legacy cases need separate review.
 - The recipe has no dedicated JEI display implementation yet.
-- GitHub Actions has compiled and packaged the embossment, Webbed, Mending Moss, and Fortify implementations, but no client/server runtime test has yet verified their recipes, trait rebuild, hit callback, XP-orb replacement, repair timing, Fortify tier result, tooltip, or save/reload behaviour in-game.
+- GitHub Actions has compiled and packaged the embossment, Webbed, Mending Moss, Fortify, and Beheading compatibility implementations, but no client/server runtime test has yet verified their recipes, trait rebuild, hit callback, XP-orb replacement, repair timing, Fortify tier result, keepInventory drop ordering, tooltip, or save/reload behaviour in-game.
 
 ## Evidence and status rules
 
