@@ -1,5 +1,8 @@
 {
   "modifier.tinkport.embossment": "Embossment",
+  "modifier.tinkport.webbed": "Webbed",
+  "modifier.tinkport.webbed.flavor": "A legacy entangling effect.",
+  "modifier.tinkport.webbed.description": "Hits apply Slowness II for 1 second per modifier level.",
   "modifier.tinkport.embossment.flavor": "A legacy material trait imprint.",
   "modifier.tinkport.embossment.description": "Applies the traits of the material used by a tool part.",
   "modifier.tinkport.embossment.error.already_embossed": "This tool already has an embossment.",
