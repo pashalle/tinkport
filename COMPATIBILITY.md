@@ -23,3 +23,10 @@ The 1.12 Fortify modifier directly assigned the selected sharpening-kit material
 ## AOE expansion compatibility
 
 The old 1.12 `harvest_width` and `harvest_height` modifiers were separate markers. ToolEvents interpreted them differently for pickaxe/hatchet/shovel/kama, mattock, and larger AOE tools. TCon 3's `expanded` modifier is a combined expansion counter interpreted by each tool's AOE iterator. It is not a one-to-one replacement, so TinkPort does not currently alias either old modifier to `expanded`.
+
+
+## Beheading / Severing compatibility
+
+TCon 3's `severing` modifier and its entity-specific recipes replace most of TCon 2's `ModBeheading` functionality. Its `player_beheading` recipe already creates a player head with the player's skin profile.
+
+TCon 2 additionally hooked `LivingDeathEvent` for the case where `keepInventory` prevented the ordinary drops event from running. TinkPort restores that narrow behavior through `BeheadingCompatibilityEvents`, only when `keepInventory` is enabled. It uses the existing TCon 3 player-head recipe and the legacy 10%-per-level roll, without a looting bonus. The event ordering and projectile resolution still require runtime testing.
