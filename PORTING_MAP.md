@@ -41,6 +41,24 @@ TinkPort ports it through `WebbedModifier`:
 
 Build/package verification passed for commit `2be7df5c41d11d28d5950c1f48db6ece3c312df3` (workflow run [51308500465](https://github.com/pashalle/tinkport/actions/runs/51308500465)). In-game behaviour remains unverified.
 
+## Third concrete feature: Mending Moss
+
+The original implementation is `tools/modifiers/ModMendingMoss.java`; the conversion is in `tools/ToolEvents.java`; items are registered in `shared/TinkerCommons.java`.
+
+- Free modifier, maximum level 3.
+- XP storage capacity: 100 / 300 / 900 at levels 1 / 2 / 3.
+- XP pickup stores from main hand, then offhand.
+- While held in a player hotbar/offhand (or a non-player's hand), each 150-tick delay consumes 1 stored XP if damaged and unbroken.
+- Each XP repairs (2 + level) durability.
+- Right-clicking a block with enchanting power bonus `>= 1` while holding Moss converts one Moss to Mending Moss for 10 player levels.
+- Legacy Moss is crafted from a 3×3 set of `blockMossy` ingredients.
+
+TinkPort uses persistent `ToolStack` data, Forge XP pickup and living tick events, a block interaction event, and TCon 3's `ToolDamageUtil.repair`. The Moss recipe uses an extensible `tinkport:mossy_blocks` item tag initially containing mossy cobblestone and mossy stone bricks.
+
+The Forge 1.20.1 pickup event does not permit changing an XP orb's value in place. Partial absorption is handled by canceling/discarding the original orb and spawning a replacement with the remaining value. This needs in-game verification for collisions, merging, and XP conservation.
+
+Build/package verification passed for commit `a9cd57dcf218b8ab2ea597ab8dfd89c8074228ab` (workflow run [51310165625](https://github.com/pashalle/tinkport/actions/runs/51310165625)). Runtime and save/reload behaviour are pending.
+
 ## Source areas to audit
 
 | TCon 2 source area | Porting work |
