@@ -4,7 +4,7 @@ import com.pashalle.tinkport.TinkPort;
 import com.pashalle.tinkport.TinkPortModifiers;
 import com.pashalle.tinkport.TinkPortRecipes;
 import com.pashalle.tinkport.modifier.EmbossmentModifier;
-import net.minecraft.core.BuiltInRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -14,20 +14,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
+import slimeknights.mantle.util.RegistryHelper;
 import slimeknights.tconstruct.library.materials.MaterialRegistry;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
 import slimeknights.tconstruct.library.materials.stats.MaterialStatsId;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierManager;
 import slimeknights.tconstruct.library.recipe.RecipeResult;
-import slimeknights.tconstruct.library.recipe.TinkerRecipeTypes;
-import slimeknights.tconstruct.library.recipe.tinkerstation.IMutableTinkerStationContainer;
-import slimeknights.tconstruct.library.recipe.tinkerstation.ITinkerStationContainer;
 import slimeknights.tconstruct.library.recipe.tinkerstation.ITinkerStationRecipe;
+import slimeknights.tconstruct.library.recipe.tinkerstation.ITinkerStationContainer;
+import slimeknights.tconstruct.library.recipe.tinkerstation.IMutableTinkerStationContainer;
 import slimeknights.tconstruct.library.tools.definition.module.material.ToolPartsHook;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.LazyToolStack;
@@ -107,8 +105,8 @@ public final class EmbossmentRecipe implements ITinkerStationRecipe {
                             "embossment_enchantment_conflicts/"
                                     + trait.getId().getNamespace() + "/" + trait.getId().getPath()));
             for (Enchantment enchantment : EnchantmentHelper.getEnchantments(inventory.getTinkerableStack()).keySet()) {
-                if (enchantment.builtInRegistryHolder().is(enchantmentConflicts)
-                        || enchantment.builtInRegistryHolder().is(traitConflicts)) {
+                if (RegistryHelper.contains(BuiltInRegistries.ENCHANTMENT, enchantmentConflicts, enchantment)
+                        || RegistryHelper.contains(BuiltInRegistries.ENCHANTMENT, traitConflicts, enchantment)) {
                     return RecipeResult.failure(
                             "modifier.tinkport.embossment.error.incompatible_enchantment",
                             enchantment.getFullname(1));
@@ -139,7 +137,7 @@ public final class EmbossmentRecipe implements ITinkerStationRecipe {
 
     private static ItemStack registeredItem(ResourceLocation id) {
         return BuiltInRegistries.ITEM.getOptional(id)
-                .map(item -> new ItemStack(item))
+                .map(ItemStack::new)
                 .orElse(ItemStack.EMPTY);
     }
 
