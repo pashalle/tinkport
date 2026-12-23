@@ -1,6 +1,7 @@
 package com.pashalle.tinkport;
 
 import com.pashalle.tinkport.modifier.EmbossmentModifier;
+import com.pashalle.tinkport.modifier.MendingMossModifier;
 import net.minecraftforge.eventbus.api.IEventBus;
 import com.pashalle.tinkport.modifier.WebbedModifier;
 import slimeknights.tconstruct.library.modifiers.util.ModifierDeferredRegister;
@@ -15,6 +16,9 @@ public final class TinkPortModifiers {
 
     public static final StaticModifier<EmbossmentModifier> EMBOSSMENT =
             MODIFIERS.register("embossment", EmbossmentModifier::new);
+
+    public static final StaticModifier<MendingMossModifier> MENDING_MOSS =
+            MODIFIERS.register("mending_moss", MendingMossModifier::new);
 
     /** Data-driven port of the TCon 2 Webbed modifier. */
     public static final StaticModifier<WebbedModifier> WEBBED =
