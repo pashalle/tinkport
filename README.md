@@ -41,11 +41,13 @@ We do not copy the old mod wholesale into the addon or ship a second Tinkers' Co
 
 See [PORTING_MAP.md](PORTING_MAP.md) for the initial source-to-target map and [LEGACY_FEATURE_AUDIT.md](LEGACY_FEATURE_AUDIT.md) for the feature audit and known parity gaps.
 
-## Implemented feature
+## Implemented features
+
+**Webbed:** restores the TCon 2 cobweb modifier. It applies Slowness II for 20 ticks per level on melee and projectile hits, supports three levels, and consumes no upgrade slot. Its hook implementation avoids TCon 3's fully-charged restriction on the generic weapon-effect module.
 
 **Embossment / extra material traits:** an initial port is available through the Tinker Station. It uses a loose Tinkers' tool part, earth/sky/ichor slime crystals (the closest TCon 3 equivalents to the old green/blue/magma crystals), and a gold block. The selected part material and stat type are stored on the tool, and the wrapper modifier rebuilds that material's traits.
 
-GitHub Actions build and JAR packaging passed for commit `49243a94b7693dad091f4b89d09bed7abe66467d`. This is compile/package verification only: in-game runtime behaviour, JEI display, multi-stat legacy components, and full old-style modifier/enchantment compatibility have not yet been verified. Compatibility tag conventions are documented in [COMPATIBILITY.md](COMPATIBILITY.md).
+GitHub Actions compiled and packaged the embossment implementation at commit `49243a94b7693dad091f4b89d09bed7abe66467d` (run [51306860326](https://github.com/pashalle/tinkport/actions/runs/51306860326)) and the Webbed implementation at commit `2be7df5c41d11d28d5950c1f48db6ece3c312df3` (run [51308500465](https://github.com/pashalle/tinkport/actions/runs/51308500465)). These are compile/package checks only: in-game runtime behaviour, JEI display, multi-stat legacy components, and full old-style modifier/enchantment compatibility have not yet been verified. Compatibility tag conventions are documented in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## Project status
 
