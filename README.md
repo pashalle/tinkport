@@ -39,8 +39,14 @@ The 1.12.2 source is the behavioural and implementation reference. Porting is pe
 
 We do not copy the old mod wholesale into the addon or ship a second Tinkers' Construct implementation. Existing Tinkers' Construct 3 registries, tool definitions, material stats, modifier entries, recipes, and workstations are the integration surface.
 
-See [PORTING_MAP.md](PORTING_MAP.md) for the initial source-to-target map. It is a working audit, not a claim that the port is complete.
+See [PORTING_MAP.md](PORTING_MAP.md) for the initial source-to-target map and [LEGACY_FEATURE_AUDIT.md](LEGACY_FEATURE_AUDIT.md) for the feature audit and known parity gaps.
 
-## Status
+## Implemented feature
 
-The repository is at the project/bootstrap and source-audit stage. No legacy feature should be considered ported until its implementation, compatibility behaviour, and build/runtime checks are committed and recorded.
+**Embossment / extra material traits:** an initial port is available through the Tinker Station. It uses a loose Tinkers' tool part, earth/sky/ichor slime crystals (the closest TCon 3 equivalents to the old green/blue/magma crystals), and a gold block. The selected part material and stat type are stored on the tool, and the wrapper modifier rebuilds that material's traits.
+
+GitHub Actions build and JAR packaging passed for commit `49243a94b7693dad091f4b89d09bed7abe66467d`. This is compile/package verification only: in-game runtime behaviour, JEI display, multi-stat legacy components, and full old-style modifier/enchantment compatibility have not yet been verified. Compatibility tag conventions are documented in [COMPATIBILITY.md](COMPATIBILITY.md).
+
+## Project status
+
+This is an incremental port. The remaining legacy feature areas are tracked in [LEGACY_FEATURE_AUDIT.md](LEGACY_FEATURE_AUDIT.md); no feature is considered complete merely because it compiles.
