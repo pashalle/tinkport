@@ -1,15 +1,56 @@
 {
+  "default": [
+    {
+      "level": 1,
+      "name": "tinkport:legacy_flammable"
+    }
+  ],
   "perStat": {
     "tconstruct:head": [
-      { "level": 1, "name": "tinkport:legacy_superheat" }
+      {
+        "level": 1,
+        "name": "tinkport:legacy_superheat"
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_flammable"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_magma_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_flammable"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_magma_extra_durability"
+      }
     ],
     "tconstruct:ammo": [
-      { "level": 1, "name": "tconstruct:fuse" }
+      {
+        "level": 1,
+        "name": "tconstruct:fuse"
+      }
     ],
     "tconstruct:slime": [
-      { "level": 1, "name": "tconstruct:fire_protection" },
-      { "level": 1, "name": "tconstruct:overslime" },
-      { "level": 1, "name": "tconstruct:overslime_friend" }
+      {
+        "level": 1,
+        "name": "tconstruct:fire_protection"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:overslime"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:overslime_friend"
+      }
     ]
   }
 }
