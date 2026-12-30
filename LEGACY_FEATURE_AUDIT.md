@@ -344,3 +344,14 @@ The 1.12 Spiky trait is a held-tool defensive effect. When its wielder is hurt b
 - **Tasty** is restored on Pig Iron. While selected by a player who needs food, it rolls the original chance each inventory tick, raises that chance when the player is injured or hunger is low, and consumes five tool durability to restore one food point. The native Tasty trait and Pig Iron skull traits remain present alongside this legacy behavior.
 
 The Crude mapping uses the per-stat head level to mirror the old default/head distinction rather than assigning two additive copies of the same trait to head parts. The old material-source trait inventory is still being audited for traits that had no built-in assignment.
+
+
+## Legacy Iron, Cobalt, and Manyullyn progression traits
+
+The remaining timed-effect traits are now wired:
+
+- **Magnetic** on Iron: 30-tick item attraction after a hit or block break. The head-specific legacy variant contributes level II; non-head tool parts contribute level I. Tinkers' Construct 3's default `tconstruct:magnetic` entry is replaced for Iron to avoid stacking its different 40-tick, 3-block/0.05-force implementation on top of the legacy 1.8-block/0.07-force behavior.
+- **Insatiable** on Manyullyn heads: a successful hit refreshes a 100-tick effect, increasing up to level 10. Each effect level adds one-third attack damage and one-third tool durability damage.
+- **Momentum** on Cobalt heads: after block breaks, grants an escalating 100-tick effect up to level 32. Mining speed receives the legacy level / 80 contribution.
+
+The shared timed-effect tick handler and Tasty event handler are now registered from the mod entrypoint. The Tasty event's modifier-level check compares the integer level directly. Runtime and build verification remain pending.

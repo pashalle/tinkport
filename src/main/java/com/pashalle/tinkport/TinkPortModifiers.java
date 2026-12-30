@@ -18,6 +18,9 @@ import com.pashalle.tinkport.modifier.LegacyDenseModifier;
 import com.pashalle.tinkport.modifier.LegacyDuritosModifier;
 import com.pashalle.tinkport.modifier.LegacyEcologicalModifier;
 import com.pashalle.tinkport.modifier.LegacyHeavyModifier;
+import com.pashalle.tinkport.modifier.LegacyInsatiableModifier;
+import com.pashalle.tinkport.modifier.LegacyMagneticModifier;
+import com.pashalle.tinkport.modifier.LegacyMomentumModifier;
 import com.pashalle.tinkport.modifier.LegacyPoisonousModifier;
 import com.pashalle.tinkport.modifier.LegacySuperheatModifier;
 import com.pashalle.tinkport.modifier.LegacyBaconliciousModifier;
@@ -141,6 +144,12 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_ecological", LegacyEcologicalModifier::new);
     public static final StaticModifier<LegacyHeavyModifier> LEGACY_HEAVY =
             MODIFIERS.register("legacy_heavy", LegacyHeavyModifier::new);
+    public static final StaticModifier<LegacyInsatiableModifier> LEGACY_INSATIABLE =
+            MODIFIERS.register("legacy_insatiable", LegacyInsatiableModifier::new);
+    public static final StaticModifier<LegacyMagneticModifier> LEGACY_MAGNETIC =
+            MODIFIERS.register("legacy_magnetic", LegacyMagneticModifier::new);
+    public static final StaticModifier<LegacyMomentumModifier> LEGACY_MOMENTUM =
+            MODIFIERS.register("legacy_momentum", LegacyMomentumModifier::new);
     public static final StaticModifier<LegacyPoisonousModifier> LEGACY_POISONOUS =
             MODIFIERS.register("legacy_poisonous", LegacyPoisonousModifier::new);
     public static final StaticModifier<LegacySuperheatModifier> LEGACY_SUPERHEAT =

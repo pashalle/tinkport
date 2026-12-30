@@ -4,6 +4,8 @@ import com.pashalle.tinkport.event.BeheadingCompatibilityEvents;
 import com.pashalle.tinkport.event.LegacyEstablishedEvents;
 import com.pashalle.tinkport.event.LegacyFinsEvents;
 import com.pashalle.tinkport.event.LegacySpikyEvents;
+import com.pashalle.tinkport.event.LegacyTimedEffectsEvents;
+import com.pashalle.tinkport.event.LegacyTastyEvents;
 import com.pashalle.tinkport.event.LegacyFlammableEvents;
 import com.pashalle.tinkport.event.LegacyGlowingEvents;
 import com.pashalle.tinkport.event.MendingMossEvents;
@@ -34,6 +36,8 @@ public final class TinkPort {
         MinecraftForge.EVENT_BUS.register(new LegacyGlowingEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyFinsEvents());
         MinecraftForge.EVENT_BUS.register(new LegacySpikyEvents());
+        MinecraftForge.EVENT_BUS.register(new LegacyTimedEffectsEvents());
+        MinecraftForge.EVENT_BUS.register(new LegacyTastyEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyEstablishedEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyFlammableEvents());
         MinecraftForge.EVENT_BUS.register(new BeheadingCompatibilityEvents());
