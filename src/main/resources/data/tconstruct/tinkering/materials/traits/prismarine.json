@@ -1,18 +1,56 @@
 {
   "default": [
-    { "level": 1, "name": "tinkport:legacy_aquadynamic" }
+    {
+      "level": 1,
+      "name": "tinkport:legacy_aquadynamic"
+    }
   ],
   "perStat": {
     "tconstruct:head": [
-      { "level": 1, "name": "tinkport:legacy_aquadynamic" },
-      { "level": 1, "name": "tinkport:legacy_jagged" }
+      {
+        "level": 1,
+        "name": "tinkport:legacy_aquadynamic"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_jagged"
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_aquadynamic"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_prismarine_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_aquadynamic"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_prismarine_extra_durability"
+      }
     ],
     "tconstruct:ammo": [
-      { "level": 1, "name": "tconstruct:fins_ammo" },
-      { "level": 1, "name": "tconstruct:lure_rod" }
+      {
+        "level": 1,
+        "name": "tconstruct:fins_ammo"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:lure_rod"
+      }
     ],
     "tconstruct:shell": [
-      { "level": 1, "name": "tconstruct:thorns_shell" }
+      {
+        "level": 1,
+        "name": "tconstruct:thorns_shell"
+      }
     ]
   }
 }
