@@ -73,7 +73,7 @@ public final class LegacyShockingModifier extends Modifier implements MeleeHitMo
     }
 
     @Override
-    public void afterBlockBreak(IToolStackView tool, ModifierEntry modifier, ToolHarvestContext context, int harvested) {
+    public void afterBlockBreak(IToolStackView tool, ModifierEntry modifier, ToolHarvestContext context) {
         LivingEntity holder = context.getLiving();
         addCharge(tool, holder, 15.0f);
         if (charge(tool) >= 100.0f) {

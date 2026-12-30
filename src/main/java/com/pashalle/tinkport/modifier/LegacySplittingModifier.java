@@ -14,6 +14,7 @@ import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileShootModi
 import slimeknights.tconstruct.library.module.ModuleHookMap.Builder;
 import slimeknights.tconstruct.library.tools.capability.PersistentDataCapability;
 import slimeknights.tconstruct.library.tools.item.ModifiableItem;
+import slimeknights.tconstruct.library.modifiers.hook.build.ConditionalStatModifierHook;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -56,7 +57,7 @@ public final class LegacySplittingModifier extends Modifier implements Projectil
         double speed = velocity.length();
         float statVelocity = 1.0f;
         if (ammo.getItem() instanceof ModifiableItem) {
-            statVelocity = ToolStack.from(ammo).getStats().get(ToolStats.VELOCITY);
+            statVelocity = ConditionalStatModifierHook.getModifiedStat(ToolStack.from(ammo), shooter, ToolStats.VELOCITY);
         }
         if (statVelocity > 0.0f && Float.isFinite(statVelocity)) {
             speed /= statVelocity;
