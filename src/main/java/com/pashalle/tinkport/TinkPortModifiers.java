@@ -128,6 +128,31 @@ public final class TinkPortModifiers {
             MODIFIERS.registerDynamic("legacy_sponge_handle_durability");
     public static final DynamicModifier LEGACY_SPONGE_EXTRA_DURABILITY =
             MODIFIERS.registerDynamic("legacy_sponge_extra_durability");
+    // Handle and binding durability compensation for restored legacy melee materials.
+    public static final DynamicModifier LEGACY_OBSIDIAN_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_obsidian_handle_durability");
+    public static final DynamicModifier LEGACY_OBSIDIAN_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_obsidian_extra_durability");
+    public static final DynamicModifier LEGACY_PRISMARINE_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_prismarine_handle_durability");
+    public static final DynamicModifier LEGACY_PRISMARINE_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_prismarine_extra_durability");
+    public static final DynamicModifier LEGACY_MAGMA_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_magma_handle_durability");
+    public static final DynamicModifier LEGACY_MAGMA_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_magma_extra_durability");
+    public static final DynamicModifier LEGACY_EARTHSLIME_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_earthslime_handle_durability");
+    public static final DynamicModifier LEGACY_EARTHSLIME_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_earthslime_extra_durability");
+    public static final DynamicModifier LEGACY_SKYSLIME_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_skyslime_handle_durability");
+    public static final DynamicModifier LEGACY_SKYSLIME_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_skyslime_extra_durability");
+    public static final DynamicModifier LEGACY_BLAZEWOOD_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_blazewood_handle_durability");
+    public static final DynamicModifier LEGACY_BLAZEWOOD_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_blazewood_extra_durability");
     public static final StaticModifier<LegacyHoveringModifier> LEGACY_HOVERING =
             MODIFIERS.register("legacy_hovering", LegacyHoveringModifier::new);
     public static final StaticModifier<LegacyEndspeedModifier> LEGACY_ENDSPEED =
