@@ -69,7 +69,7 @@ public final class LegacyLuckModifier extends Modifier
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier,
                               ToolAttackContext context, float damageDealt) {
-        if (context.getLevel().isClientSide || damageDealt <= 0) {
+        if (context.getAttacker().level().isClientSide || damageDealt <= 0) {
             return;
         }
         // The old modifier made one independent 3% attempt per full heart
