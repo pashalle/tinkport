@@ -2,7 +2,7 @@ package com.pashalle.tinkport;
 
 import com.pashalle.tinkport.modifier.EmbossmentModifier;
 import com.pashalle.tinkport.modifier.FortifyModifier;
-import com.pashalle.tinkport.modifier.LegacyBaneOfArthropodsModifier;\nimport com.pashalle.tinkport.modifier.LegacyFieryModifier;\nimport com.pashalle.tinkport.modifier.LegacyDiamondModifier;\nimport com.pashalle.tinkport.modifier.LegacyHasteModifier;\nimport com.pashalle.tinkport.modifier.LegacySoulboundModifier;\nimport com.pashalle.tinkport.modifier.LegacyEmeraldModifier;
+import com.pashalle.tinkport.modifier.LegacyBaneOfArthropodsModifier;\nimport com.pashalle.tinkport.modifier.LegacyFieryModifier;\nimport com.pashalle.tinkport.modifier.LegacyDiamondModifier;\nimport com.pashalle.tinkport.modifier.LegacyHasteModifier;\nimport com.pashalle.tinkport.modifier.LegacySoulboundModifier;\nimport com.pashalle.tinkport.modifier.LegacySilktouchModifier;\nimport com.pashalle.tinkport.modifier.LegacyEmeraldModifier;
 import com.pashalle.tinkport.modifier.LegacyNecroticModifier;\nimport com.pashalle.tinkport.modifier.LegacyReinforcedModifier;\nimport com.pashalle.tinkport.modifier.LegacySharpnessModifier;\nimport com.pashalle.tinkport.modifier.LegacyKnockbackModifier;
 import com.pashalle.tinkport.modifier.LegacyShulkingModifier;
 import com.pashalle.tinkport.modifier.LegacyGlowingModifier;

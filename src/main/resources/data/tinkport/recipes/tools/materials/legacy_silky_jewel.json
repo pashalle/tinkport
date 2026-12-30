@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "tinkport:legacy_silky_cloth"
+    },
+    "B": {
+      "tag": "forge:gems/emerald"
+    }
+  },
+  "result": {
+    "item": "tinkport:legacy_silky_jewel"
+  }
+}

@@ -231,3 +231,12 @@ The implementation uses current TCon 3 tags for harvest, melee weapon, and range
 The 1.12 `ModSoulbound` is a single-application `ToolModifier` with only `DataAspect` and `SingleAspect`; unlike the modifiers registered with `ModifierAspect.freeModifier`, it does not consume an upgrade slot. Its recipe ingredient is one Nether Star. On normal player death it removes the tool from the drops before other death-inventory modifiers run, then transfers it from the old player instance to the respawned player. It deliberately does nothing when `keepInventory` is enabled and ignores fake players.
 
 TCon 3 already provides the equivalent soulbound volatile flag and death-retention handler. TinkPort registers `tinkport:legacy_soulbound` with the same `tconstruct:soulbound` volatile flag, but preserves the old Nether Star ingredient and slotless recipe instead of the modern Echo Shard and upgrade-slot cost. This reuses the current engine's death transfer rather than duplicating two overlapping player-death event handlers. Build and runtime verification are pending.
+
+
+## Legacy Silk Touch: enchantment and stat penalties
+
+The 1.12 `ModSilktouch` is a single-application upgrade that consumes one modifier slot. It adds vanilla Silk Touch, then subtracts three from mining speed and attack damage, clamping each result to at least one. It cannot coexist with Looting, Fortune, the Squeaky trait, or Luck.
+
+The original ingredient is one `silky_jewel`. Its crafting chain is also restored: eight string plus one gold ingot makes Silky Cloth; four Silky Cloth plus one emerald makes a Silky Jewel. TinkPort uses separate `legacy_silky_cloth` and `legacy_silky_jewel` item IDs, so the old string/gold recipe is preserved without replacing TCon 3's newer cobweb-and-rose-gold Silky Cloth. Their display models reuse current material textures; custom legacy artwork is not yet added.
+
+`tinkport:legacy_silktouch` implements the enchantment through TCon 3's `EnchantmentModifierHook` and the old stat penalties through `ToolStatsModifierHook`. The upgrade recipe consumes one upgrade slot. The old incompatibility rules still need a complete TCon 3 validation bridge; the 1.20.1 modifier system does not expose TCon 2's direct `canApplyTogether` contract, so those restrictions are not yet claimed as restored. Build and runtime verification are pending.

@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    {
+      "item": "tinkport:legacy_silky_jewel"
+    }
+  ],
+  "level": 1,
+  "result": "tinkport:legacy_silktouch",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}
