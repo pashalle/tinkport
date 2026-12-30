@@ -389,10 +389,10 @@ TinkPort now adds namespaced TCon 3 material definitions, head/handle/binding st
 
 | Legacy material | Head stats (durability / mining speed / attack / harvest tier) | Handle stats (multiplier / flat durability) | Extra durability | Legacy traits |
 |---|---:|---:|---:|---|
-| Ardite | 990 / 3.50 / 3.60 / Cobalt | 1.40 / -200 | 450 | Stonebound on head; Petramor by default |
-| Sponge | 1050 / 3.02 / 0.00 / Stone | 1.20 / +250 | 250 | Squeaky by default |
+| Ardite | 990 / 3.50 / 3.60 / Cobalt | 1.40 / -200 | 450 | 1816; Stonebound on head; Petramor by default |
+| Sponge | 1050 / 3.02 / 0.00 / Stone | 1.20 / +250 | 250 | 1810; Squeaky by default |
 
-The 1.12 ToolNBT calculation is (head durability + extra durability) × handle multiplier + handle flat durability. The new material traits preserve that calculation for the standard head/handle/binding assembly: Ardite applies +40% handle durability, -200 handle durability, and +630 binding durability; Sponge applies +20%, +250, and +300 respectively. These additions are separate data-driven modifiers, rather than changes to unrelated vanilla or TCon materials.
+The 1.12 ToolNBT calculation rounds the averaged extra-part durability, multiplies the head-plus-extra total by the averaged handle multiplier with a second rounding step, then adds the averaged flat handle durability. TCon 3's stat builder accumulates ADD modules before handle percentages, and its integer durability read truncates the final float. The data therefore encodes handle-flat / multiplier on the handle trait and unscaled extra durability on the binding trait, plus a small positive precision margin to keep the truncated value at the intended integer. For the standard one-head/one-handle/one-binding assembly this yields Ardite 1816 durability and Sponge 1810, matching 1.12.
 
 **Remaining integration work:** Ardite's recipe currently consumes the forge:ingots/ardite tag. TinkPort has not yet restored Ardite ore generation, ore/raw/ingot items, its smeltery fluid, or the associated smelting/casting chain. Sponge currently consumes the vanilla sponge item. Custom tool definitions with repeated or unusual handle/binding layouts still need stat-parity review.
 
@@ -404,16 +404,16 @@ The 1.12 registry assigned melee-tool head, handle, and extra-part stats to seve
 
 | Legacy material → TCon 3 ID | Head durability / speed / attack / old tier | Handle multiplier / flat durability | Extra durability | Resulting old-formula durability |
 |---|---:|---:|---:|---:|
-| Obsidian → `tconstruct:obsidian` | 139 / 7.07 / 4.20 / Cobalt | 0.90 / -100 | 90 | 106.1 |
+| Obsidian → `tconstruct:obsidian` | 139 / 7.07 / 4.20 / Cobalt | 0.90 / -100 | 90 | 106 |
 | Prismarine → `tconstruct:prismarine` | 430 / 5.50 / 6.20 / Iron | 0.60 / -150 | 100 | 168 |
-| Magmaslime → `tconstruct:magma` | 600 / 2.10 / 7.00 / Stone | 0.85 / -200 | 150 | 437.5 |
+| Magmaslime → `tconstruct:magma` | 600 / 2.10 / 7.00 / Stone | 0.85 / -200 | 150 | 438 |
 | Green slime → `tconstruct:earthslime` | 1000 / 4.24 / 1.80 / Stone | 0.70 / 0 | 350 | 945 |
 | Blue slime → `tconstruct:skyslime` | 780 / 4.03 / 1.80 / Stone | 1.30 / -50 | 200 | 1224 |
 | Firewood → `tconstruct:blazewood` | 550 / 6.00 / 5.50 / Stone | 1.00 / -200 | 150 | 500 |
 
 Old harvest tiers are mapped to the equivalent modern Minecraft tier IDs: Stone→wood, Iron→stone, Diamond→iron, Obsidian→diamond, and Cobalt→netherite. The TCon 3 material asset generators now list the new stat types so tool-part textures can be generated. Obsidian's material definition is enabled for crafting again; its existing TCon 3 material recipe is reused. The other five existing material recipes are also reused.
 
-To preserve the old durability formula for one head, one handle, and one binding, each new handle stat supplies the original percentage delta and a data-driven handle trait supplies its flat durability. The binding trait supplies `extra durability × handle multiplier`. The resulting values in the last table column are calculated from `(head + extra) × handle multiplier + flat handle durability`.
+TCon 3's `FloatToolStat` computes `(base + additions) × (1 + percentage) × multiplier`; all `stat_boost` ADD modules therefore receive the handle percentage. TinkPort divides the old flat handle bonus by the handle multiplier before adding it, and adds the raw extra-part amount on the binding trait. This algebraically produces the old post-multiplier flat bonus. Because TCon 3's `StatsNBT.getInt` truncates instead of rounding, the binding amount carries a small positive precision margin; Magma also receives the additional half-point needed to reproduce 1.12's `Math.round(637.5) = 638`. For the standard part arrangement the final integer durability matches the old calculation: Obsidian 106, Prismarine 168, Magma 438, Earthslime 945, Skyslime 1224, and Blazewood 500.
 
 **Still not restored by this material pass:** the old Green/Blue Slimey trait entity-spawn behavior; exact TCon 2 bow, bowstring, shaft, and fletching stat conversions; repeated/unusual tool-part layouts; and any missing material processing, fluids, ore generation, or worldgen. Blazewood uses TCon 3's native `autosmelt` modifier alongside its native `spectral` trait. These resources have not been tested in a running Forge game.
 
