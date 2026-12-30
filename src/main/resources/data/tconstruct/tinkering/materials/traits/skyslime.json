@@ -1,0 +1,16 @@
+{
+  "perStat": {
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_skyslime_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_skyslime_extra_durability"
+      }
+    ]
+  }
+}
