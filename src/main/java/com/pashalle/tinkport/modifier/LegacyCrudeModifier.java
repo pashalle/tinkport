@@ -9,7 +9,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap.Builder;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-/** Restores Crude's level-scaled bonus against targets with no armor. */
+/** Restores TCon 2 Crude's 5% per level damage bonus against unarmored targets. */
 public final class LegacyCrudeModifier extends Modifier implements MeleeDamageModifierHook {
     @Override
     protected void registerHooks(Builder hookBuilder) {
