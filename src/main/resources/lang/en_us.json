@@ -150,5 +150,17 @@
   "modifier.tinkport.legacy_established.description": "Adds a 33% chance for +1 block XP and increases mob XP by the legacy 1.25×-plus-random formula.",
   "modifier.tinkport.legacy_flammable": "Flammable (Legacy)",
   "modifier.tinkport.legacy_flammable.flavor": "A volatile tool retaliates against attackers and burns away fire.",
-  "modifier.tinkport.legacy_flammable.description": "Sets attackers on fire for 3 seconds; while blocking, cancels fire damage and consumes 3 tool durability."
+  "modifier.tinkport.legacy_flammable.description": "Sets attackers on fire for 3 seconds; while blocking, cancels fire damage and consumes 3 tool durability.",
+  "modifier.tinkport.legacy_freezing": "Freezing (Legacy)",
+  "modifier.tinkport.legacy_freezing.flavor": "A cold strike slows its target.",
+  "modifier.tinkport.legacy_freezing.description": "Applies Slowness for 30 ticks, increasing the amplifier by one each hit up to IV.",
+  "modifier.tinkport.legacy_prickly": "Prickly (Legacy)",
+  "modifier.tinkport.legacy_prickly.flavor": "A sharp edge adds a second, armor-piercing wound.",
+  "modifier.tinkport.legacy_prickly.description": "After a successful hit, deals a small randomized armor-bypassing secondary hit.",
+  "modifier.tinkport.legacy_splinters": "Splinters (Legacy)",
+  "modifier.tinkport.legacy_splinters.flavor": "Sharp fragments punish careless handling.",
+  "modifier.tinkport.legacy_splinters.description": "After a hit or block break, has a 1-in-150 chance to deal 0.1 armor-bypassing damage to the wielder.",
+  "modifier.tinkport.legacy_squeaky": "Squeaky (Legacy)",
+  "modifier.tinkport.legacy_squeaky.flavor": "The tool refuses to hurt anything; it only squeaks.",
+  "modifier.tinkport.legacy_squeaky.description": "Deals no melee damage, applies Silk Touch, and squeaks on attack."
 }

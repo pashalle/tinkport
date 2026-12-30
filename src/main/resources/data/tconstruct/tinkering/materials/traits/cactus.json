@@ -1,0 +1,13 @@
+{
+  "default": [
+    { "level": 1, "name": "tconstruct:spiny" }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      { "level": 1, "name": "tinkport:legacy_prickly" }
+    ],
+    "tconstruct:armor": [
+      { "level": 1, "name": "tconstruct:thorns" }
+    ]
+  }
+}

@@ -29,6 +29,10 @@ import com.pashalle.tinkport.modifier.LegacyLightweightModifier;
 import com.pashalle.tinkport.modifier.LegacyDiamondModifier;
 import com.pashalle.tinkport.modifier.LegacyEmeraldModifier;
 import com.pashalle.tinkport.modifier.LegacyFieryModifier;
+import com.pashalle.tinkport.modifier.LegacyFreezingModifier;
+import com.pashalle.tinkport.modifier.LegacyPricklyModifier;
+import com.pashalle.tinkport.modifier.LegacySplintersModifier;
+import com.pashalle.tinkport.modifier.LegacySqueakyModifier;
 import com.pashalle.tinkport.modifier.LegacyFinsModifier;
 import com.pashalle.tinkport.modifier.LegacyFracturedModifier;
 import com.pashalle.tinkport.modifier.LegacyGlowingModifier;
@@ -131,6 +135,14 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_poisonous", LegacyPoisonousModifier::new);
     public static final StaticModifier<LegacySuperheatModifier> LEGACY_SUPERHEAT =
             MODIFIERS.register("legacy_superheat", LegacySuperheatModifier::new);
+    public static final StaticModifier<LegacyFreezingModifier> LEGACY_FREEZING =
+            MODIFIERS.register("legacy_freezing", LegacyFreezingModifier::new);
+    public static final StaticModifier<LegacyPricklyModifier> LEGACY_PRICKLY =
+            MODIFIERS.register("legacy_prickly", LegacyPricklyModifier::new);
+    public static final StaticModifier<LegacySplintersModifier> LEGACY_SPLINTERS =
+            MODIFIERS.register("legacy_splinters", LegacySplintersModifier::new);
+    public static final StaticModifier<LegacySqueakyModifier> LEGACY_SQUEAKY =
+            MODIFIERS.register("legacy_squeaky", LegacySqueakyModifier::new);
     public static final StaticModifier<LegacyBaconliciousModifier> LEGACY_BACONLICIOUS =
             MODIFIERS.register("legacy_baconlicious", LegacyBaconliciousModifier::new);
     public static final StaticModifier<LegacyPetramorModifier> LEGACY_PETRAMOR =

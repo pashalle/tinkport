@@ -318,3 +318,15 @@ The source-level comparison and adapters now include four more 1.12 material tra
 - **Superheat** on the head stat of modern magma: against a burning target, adds 35% of base attack damage. The current adapter covers melee and monster-melee damage hooks; ranged damage parity remains pending.
 
 The earlier trait batch now retains the native TCon 3 traits in every modified default list and preserves existing per-stat entries: wood/cultivated, rock/stonebound, bone/pierce, manyullyn/ambush, lead/heavy, bronze/maintained, scorched stone/scorching, cobalt/lightweight, prismarine's ammunition and shell traits, knight's slime's default and armor traits, and silver's armor/melee/ranged traits. The material JSON overlays use the TCon namespace to merge into the existing material records. Build and runtime verification remain pending.
+
+
+## Legacy on-hit traits: Freezing, Prickly, Splinters, and Squeaky
+
+The next adapters restore the following 1.12 behaviors:
+
+- **Freezing** on ice: each hit applies Slowness for 30 ticks; if Slowness is already active, the amplifier increases by one, capped at IV.
+- **Prickly** on cactus heads: a successful hit triggers a randomized secondary cactus-style damage amount, using TCon 3's armor-piercing damage type.
+- **Splinters** is registered for embossment and future material compatibility: after a successful/failed melee attempt or block break, it has a 1-in-150 chance to deal 0.1 armor-piercing damage to the wielder while preserving the wielder's invulnerability timer. It was not assigned to a built-in material in the pinned 1.12 `TinkerMaterials` file.
+- **Squeaky** is mapped from the removed Sponge material to Wool as an explicit fallback. It applies Silk Touch, makes melee damage zero, and plays the TCon squeak sound on attack. Its old incompatibilities with Luck, Fortune, and Looting still need a general modifier/enchantment validation bridge.
+
+The modern Ice and Wool traits are retained alongside the legacy defaults; Cactus retains its native Spiny and Thorns traits, with Prickly added only to the head stat. The exact Sponge-to-Wool material mapping is a compatibility approximation because Sponge is not a TCon 3 material. Build/runtime verification is pending.
