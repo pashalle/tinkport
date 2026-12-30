@@ -60,5 +60,6 @@
   "modifier.tinkport.legacy_electrum_handle_durability": "Electrum Handle Durability",
   "modifier.tinkport.legacy_electrum_extra_durability": "Electrum Extra Durability",
   "modifier.tinkport.legacy_steel_handle_durability": "Steel Handle Durability",
-  "modifier.tinkport.legacy_steel_extra_durability": "Steel Extra Durability"
+  "modifier.tinkport.legacy_steel_extra_durability": "Steel Extra Durability",
+  "modifier.tinkport.legacy_enderference": "Enderference"
 }
