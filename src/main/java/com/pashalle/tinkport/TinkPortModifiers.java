@@ -11,6 +11,7 @@ import com.pashalle.tinkport.modifier.LegacyCrudeModifier;
 import com.pashalle.tinkport.modifier.LegacyBreakableModifier;
 import com.pashalle.tinkport.modifier.LegacyHoveringModifier;
 import com.pashalle.tinkport.modifier.LegacyEndspeedModifier;
+import com.pashalle.tinkport.modifier.LegacySplittingModifier;
 import com.pashalle.tinkport.modifier.LegacyWritableModifier;
 import com.pashalle.tinkport.modifier.LegacyTastyModifier;
 import com.pashalle.tinkport.modifier.LegacyMagneticModifier;
@@ -118,6 +119,8 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_hovering", LegacyHoveringModifier::new);
     public static final StaticModifier<LegacyEndspeedModifier> LEGACY_ENDSPEED =
             MODIFIERS.register("legacy_endspeed", LegacyEndspeedModifier::new);
+    public static final StaticModifier<LegacySplittingModifier> LEGACY_SPLITTING =
+            MODIFIERS.register("legacy_splitting", LegacySplittingModifier::new);
 
     public static final StaticModifier<LegacyAquadynamicModifier> LEGACY_AQUADYNAMIC =
             MODIFIERS.register("legacy_aquadynamic", LegacyAquadynamicModifier::new);

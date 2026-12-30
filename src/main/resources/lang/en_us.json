@@ -198,5 +198,8 @@
   "modifier.tinkport.legacy_hovering.description": "Halves launch velocity and compensates for 95% of normal gravity while restoring ordinary drag.",
   "modifier.tinkport.legacy_endspeed": "Endspeed (Legacy)",
   "modifier.tinkport.legacy_endspeed.flavor": "A projectile ignores drag and travels almost straight forever.",
-  "modifier.tinkport.legacy_endspeed.description": "Reduces launch velocity to one tenth, disables gravity, and compensates for projectile drag with a tiny downward drift."
+  "modifier.tinkport.legacy_endspeed.description": "Reduces launch velocity to one tenth, disables gravity, and compensates for projectile drag with a tiny downward drift.",
+  "modifier.tinkport.legacy_splitting": "Splitting (Legacy)",
+  "modifier.tinkport.legacy_splitting.flavor": "A brittle shaft may split into a second projectile.",
+  "modifier.tinkport.legacy_splitting.description": "On each shot, has a 50% chance to create a second arrow without consuming extra ammo or bow durability. The extra shot receives additional spread."
 }

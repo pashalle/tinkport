@@ -375,3 +375,8 @@ Where a stat-specific legacy trait list replaces its default list, the current T
 - **Splintering** is attached to Bone heads. It leaves a 40-tick stacking marker, capped at six stages, and adds 0.3 melee damage per stage. The head-specific list repeats native Pierce; the old Fractured default remains on non-head stats, matching the old material's stat-specific trait assignment.
 
 The old Squeaky host was Sponge, not Wool. The earlier Wool assignment has been removed; Squeaky remains registered but unassigned until the legacy Sponge material and its part data are restored. Build/runtime parity pending.
+
+
+## Legacy Splitting: probabilistic second projectile
+
+The 1.12 Bone shaft trait had a 50% chance after a bow shot to set the projectile count to two, prevent the second projectile from consuming additional ammunition or durability, and add 3 points of bonus inaccuracy. TCon 3's standard multishot count is configured on the launcher, so changing that bow-level value from an arrow material trait would not preserve the old behavior. TinkPort instead hooks the modifiable projectile after the primary arrow is fired, creates a second arrow from a one-item copy of the already-consumed ammo, applies the TCon projectile initialization and hooks, then marks that arrow to suppress recursive splitting. It therefore incurs no extra ammo or bow durability cost. The extra arrow is given 3 inaccuracy on its own launch call; exact interaction with modern ammo accuracy modifiers remains a parity item for the later runtime pass.
