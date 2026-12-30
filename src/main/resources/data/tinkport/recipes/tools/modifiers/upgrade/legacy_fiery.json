@@ -1,0 +1,23 @@
+{
+  "type": "tconstruct:incremental_modifier",
+  "amount_per_item": 1,
+  "input": {
+    "item": "minecraft:blaze_powder"
+  },
+  "needed_per_level": 25,
+  "level": {
+    "max": 5
+  },
+  "result": "tinkport:legacy_fiery",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": [
+    {
+      "tag": "tconstruct:modifiable/melee"
+    },
+    {
+      "tag": "tconstruct:modifiable/ranged"
+    }
+  ]
+}
