@@ -211,3 +211,16 @@ The 1.12 `ModDiamond` is a one-application modifier that adds 500 durability, on
 TCon 3's same-named Diamond and Emerald modifiers use different stat amounts and tier behavior. TinkPort adds `legacy_diamond` and `legacy_emerald` as separate IDs with `ToolStatsModifierHook` implementations. Emerald recomputes original durability from the material-stat list and its per-part scale factors in the tool definition, avoiding contamination from the modifiers that run earlier in the rebuild. Both recipes accept the corresponding Forge gem tag and consume one upgrade slot.
 
 The old tier ladder was numeric (Stone 0, Iron 1, Diamond 2, Obsidian 3, Cobalt 4), while TCon 3 stores Forge `Tier` values. The adapter advances one position in Forge's registered tier order and caps Emerald at `minecraft:diamond` and Diamond at `minecraft:netherite` as the closest current progression points to the old Diamond and Obsidian caps. Since third-party tier sorting can change that order, the helper refuses to advance if either bound is absent from the registry. This is a platform mapping, not an assertion that the old numeric tiers and Forge tiers are identical. Build and runtime verification are pending.
+
+
+## Legacy Haste: three separate stat curves
+
+The 1.12 `ModHaste(50)` has five levels and 50 redstone progress per level. It excludes tools in the old `NO_MELEE` category, then applies effects by category:
+
+- Harvest tools: each progress adds `0.15 - 0.05 × speed/15` while speed is at most 15; `0.1 - 0.05 × (speed - 15)/10` while speed is at most 25; and `0.05` above 25. Each complete level adds another flat 0.5 mining speed.
+- Weapons: attack speed increases by 0.2 per full level, equivalently 0.004 per redstone progress.
+- Launchers: draw speed increases proportionally by 0.1 per full level, equivalently 0.002 (0.2%) per progress.
+
+TCon 3's native Haste applies different mining-speed behavior, so TinkPort restores the old curves as `tinkport:legacy_haste` through `ToolStatsModifierHook`. It queries the tool's current stat builder value so the harvest curve starts from the speed already contributed by its material parts and earlier stat modifiers. The two incremental recipes accept redstone dust (one progress) and redstone blocks (nine progress) and retain the five-level, 50-per-level progression.
+
+The implementation uses current TCon 3 tags for harvest, melee weapon, and ranged tools in place of the old `Category` set. That mapping and the exclusion behavior for legacy `NO_MELEE` tool categories need runtime verification against special tools. Build and runtime verification are pending.

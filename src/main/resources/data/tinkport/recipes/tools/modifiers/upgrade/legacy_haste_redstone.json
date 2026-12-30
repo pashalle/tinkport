@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:incremental_modifier",
+  "amount_per_item": 1,
+  "input": {
+    "item": "minecraft:redstone"
+  },
+  "needed_per_level": 50,
+  "level": {
+    "max": 5
+  },
+  "result": "tinkport:legacy_haste",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}
