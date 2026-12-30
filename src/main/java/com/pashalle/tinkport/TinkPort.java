@@ -3,13 +3,12 @@ package com.pashalle.tinkport;
 import com.pashalle.tinkport.event.BeheadingCompatibilityEvents;
 import com.pashalle.tinkport.event.LegacyEstablishedEvents;
 import com.pashalle.tinkport.event.LegacyFinsEvents;
-import com.pashalle.tinkport.event.LegacySpikyEvents;
-import com.pashalle.tinkport.event.LegacyTimedEffectsEvents;
-import com.pashalle.tinkport.event.LegacyTastyEvents;
-import com.pashalle.tinkport.event.LegacyTimedEffectsEvents;
-import com.pashalle.tinkport.event.LegacyTastyEvents;
 import com.pashalle.tinkport.event.LegacyFlammableEvents;
 import com.pashalle.tinkport.event.LegacyGlowingEvents;
+import com.pashalle.tinkport.event.LegacyProjectileMovementEvents;
+import com.pashalle.tinkport.event.LegacySpikyEvents;
+import com.pashalle.tinkport.event.LegacyTastyEvents;
+import com.pashalle.tinkport.event.LegacyTimedEffectsEvents;
 import com.pashalle.tinkport.event.MendingMossEvents;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -18,11 +17,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Standalone legacy-feature addon for Tinkers' Construct 3.
- *
- * TCon remains the source of truth for tool, material, and modifier internals.
- */
+/** Standalone legacy-feature addon for Tinkers' Construct 3. */
 @Mod(TinkPort.MOD_ID)
 public final class TinkPort {
     public static final String MOD_ID = "tinkport";
@@ -37,9 +32,8 @@ public final class TinkPort {
         MinecraftForge.EVENT_BUS.register(new MendingMossEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyGlowingEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyFinsEvents());
+        MinecraftForge.EVENT_BUS.register(new LegacyProjectileMovementEvents());
         MinecraftForge.EVENT_BUS.register(new LegacySpikyEvents());
-        MinecraftForge.EVENT_BUS.register(new LegacyTimedEffectsEvents());
-        MinecraftForge.EVENT_BUS.register(new LegacyTastyEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyTimedEffectsEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyTastyEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyEstablishedEvents());

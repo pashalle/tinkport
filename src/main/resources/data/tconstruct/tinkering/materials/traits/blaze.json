@@ -1,0 +1,7 @@
+{
+  "perStat": {
+    "tconstruct:ammo": [
+      { "level": 1, "name": "tinkport:legacy_hovering" }
+    ]
+  }
+}

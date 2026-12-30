@@ -9,7 +9,8 @@
       { "level": 1, "name": "tinkport:legacy_splintering" }
     ],
     "tconstruct:ammo": [
-      { "level": 1, "name": "tconstruct:spike" }
+      { "level": 1, "name": "tconstruct:spike" },
+      { "level": 1, "name": "tinkport:legacy_splitting" }
     ],
     "tconstruct:armor": [
       { "level": 1, "name": "tconstruct:piercing_guard" }

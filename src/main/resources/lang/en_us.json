@@ -189,5 +189,14 @@
   "modifier.tinkport.legacy_unnatural.description": "Adds one mining speed for every harvest tier above the block's required tier.",
   "modifier.tinkport.legacy_splintering": "Splintering (Legacy)",
   "modifier.tinkport.legacy_splintering.flavor": "Repeated hits leave splinters that make the next strike hurt more.",
-  "modifier.tinkport.legacy_splintering.description": "Hits build a 40-tick stack up to six stages; each stage adds 0.3 melee damage."
+  "modifier.tinkport.legacy_splintering.description": "Hits build a 40-tick stack up to six stages; each stage adds 0.3 melee damage.",
+  "modifier.tinkport.legacy_breakable": "Breakable (Legacy)",
+  "modifier.tinkport.legacy_breakable.flavor": "This shaft may shatter when its projectile strikes a block.",
+  "modifier.tinkport.legacy_breakable.description": "Projectiles have a 50% chance to break on block impact.",
+  "modifier.tinkport.legacy_hovering": "Hovering (Legacy)",
+  "modifier.tinkport.legacy_hovering.flavor": "A slow, floating projectile lingers in the air.",
+  "modifier.tinkport.legacy_hovering.description": "Halves launch velocity and compensates for 95% of normal gravity while restoring ordinary drag.",
+  "modifier.tinkport.legacy_endspeed": "Endspeed (Legacy)",
+  "modifier.tinkport.legacy_endspeed.flavor": "A projectile ignores drag and travels almost straight forever.",
+  "modifier.tinkport.legacy_endspeed.description": "Reduces launch velocity to one tenth, disables gravity, and compensates for projectile drag with a tiny downward drift."
 }

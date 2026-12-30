@@ -1,0 +1,11 @@
+{
+  "perStat": {
+    "tconstruct:ammo": [
+      { "level": 1, "name": "tconstruct:hover" },
+      { "level": 1, "name": "tinkport:legacy_endspeed" }
+    ],
+    "tconstruct:ribcage": [
+      { "level": 1, "name": "tconstruct:float" }
+    ]
+  }
+}

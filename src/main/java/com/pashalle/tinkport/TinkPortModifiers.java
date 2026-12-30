@@ -8,6 +8,9 @@ import com.pashalle.tinkport.modifier.LegacyBaneOfArthropodsModifier;
 import com.pashalle.tinkport.modifier.LegacyBlastingModifier;
 import com.pashalle.tinkport.modifier.LegacyCheapskateModifier;
 import com.pashalle.tinkport.modifier.LegacyCrudeModifier;
+import com.pashalle.tinkport.modifier.LegacyBreakableModifier;
+import com.pashalle.tinkport.modifier.LegacyHoveringModifier;
+import com.pashalle.tinkport.modifier.LegacyEndspeedModifier;
 import com.pashalle.tinkport.modifier.LegacyWritableModifier;
 import com.pashalle.tinkport.modifier.LegacyTastyModifier;
 import com.pashalle.tinkport.modifier.LegacyMagneticModifier;
@@ -23,9 +26,6 @@ import com.pashalle.tinkport.modifier.LegacyDenseModifier;
 import com.pashalle.tinkport.modifier.LegacyDuritosModifier;
 import com.pashalle.tinkport.modifier.LegacyEcologicalModifier;
 import com.pashalle.tinkport.modifier.LegacyHeavyModifier;
-import com.pashalle.tinkport.modifier.LegacyInsatiableModifier;
-import com.pashalle.tinkport.modifier.LegacyMagneticModifier;
-import com.pashalle.tinkport.modifier.LegacyMomentumModifier;
 import com.pashalle.tinkport.modifier.LegacyPoisonousModifier;
 import com.pashalle.tinkport.modifier.LegacySuperheatModifier;
 import com.pashalle.tinkport.modifier.LegacyBaconliciousModifier;
@@ -112,6 +112,12 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_creative", LegacyCreativeModifier::new);
     public static final StaticModifier<LegacyFinsModifier> LEGACY_FINS =
             MODIFIERS.register("legacy_fins", LegacyFinsModifier::new);
+    public static final StaticModifier<LegacyBreakableModifier> LEGACY_BREAKABLE =
+            MODIFIERS.register("legacy_breakable", LegacyBreakableModifier::new);
+    public static final StaticModifier<LegacyHoveringModifier> LEGACY_HOVERING =
+            MODIFIERS.register("legacy_hovering", LegacyHoveringModifier::new);
+    public static final StaticModifier<LegacyEndspeedModifier> LEGACY_ENDSPEED =
+            MODIFIERS.register("legacy_endspeed", LegacyEndspeedModifier::new);
 
     public static final StaticModifier<LegacyAquadynamicModifier> LEGACY_AQUADYNAMIC =
             MODIFIERS.register("legacy_aquadynamic", LegacyAquadynamicModifier::new);
@@ -159,12 +165,6 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_ecological", LegacyEcologicalModifier::new);
     public static final StaticModifier<LegacyHeavyModifier> LEGACY_HEAVY =
             MODIFIERS.register("legacy_heavy", LegacyHeavyModifier::new);
-    public static final StaticModifier<LegacyInsatiableModifier> LEGACY_INSATIABLE =
-            MODIFIERS.register("legacy_insatiable", LegacyInsatiableModifier::new);
-    public static final StaticModifier<LegacyMagneticModifier> LEGACY_MAGNETIC =
-            MODIFIERS.register("legacy_magnetic", LegacyMagneticModifier::new);
-    public static final StaticModifier<LegacyMomentumModifier> LEGACY_MOMENTUM =
-            MODIFIERS.register("legacy_momentum", LegacyMomentumModifier::new);
     public static final StaticModifier<LegacyPoisonousModifier> LEGACY_POISONOUS =
             MODIFIERS.register("legacy_poisonous", LegacyPoisonousModifier::new);
     public static final StaticModifier<LegacySuperheatModifier> LEGACY_SUPERHEAT =
