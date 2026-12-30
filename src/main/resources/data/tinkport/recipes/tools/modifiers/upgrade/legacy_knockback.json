@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:incremental_modifier",
+  "amount_per_item": 1,
+  "input": {
+    "tag": "tinkport:legacy_knockback_inputs"
+  },
+  "needed_per_level": 10,
+  "level": {
+    "max": 99
+  },
+  "result": "tinkport:legacy_knockback",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}

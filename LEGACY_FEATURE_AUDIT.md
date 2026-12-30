@@ -173,3 +173,10 @@ TinkPort registers the restored behavior as `tinkport:legacy_necrotic`. The reci
 The 1.12 `ModAntiMonsterType` was instantiated for arthropods as `bane_of_arthopods` (the original identifier's spelling) and for undead as `smite`. Both used five levels, 24 progress items per level, and `7 / 24` bonus damage per item. TCon 3's `bane_of_sssss` is not a direct replacement: it adds a smaller per-level bonus, also targets creepers, and applies Slowness. TCon 3's `smite` also has a different per-level bonus and recipe.
 
 TinkPort now restores the arthropod branch as `tinkport:legacy_bane_of_arthropods`. Its incremental recipe consumes fermented spider eyes, with 24 items per level and a five-level cap. The damage hook applies the original progress-scaled bonus only to entities whose mob type is arthropod. This first adapter currently covers TCon 3 melee damage hooks; projectile parity remains part of the ranged-combat port. Build verification and runtime parity are pending.
+
+
+## Legacy Knockback: progress-based melee impulse
+
+The 1.12 `ModKnockback` is a 99-level `ModifierTrait` with ten progress items per level. Both a regular piston and a sticky piston are accepted, and each progress item adds exactly 0.1 to the calculated melee knockback. It does not define projectile knockback or sling behavior itself.
+
+TCon 3's native `tconstruct:knockback` applies a different amount per level and also participates in projectile, armor-attribute, and sling systems. TinkPort therefore adds `tinkport:legacy_knockback`, with a tag containing the two legacy piston ingredients and an incremental recipe requiring ten pistons per level. Its melee hook adds 0.1 per total progress, including partial progress. The old `ModifierTrait` path consumes one upgrade slot per full level. Player melee knockback is implemented; parity for TCon 3 monster tool attacks is not yet established because the modern monster-hit callback does not return a replacement knockback value. Build and runtime verification are pending.

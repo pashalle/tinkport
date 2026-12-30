@@ -3,7 +3,7 @@ package com.pashalle.tinkport;
 import com.pashalle.tinkport.modifier.EmbossmentModifier;
 import com.pashalle.tinkport.modifier.FortifyModifier;
 import com.pashalle.tinkport.modifier.LegacyBaneOfArthropodsModifier;
-import com.pashalle.tinkport.modifier.LegacyNecroticModifier;
+import com.pashalle.tinkport.modifier.LegacyNecroticModifier;\nimport com.pashalle.tinkport.modifier.LegacyKnockbackModifier;
 import com.pashalle.tinkport.modifier.LegacyShulkingModifier;
 import com.pashalle.tinkport.modifier.LegacyGlowingModifier;
 import com.pashalle.tinkport.modifier.MendingMossModifier;
