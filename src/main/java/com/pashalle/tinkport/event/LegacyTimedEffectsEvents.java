@@ -22,6 +22,7 @@ public final class LegacyTimedEffectsEvents {
         }
         LegacyTimedEffects.tick(living, "momentum");
         LegacyTimedEffects.tick(living, "insatiable");
+        LegacyTimedEffects.tick(living, "splintering");
     }
 
     private static void pullItems(LivingEntity living, int level) {

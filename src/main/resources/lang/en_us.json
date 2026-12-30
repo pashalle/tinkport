@@ -183,5 +183,11 @@
   "modifier.tinkport.legacy_magnetic.description": "After a block break or melee hit, pulls nearby items for 30 ticks. Range and force follow the old material-trait level.",
   "modifier.tinkport.legacy_momentum": "Momentum (Legacy)",
   "modifier.tinkport.legacy_momentum.flavor": "Every block broken builds momentum for the next.",
-  "modifier.tinkport.legacy_momentum.description": "Each block break increases the Momentum level up to 32; mining speed increases by the active level divided by 80."
+  "modifier.tinkport.legacy_momentum.description": "Each block break increases the Momentum level up to 32; mining speed increases by the active level divided by 80.",
+  "modifier.tinkport.legacy_unnatural": "Unnatural (Legacy)",
+  "modifier.tinkport.legacy_unnatural.flavor": "A high-tier tool tears through blocks beneath its harvest level.",
+  "modifier.tinkport.legacy_unnatural.description": "Adds one mining speed for every harvest tier above the block's required tier.",
+  "modifier.tinkport.legacy_splintering": "Splintering (Legacy)",
+  "modifier.tinkport.legacy_splintering.flavor": "Repeated hits leave splinters that make the next strike hurt more.",
+  "modifier.tinkport.legacy_splintering.description": "Hits build a 40-tick stack up to six stages; each stage adds 0.3 melee damage."
 }
