@@ -1,0 +1,15 @@
+{
+  "default": [
+    { "level": 1, "name": "tconstruct:dwarven" },
+    { "level": 1, "name": "tinkport:legacy_established" }
+  ],
+  "perStat": {
+    "tconstruct:armor": [
+      { "level": 1, "name": "tconstruct:depth_protection" }
+    ],
+    "tconstruct:skull": [
+      { "level": 1, "name": "tconstruct:respiration_skull" },
+      { "level": 1, "name": "tconstruct:drowned_disguise" }
+    ]
+  }
+}

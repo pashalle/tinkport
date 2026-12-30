@@ -1,0 +1,14 @@
+{
+  "default": [
+    { "level": 1, "name": "tconstruct:tasty" }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      { "level": 1, "name": "tinkport:legacy_baconlicious" }
+    ],
+    "tconstruct:skull": [
+      { "level": 1, "name": "tconstruct:vital_protection_skull" },
+      { "level": 1, "name": "tconstruct:zombified_piglin_disguise" }
+    ]
+  }
+}

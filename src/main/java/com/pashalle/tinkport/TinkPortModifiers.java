@@ -17,6 +17,11 @@ import com.pashalle.tinkport.modifier.LegacyEcologicalModifier;
 import com.pashalle.tinkport.modifier.LegacyHeavyModifier;
 import com.pashalle.tinkport.modifier.LegacyPoisonousModifier;
 import com.pashalle.tinkport.modifier.LegacySuperheatModifier;
+import com.pashalle.tinkport.modifier.LegacyBaconliciousModifier;
+import com.pashalle.tinkport.modifier.LegacyPetramorModifier;
+import com.pashalle.tinkport.modifier.LegacyStiffModifier;
+import com.pashalle.tinkport.modifier.LegacyEstablishedModifier;
+import com.pashalle.tinkport.modifier.LegacyFlammableModifier;
 import com.pashalle.tinkport.modifier.LegacyCrumblingModifier;
 import com.pashalle.tinkport.modifier.LegacyStoneboundModifier;
 import com.pashalle.tinkport.modifier.LegacyJaggedModifier;
@@ -126,6 +131,16 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_poisonous", LegacyPoisonousModifier::new);
     public static final StaticModifier<LegacySuperheatModifier> LEGACY_SUPERHEAT =
             MODIFIERS.register("legacy_superheat", LegacySuperheatModifier::new);
+    public static final StaticModifier<LegacyBaconliciousModifier> LEGACY_BACONLICIOUS =
+            MODIFIERS.register("legacy_baconlicious", LegacyBaconliciousModifier::new);
+    public static final StaticModifier<LegacyPetramorModifier> LEGACY_PETRAMOR =
+            MODIFIERS.register("legacy_petramor", LegacyPetramorModifier::new);
+    public static final StaticModifier<LegacyStiffModifier> LEGACY_STIFF =
+            MODIFIERS.register("legacy_stiff", LegacyStiffModifier::new);
+    public static final StaticModifier<LegacyEstablishedModifier> LEGACY_ESTABLISHED =
+            MODIFIERS.register("legacy_established", LegacyEstablishedModifier::new);
+    public static final StaticModifier<LegacyFlammableModifier> LEGACY_FLAMMABLE =
+            MODIFIERS.register("legacy_flammable", LegacyFlammableModifier::new);
     public static final StaticModifier<LegacyHellishModifier> LEGACY_HELLISH =
             MODIFIERS.register("legacy_hellish", LegacyHellishModifier::new);
     public static final StaticModifier<LegacyHolyModifier> LEGACY_HOLY =

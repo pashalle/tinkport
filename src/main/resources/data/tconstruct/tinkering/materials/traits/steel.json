@@ -1,0 +1,6 @@
+{
+  "default": [
+    { "level": 1, "name": "tconstruct:ductile" },
+    { "level": 1, "name": "tinkport:legacy_stiff" }
+  ]
+}

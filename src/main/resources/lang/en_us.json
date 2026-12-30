@@ -135,5 +135,20 @@
   "modifier.tinkport.legacy_poisonous.description": "Successful melee hits poison living targets for 101 ticks.",
   "modifier.tinkport.legacy_superheat": "Superheat (Legacy)",
   "modifier.tinkport.legacy_superheat.flavor": "An already-burning target is easier to damage.",
-  "modifier.tinkport.legacy_superheat.description": "Deals 35% of base attack damage as bonus damage against burning targets."
+  "modifier.tinkport.legacy_superheat.description": "Deals 35% of base attack damage as bonus damage against burning targets.",
+  "modifier.tinkport.legacy_baconlicious": "Baconlicious (Legacy)",
+  "modifier.tinkport.legacy_baconlicious.flavor": "Violence has a small chance to produce breakfast.",
+  "modifier.tinkport.legacy_baconlicious.description": "Has a 0.5% chance to drop bacon when breaking a block and a 5% chance when killing a target.",
+  "modifier.tinkport.legacy_petramor": "Petramor (Legacy)",
+  "modifier.tinkport.legacy_petramor.flavor": "Stone yields a little repair material.",
+  "modifier.tinkport.legacy_petramor.description": "Breaking a stone-material block has a 10% chance to repair 5 durability.",
+  "modifier.tinkport.legacy_stiff": "Stiff (Legacy)",
+  "modifier.tinkport.legacy_stiff.flavor": "A rigid tool helps brace a block.",
+  "modifier.tinkport.legacy_stiff.description": "While blocking, reduces incoming damage by 1, to a minimum of 1.",
+  "modifier.tinkport.legacy_established": "Established (Legacy)",
+  "modifier.tinkport.legacy_established.flavor": "Experience makes future experience come easier.",
+  "modifier.tinkport.legacy_established.description": "Adds a 33% chance for +1 block XP and increases mob XP by the legacy 1.25×-plus-random formula.",
+  "modifier.tinkport.legacy_flammable": "Flammable (Legacy)",
+  "modifier.tinkport.legacy_flammable.flavor": "A volatile tool retaliates against attackers and burns away fire.",
+  "modifier.tinkport.legacy_flammable.description": "Sets attackers on fire for 3 seconds; while blocking, cancels fire damage and consumes 3 tool durability."
 }
