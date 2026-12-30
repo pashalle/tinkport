@@ -2,7 +2,7 @@
   "type": "tconstruct:incremental_modifier",
   "amount_per_item": 1,
   "input": {
-    "item": "tconstruct:consecrated_soil"
+    "item": "tinkport:legacy_consecrated_soil"
   },
   "needed_per_level": 24,
   "level": {

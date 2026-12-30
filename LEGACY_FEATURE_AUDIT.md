@@ -256,13 +256,6 @@ The 1.12 `ModCreative` has no modifier-slot cost of its own and is hidden from t
 TinkPort restores it as `tinkport:legacy_creative`, using TCon 3's `VolatileDataModifierHook` and `ToolDataNBT.addSlots(SlotType.UPGRADE, count)`. The calculated slot amount is `level × (level + 1) / 2`, which reconstructs the full legacy total every time volatile tool data is rebuilt. The modifier is hidden and its recipe uses the old special-purpose item represented by `tinkport:legacy_creative_modifier`, with no slot cost. The item is registered but intentionally has no ordinary crafting recipe, matching the old creative-only modifier token role. The current recipe permits up to 99 applications; the old implementation did not define a practical hard cap, so this is a finite compatibility bound rather than a recovered 1.12 maximum. Build and runtime verification are pending.
 
 
-## Legacy Fins: underwater projectile inertia
-
-The 1.12 `ModFins` is a projectile-only modifier with no modifier-slot cost and two fish as its ingredient. In the old `EntityProjectileBase` movement loop, water first applied the regular air slowdown (0.99) and then an additional 0.60 multiplier. The Fins trait multiplied the velocity by the inverse of that combined slowdown and then applied only `1 - getSlowdown() × 0.8`. With the base projectile slowdown of 0.01, the resulting water inertia is 0.992 rather than the ordinary 0.594.
-
-TCon 3 exposes projectile water drag as the `tconstruct:water_inertia` tool stat. Its `PercentToolStat` has a hard maximum of 0.99, so the old 0.992 is not representable exactly; TinkPort raises the default 0.6 by 0.39, reaching the current API's maximum 0.99. Modifiable arrows and thrown ammunition read this stat when initialized and use it during each water tick, so this restores the old practical effect without a fragile global entity-tick event. `tinkport:legacy_fins` retains two fish and no slot cost, and targets `tconstruct:modifiable/ammo` (arrows, shuriken, throwing axes). This deliberately does not apply to launcher tools, unlike the separate modern TCon 3 Fins modifier. Build and runtime parity are pending.
-
-
 ## Legacy Smite: incremental undead damage
 
 The 1.12 `ModAntiMonsterType` also had an undead instance named `smite`. Like Bane of Arthropods, it had five levels, 24 progress items per level, and added `7 / 24` damage per invested item. Its item was Consecrated Soil, one per progress. The old category filter allowed harvest tools, weapons, and projectiles.
@@ -270,22 +263,11 @@ The 1.12 `ModAntiMonsterType` also had an undead instance named `smite`. Like Ba
 TinkPort registers `tinkport:legacy_smite` separately from modern TCon 3 Smite, because the native modifier uses a different five-item progression and damage value. It accepts the restored `tinkport:legacy_consecrated_soil` token, preserves the 24-per-level progression and five-level cap, and applies the old bonus to undead targets in player and monster melee damage hooks. The token currently has the legacy soil texture; the original soil block variants and graveyard-soil smelting chain are still in the block/material restoration pass. Ranged projectile damage integration remains pending.
 
 
-## Legacy Luck: probabilistic use-driven fortune
-
-The 1.12 `ModLuck` is available to harvest tools, weapons, and projectiles. It is a three-level trait whose first application costs one modifier slot; later progression is gained in use and does not consume additional slots. Every successful block break is one progress attempt. Each full two health points of successful melee damage is another attempt. Each attempt has a 3% chance to add one point of progress. The cumulative level thresholds are 60, 180, and 360 (60 × triangular numbers). Harvest tools gain Fortune up to the current Luck level, and weapons gain Looting up to that level. It is incompatible with Silk Touch.
-
-TinkPort registers `tinkport:legacy_luck` as a one-time upgrade with a lapis gem and one upgrade slot. The progress counter is stored in persistent tool data, so it survives tool rebuilds and save/reload without mutating the modifier list during hit or block-break callbacks. Player and monster melee hits share the same post-hit hook; block breaks use `BlockBreakModifierHook`. The enchantment hook returns the greater of existing Fortune/Looting and the earned Luck level, preserving higher native enchantments. This restores automatic progress and enchantment gain. The old manual progress application using Lapis Lazuli and Lapis Blocks is not yet reproduced, and the Silk Touch incompatibility still needs the validation bridge. Ranged projectile damage/use-attempt integration needs separate parity work. Build/runtime verification pending.
-
-
 ## Legacy Fins: projectile water drag
 
-The 1.12 `ModFins` is a projectile-only trait. After the projectile's ordinary movement slowdown has been applied, when it is in water it multiplies velocity by the inverse of that slowdown and then by `1 - getSlowdown() × 0.8`. With the legacy projectile's normal slowdown of 0.01 and water multiplier 0.60, the result is a post-drag velocity of exactly 0.992 times the pre-drag velocity. It does not alter the projectile's launch velocity or the bow's own stats.
+The 1.12 `ModFins` extends `ProjectileModifierTrait`, whose constructor follows `ModifierTrait`'s non-levelled path: it is a projectile-only trait and consumes one modifier slot. Its recipe accepts two fish. In the TCon 2 projectile update, the ordinary air slowdown and the extra water multiplier are applied first; the trait then restores velocity by the inverse of that combined slowdown and applies `1 - getSlowdown() × 0.8`. With the standard 0.01 projectile slowdown, the final velocity after each in-water movement step is 0.992 of the velocity before the ordinary drag.
 
-TCon 3 has no per-projectile movement callback. TinkPort adds `tinkport:legacy_fins` and records the launched projectile's water inertia through the projectile launch/thrown hooks. A server level-tick handler finds arrows carrying the modifier and corrects the just-applied water drag to the legacy 0.992 factor. For thrown TCon tools it reads the actual `WATER_INERTIA` stat from the thrown tool; for vanilla arrows it uses the vanilla `AbstractArrow` water inertia of 0.6. The recipe accepts two fish and is available to ranged launchers and thrown ammunition, matching the projectile-facing behavior rather than changing TCon 3's native `fins` modifier.
-
-The adapter is limited to `AbstractArrow` projectiles (including TCon's `ThrownTool`). Other custom `Projectile` subclasses do not use the same confirmed water-inertia path and remain outside this implementation pending a dedicated adapter. Runtime parity and client-side visual interpolation require testing.
-
-
+TinkPort registers `tinkport:legacy_fins` separately from modern TCon 3 Fins. It records the projectile's water inertia through the current launch/thrown hooks and adjusts the post-tick drag on the server for `AbstractArrow` instances, including TCon's `ThrownTool`. The recipe consumes two fish and one upgrade slot and is limited to current ranged launchers and thrown-ammo tools. This is an adapter rather than a true per-projectile movement hook: non-arrow projectile subclasses and client-side interpolation need runtime parity testing.
 ## Legacy Smite: incremental undead damage
 
 The 1.12 `ModAntiMonsterType` is instantiated twice: Bane of Arthropods targets `ARTHROPOD`, while Smite targets `UNDEAD`. Both use five levels, 24 progress items per level, and `7 / 24` bonus damage per progress item. The Smite ingredient is one consecrated-soil item per application. The maximum bonus is therefore +35 damage.
@@ -294,6 +276,11 @@ TinkPort now restores the undead branch as `tinkport:legacy_smite`, with a 24-pr
 
 
 ## Legacy Luck: fortune, looting, and probabilistic progression
+
+The 1.12 `ModLuck` is applicable to harvest tools, weapons, and projectiles, with three effective Luck levels. Its level thresholds are 60, 180, and 360 cumulative progress (60, then 120, then 180 additional points). One lapis gem grants one progress and a lapis block grants nine. Each successful block break is one 3% progress attempt; each full two health points successfully dealt in melee is another independent 3% attempt. Harvest tools receive Fortune at the effective Luck level, and weapons receive Looting at that level. Its `FreeFirstModifierAspect` consumes one slot only when the modifier is first added. Luck cannot coexist with Silk Touch.
+
+TinkPort restores the automatic progress and Fortune/Looting mapping as `tinkport:legacy_luck`. The initial recipe packages 60 lapis progress and one upgrade slot; subsequent levels use the old 120-then-180 progression and consume no additional slots. The progress counter is stored in namespaced persistent tool data. The enchantment hook uses the maximum of the current Fortune/Looting level and the earned Luck level, matching the legacy `applyEnchantments` logic rather than adding the two levels. Manual lapis feeding into an existing modifier and the Silk Touch incompatibility rule remain outstanding. Projectile-specific use and hit progression also requires a separate parity pass. Build/runtime verification pending.
+
 
 The 1.12 `ModLuck` is applicable to harvest, weapon, and projectile categories, with a maximum of three effective Luck levels. Its effective progression thresholds are 60, 180, and 360 cumulative points, corresponding to 60, 120, and 180 additional progress for levels I–III. One lapis gem contributes one progress and one lapis block contributes nine. Each successful block break has a 3% chance to add one progress; each full heart (two damage) dealt on a successful melee hit grants an independent 3% chance. Harvest tools receive Fortune at the effective Luck level; weapons receive Looting at that level. The old FreeFirst slot aspect charges a single upgrade slot for the entire modifier, not one per level.
 

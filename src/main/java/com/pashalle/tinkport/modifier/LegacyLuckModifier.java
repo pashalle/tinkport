@@ -53,7 +53,7 @@ public final class LegacyLuckModifier extends Modifier implements EnchantmentMod
     public int updateEnchantmentLevel(IToolStackView tool, ModifierEntry modifier,
                                       Enchantment enchantment, int level) {
         if (tool.hasTag(TinkerTags.Items.HARVEST) && enchantment == Enchantments.BLOCK_FORTUNE) {
-            return level + effectiveLuck(tool, modifier);
+            return Math.max(level, effectiveLuck(tool, modifier));
         }
         if (tool.hasTag(TinkerTags.Items.MELEE) && enchantment == Enchantments.MOB_LOOTING) {
             return level + effectiveLuck(tool, modifier);
@@ -65,12 +65,10 @@ public final class LegacyLuckModifier extends Modifier implements EnchantmentMod
     public void updateEnchantments(IToolStackView tool, ModifierEntry modifier,
                                    Map<Enchantment,Integer> enchantments) {
         if (tool.hasTag(TinkerTags.Items.HARVEST)) {
-            EnchantmentModifierHook.addEnchantment(enchantments, Enchantments.BLOCK_FORTUNE,
-                    effectiveLuck(tool, modifier));
+            enchantments.merge(Enchantments.BLOCK_FORTUNE, effectiveLuck(tool, modifier), Math::max);
         }
         if (tool.hasTag(TinkerTags.Items.MELEE)) {
-            EnchantmentModifierHook.addEnchantment(enchantments, Enchantments.MOB_LOOTING,
-                    effectiveLuck(tool, modifier));
+            enchantments.merge(Enchantments.MOB_LOOTING, effectiveLuck(tool, modifier), Math::max);
         }
     }
 
