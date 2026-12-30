@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    {
+      "tag": "forge:gems/diamond"
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "tinkport:legacy_diamond",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}
