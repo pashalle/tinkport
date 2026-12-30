@@ -100,7 +100,7 @@ The 1.12 TinkerMaterials registry provides both materials with a head, handle, a
 - Ardite: head 990 durability, 3.50 mining speed, 3.60 attack, Cobalt-era harvest tier; handle 1.40 multiplier and -200 flat durability; extra durability 450. Stonebound applies to the head; Petramor is the default trait.
 - Sponge: head 1050 durability, 3.02 mining speed, no attack bonus, Stone harvest tier; handle 1.20 multiplier and +250 flat durability; extra durability 250. Squeaky is the default trait.
 
-The old durability formula is preserved for standard head/handle/binding assemblies by applying the handle percentage/flat values and pre-multiplying the binding bonus. TinkPort adds namespaced material definitions, stats, trait resources, sprite palettes, language entries, and material recipes. Ardite currently relies on the forge:ingots/ardite tag; ore generation, smeltery fluid, and the complete processing chain are not yet restored. In-game material loading, recipe usability, and parity for non-standard part layouts remain unverified. The current project build is blocked by unrelated pre-existing compile errors recorded in LEGACY_FEATURE_AUDIT.md.
+The 1.12 standard tool durability is 1816 for Ardite and 1810 for Sponge. TCon 3 stat boosts are accumulated before handle percentage modifiers, so TinkPort stores the legacy flat handle change divided by the handle multiplier and adds the extra-part durability through the binding trait, with a small truncation margin. TinkPort adds namespaced material definitions, stats, trait resources, sprite palettes, language entries, and material recipes. Ardite currently relies on the forge:ingots/ardite tag; ore generation, smeltery fluid, and the complete processing chain are not yet restored. In-game material loading, recipe usability, and parity for non-standard part layouts remain unverified. The current project build is blocked by unrelated pre-existing compile errors recorded in LEGACY_FEATURE_AUDIT.md.
 
 ## Eighth concrete feature: legacy melee stats for mapped materials
 
@@ -108,14 +108,14 @@ TCon 3 still defines several 1.12 materials but no longer gives them melee tool-
 
 | TCon 3 material | Old head durability / mining speed / attack | Old handle multiplier / flat | Extra durability | Total durability |
 |---|---:|---:|---:|---:|
-| Obsidian | 139 / 7.07 / 4.20 | 0.90 / -100 | 90 | 106.1 |
+| Obsidian | 139 / 7.07 / 4.20 | 0.90 / -100 | 90 | 106 |
 | Prismarine | 430 / 5.50 / 6.20 | 0.60 / -150 | 100 | 168 |
-| Magma | 600 / 2.10 / 7.00 | 0.85 / -200 | 150 | 437.5 |
+| Magma | 600 / 2.10 / 7.00 | 0.85 / -200 | 150 | 438 |
 | Earthslime | 1000 / 4.24 / 1.80 | 0.70 / 0 | 350 | 945 |
 | Skyslime | 780 / 4.03 / 1.80 | 1.30 / -50 | 200 | 1224 |
 | Blazewood | 550 / 6.00 / 5.50 | 1.00 / -200 | 150 | 500 |
 
-Harvest tiers are translated from the old levels to equivalent modern tiers. For the standard head/handle/binding arrangement, handle durability is the old multiplier delta, the handle modifier supplies the old flat bonus, and the binding modifier supplies the old extra durability multiplied by the handle factor. The resulting totals match the 1.12 formula. Non-standard part layouts remain to be checked.
+Harvest tiers are translated from the old levels to equivalent modern tiers. TCon 3 applies the handle percentage to all accumulated stat additions, then `StatsNBT.getInt` truncates the float result. TinkPort therefore encodes the old flat handle bonus divided by its multiplier, adds the raw extra-part amount to the binding trait, and includes a small positive precision margin; Magma also needs the old half-point rounding correction. Final integer durability matches the 1.12 result for standard parts: 106 / 168 / 438 / 945 / 1224 / 500. Non-standard part layouts remain to be checked.
 
 **Not covered in this pass:** Green/Blue Slimey entity spawning, exact old bow/bowstring/shaft/fletching stat conversion, and remaining material ore/fluid/worldgen pipelines. These data resources have not been runtime-tested. Current CI still fails on the pre-existing Java compilation errors listed in LEGACY_FEATURE_AUDIT.md.
 
