@@ -93,6 +93,15 @@ The first CI result for this implementation is pending; runtime verification has
 
 The old name `ModifierAspect.freeModifier` is misleading: its `FreeModifierAspect` requires at least one available free modifier slot, subtracts that slot, and increments used modifier count. Consequently, `ModWebbed` and `ModMendingMoss` each consume one slot per applied level. Their TinkPort recipes now explicitly allocate `upgrades: 1`. This does **not** apply to Fortify or Embossment, whose old aspects did not consume a modifier slot.
 
+## Seventh concrete feature: Ardite and Sponge materials
+
+The 1.12 TinkerMaterials registry provides both materials with a head, handle, and extra/binding stat. TCon 3 no longer defines either material ID, so TinkPort adds them under its own namespace instead of overwriting modern materials.
+
+- Ardite: head 990 durability, 3.50 mining speed, 3.60 attack, Cobalt-era harvest tier; handle 1.40 multiplier and -200 flat durability; extra durability 450. Stonebound applies to the head; Petramor is the default trait.
+- Sponge: head 1050 durability, 3.02 mining speed, no attack bonus, Stone harvest tier; handle 1.20 multiplier and +250 flat durability; extra durability 250. Squeaky is the default trait.
+
+The old durability formula is preserved for standard head/handle/binding assemblies by applying the handle percentage/flat values and pre-multiplying the binding bonus. TinkPort adds namespaced material definitions, stats, trait resources, sprite palettes, language entries, and material recipes. Ardite currently relies on the forge:ingots/ardite tag; ore generation, smeltery fluid, and the complete processing chain are not yet restored. In-game material loading, recipe usability, and parity for non-standard part layouts remain unverified. The current project build is blocked by unrelated pre-existing compile errors recorded in LEGACY_FEATURE_AUDIT.md.
+
 ## Source areas to audit
 
 | TCon 2 source area | Porting work |
