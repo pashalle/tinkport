@@ -1,0 +1,20 @@
+{
+  "type": "tconstruct:incremental_modifier",
+  "amount_per_item": 1,
+  "input": {
+    "item": "tinkport:legacy_consecrated_soil"
+  },
+  "needed_per_level": 24,
+  "level": {
+    "max": 5
+  },
+  "result": "tinkport:legacy_smite",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": [
+    { "tag": "tconstruct:modifiable/harvest" },
+    { "tag": "tconstruct:modifiable/melee/weapon" },
+    { "tag": "tconstruct:modifiable/ammo" }
+  ]
+}

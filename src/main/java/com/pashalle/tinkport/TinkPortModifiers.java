@@ -2,18 +2,31 @@ package com.pashalle.tinkport;
 
 import com.pashalle.tinkport.modifier.EmbossmentModifier;
 import com.pashalle.tinkport.modifier.FortifyModifier;
-import com.pashalle.tinkport.modifier.LegacyBaneOfArthropodsModifier;\nimport com.pashalle.tinkport.modifier.LegacyFieryModifier;\nimport com.pashalle.tinkport.modifier.LegacyDiamondModifier;\nimport com.pashalle.tinkport.modifier.LegacyHasteModifier;\nimport com.pashalle.tinkport.modifier.LegacySoulboundModifier;\nimport com.pashalle.tinkport.modifier.LegacySilktouchModifier;\nimport com.pashalle.tinkport.modifier.LegacyBlastingModifier;\nimport com.pashalle.tinkport.modifier.LegacyCreativeModifier;\nimport com.pashalle.tinkport.modifier.LegacyFinsModifier;\nimport com.pashalle.tinkport.modifier.LegacyEmeraldModifier;
-import com.pashalle.tinkport.modifier.LegacyNecroticModifier;\nimport com.pashalle.tinkport.modifier.LegacyReinforcedModifier;\nimport com.pashalle.tinkport.modifier.LegacySharpnessModifier;\nimport com.pashalle.tinkport.modifier.LegacyKnockbackModifier;
-import com.pashalle.tinkport.modifier.LegacyShulkingModifier;
+import com.pashalle.tinkport.modifier.LegacyBaneOfArthropodsModifier;
+import com.pashalle.tinkport.modifier.LegacyBlastingModifier;
+import com.pashalle.tinkport.modifier.LegacyCreativeModifier;
+import com.pashalle.tinkport.modifier.LegacyDiamondModifier;
+import com.pashalle.tinkport.modifier.LegacyEmeraldModifier;
+import com.pashalle.tinkport.modifier.LegacyFieryModifier;
+import com.pashalle.tinkport.modifier.LegacyFinsModifier;
 import com.pashalle.tinkport.modifier.LegacyGlowingModifier;
+import com.pashalle.tinkport.modifier.LegacyHasteModifier;
+import com.pashalle.tinkport.modifier.LegacyKnockbackModifier;
+import com.pashalle.tinkport.modifier.LegacyNecroticModifier;
+import com.pashalle.tinkport.modifier.LegacyReinforcedModifier;
+import com.pashalle.tinkport.modifier.LegacySharpnessModifier;
+import com.pashalle.tinkport.modifier.LegacyShulkingModifier;
+import com.pashalle.tinkport.modifier.LegacySilktouchModifier;
+import com.pashalle.tinkport.modifier.LegacySmiteModifier;
+import com.pashalle.tinkport.modifier.LegacySoulboundModifier;
 import com.pashalle.tinkport.modifier.MendingMossModifier;
-import net.minecraftforge.eventbus.api.IEventBus;
 import com.pashalle.tinkport.modifier.WebbedModifier;
+import net.minecraftforge.eventbus.api.IEventBus;
 import slimeknights.tconstruct.library.modifiers.util.ModifierDeferredRegister;
 import slimeknights.tconstruct.library.modifiers.util.StaticModifier;
 
 /**
- * Tinkers' Construct modifier registrations owned by TinkPort.
+ * Registrations for restored Tinkers' Construct 2 modifiers.
  */
 public final class TinkPortModifiers {
     private static final ModifierDeferredRegister MODIFIERS =
@@ -21,26 +34,46 @@ public final class TinkPortModifiers {
 
     public static final StaticModifier<EmbossmentModifier> EMBOSSMENT =
             MODIFIERS.register("embossment", EmbossmentModifier::new);
-
     public static final StaticModifier<FortifyModifier> FORTIFY =
             MODIFIERS.register("fortify", FortifyModifier::new);
 
     public static final StaticModifier<LegacyShulkingModifier> LEGACY_SHULKING =
             MODIFIERS.register("legacy_shulking", LegacyShulkingModifier::new);
-
     public static final StaticModifier<LegacyGlowingModifier> LEGACY_GLOWING =
             MODIFIERS.register("legacy_glowing", LegacyGlowingModifier::new);
-
     public static final StaticModifier<LegacyNecroticModifier> LEGACY_NECROTIC =
             MODIFIERS.register("legacy_necrotic", LegacyNecroticModifier::new);
-
     public static final StaticModifier<LegacyBaneOfArthropodsModifier> LEGACY_BANE_OF_ARTHROPODS =
             MODIFIERS.register("legacy_bane_of_arthropods", LegacyBaneOfArthropodsModifier::new);
+    public static final StaticModifier<LegacySmiteModifier> LEGACY_SMITE =
+            MODIFIERS.register("legacy_smite", LegacySmiteModifier::new);
+    public static final StaticModifier<LegacyKnockbackModifier> LEGACY_KNOCKBACK =
+            MODIFIERS.register("legacy_knockback", LegacyKnockbackModifier::new);
+    public static final StaticModifier<LegacyReinforcedModifier> LEGACY_REINFORCED =
+            MODIFIERS.register("legacy_reinforced", LegacyReinforcedModifier::new);
+    public static final StaticModifier<LegacySharpnessModifier> LEGACY_SHARPNESS =
+            MODIFIERS.register("legacy_sharpness", LegacySharpnessModifier::new);
+    public static final StaticModifier<LegacyFieryModifier> LEGACY_FIERY =
+            MODIFIERS.register("legacy_fiery", LegacyFieryModifier::new);
+    public static final StaticModifier<LegacyDiamondModifier> LEGACY_DIAMOND =
+            MODIFIERS.register("legacy_diamond", LegacyDiamondModifier::new);
+    public static final StaticModifier<LegacyEmeraldModifier> LEGACY_EMERALD =
+            MODIFIERS.register("legacy_emerald", LegacyEmeraldModifier::new);
+    public static final StaticModifier<LegacyHasteModifier> LEGACY_HASTE =
+            MODIFIERS.register("legacy_haste", LegacyHasteModifier::new);
+    public static final StaticModifier<LegacySoulboundModifier> LEGACY_SOULBOUND =
+            MODIFIERS.register("legacy_soulbound", LegacySoulboundModifier::new);
+    public static final StaticModifier<LegacySilktouchModifier> LEGACY_SILKTOUCH =
+            MODIFIERS.register("legacy_silktouch", LegacySilktouchModifier::new);
+    public static final StaticModifier<LegacyBlastingModifier> LEGACY_BLASTING =
+            MODIFIERS.register("legacy_blasting", LegacyBlastingModifier::new);
+    public static final StaticModifier<LegacyCreativeModifier> LEGACY_CREATIVE =
+            MODIFIERS.register("legacy_creative", LegacyCreativeModifier::new);
+    public static final StaticModifier<LegacyFinsModifier> LEGACY_FINS =
+            MODIFIERS.register("legacy_fins", LegacyFinsModifier::new);
 
     public static final StaticModifier<MendingMossModifier> MENDING_MOSS =
             MODIFIERS.register("mending_moss", MendingMossModifier::new);
-
-    /** Data-driven port of the TCon 2 Webbed modifier. */
     public static final StaticModifier<WebbedModifier> WEBBED =
             MODIFIERS.register("webbed", WebbedModifier::new);
 
