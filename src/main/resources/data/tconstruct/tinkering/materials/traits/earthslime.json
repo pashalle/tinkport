@@ -3,14 +3,28 @@
     "tconstruct:handle": [
       {
         "level": 1,
+        "name": "tinkport:legacy_slimey_green"
+      },
+      {
+        "level": 1,
         "name": "tinkport:legacy_earthslime_handle_durability"
       }
     ],
     "tconstruct:binding": [
       {
         "level": 1,
+        "name": "tinkport:legacy_slimey_green"
+      },
+      {
+        "level": 1,
         "name": "tinkport:legacy_earthslime_extra_durability"
       }
     ]
-  }
+  },
+  "default": [
+    {
+      "level": 1,
+      "name": "tinkport:legacy_slimey_green"
+    }
+  ]
 }
