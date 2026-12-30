@@ -18,7 +18,7 @@ The audit compares the actual source trees, not only public wiki feature lists. 
 | Beheading | `tools/modifiers/ModBeheading.java` | Native TCon 3 `severing` modifier and `PlayerBeheadingRecipe`; TinkPort `LivingDeathEvent` compatibility adapter for `keepInventory` | Native equivalent reused; old special player-head drop restored and build-verified; runtime parity pending |
 | Glowing (ambient legacy) | `tools/modifiers/ModGlowing.java` | TCon 3 `glowing` is a right-click interaction and is not equivalent; TCon 3 `GlowBlock` and `ToolDamageUtil` support the old selected-tool ambient-light behavior | Implemented as `tinkport:legacy_glowing`; build/runtime parity pending |
 | Shulking (offensive legacy) | `tools/modifiers/ModShulking.java`, `tools/TinkerModifiers.java` | TCon 3 incremental modifier recipe, `ModifierEntry#getAmount`, melee/monster/projectile hit hooks | Implemented; first build pending; intentionally separate from modern defensive `tconstruct:shulking` |
-| Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Audit required |
+| Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Partially implemented: legacy-only Ardite and Sponge definitions/stats/traits added; full material/stat/recipe/worldgen audit remains |
 | Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Audit required |
 | Modifiers and slots | `library/modifiers`, `tools/modifiers`, modifier aspects | `Modifier`, `ModifierManager`, modifier modules, slot and validation hooks | Audit required |
 | Tool parts and tool definitions | `library/tools`, `tools/TinkerTools.java` | tool definitions, part items, stat modules, `ToolStack` | Audit required |
@@ -380,3 +380,20 @@ The old Squeaky host was Sponge, not Wool. The earlier Wool assignment has been 
 ## Legacy Splitting: probabilistic second projectile
 
 The 1.12 Bone shaft trait had a 50% chance after a bow shot to set the projectile count to two, prevent the second projectile from consuming additional ammunition or durability, and add 3 points of bonus inaccuracy. TCon 3's standard multishot count is configured on the launcher, so changing that bow-level value from an arrow material trait would not preserve the old behavior. TinkPort instead hooks the modifiable projectile after the primary arrow is fired, creates a second arrow from a one-item copy of the already-consumed ammo, applies the TCon projectile initialization and hooks, then marks that arrow to suppress recursive splitting. It therefore incurs no extra ammo or bow durability cost. The extra arrow is given 3 inaccuracy on its own launch call; exact interaction with modern ammo accuracy modifiers remains a parity item for the later runtime pass.
+
+## Restored legacy-only materials: Ardite and Sponge
+
+The TCon 2 source defines both materials with distinct head, handle, and extra-part statistics, and assigns their legacy traits to particular material/stat combinations. Neither material has a matching built-in material ID in the pinned TCon 3 source.
+
+TinkPort now adds namespaced TCon 3 material definitions, head/handle/binding stats, trait data, sprite-generator palettes, localization, and material recipes for both materials.
+
+| Legacy material | Head stats (durability / mining speed / attack / harvest tier) | Handle stats (multiplier / flat durability) | Extra durability | Legacy traits |
+|---|---:|---:|---:|---|
+| Ardite | 990 / 3.50 / 3.60 / Cobalt | 1.40 / -200 | 450 | Stonebound on head; Petramor by default |
+| Sponge | 1050 / 3.02 / 0.00 / Stone | 1.20 / +250 | 250 | Squeaky by default |
+
+The 1.12 ToolNBT calculation is (head durability + extra durability) × handle multiplier + handle flat durability. The new material traits preserve that calculation for the standard head/handle/binding assembly: Ardite applies +40% handle durability, -200 handle durability, and +630 binding durability; Sponge applies +20%, +250, and +300 respectively. These additions are separate data-driven modifiers, rather than changes to unrelated vanilla or TCon materials.
+
+**Remaining integration work:** Ardite's recipe currently consumes the forge:ingots/ardite tag. TinkPort has not yet restored Ardite ore generation, ore/raw/ingot items, its smeltery fluid, or the associated smelting/casting chain. Sponge currently consumes the vanilla sponge item. Custom tool definitions with repeated or unusual handle/binding layouts still need stat-parity review.
+
+**Verification:** the resource definitions and dynamic modifier registrations are committed, but they are not runtime-verified. The current GitHub Actions run still fails in Java compilation on pre-existing TinkPort classes (event signatures, removed Minecraft APIs, typed stat updates, and persistent-data API calls); it reports no compilation error in the new material registration. The full project build therefore remains unverified.
