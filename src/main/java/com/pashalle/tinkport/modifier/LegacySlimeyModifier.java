@@ -47,9 +47,8 @@ public abstract class LegacySlimeyModifier extends Modifier implements BlockBrea
     private void spawn(ServerLevel level, double x, double y, double z, LivingEntity owner) {
         Slime slime = createSlime(level);
         slime.setSize(1, true);
-        slime.moveTo(x, y, z, level.random.nextFloat() * 360.0F, 0.0F);
+        slime.moveTo(x, y, z, level.getRandom().nextFloat() * 360.0F, 0.0F);
         slime.setTarget(owner);
         level.addFreshEntity(slime);
-        slime.playAmbientSound();
     }
 }
