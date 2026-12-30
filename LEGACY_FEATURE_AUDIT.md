@@ -18,8 +18,8 @@ The audit compares the actual source trees, not only public wiki feature lists. 
 | Beheading | `tools/modifiers/ModBeheading.java` | Native TCon 3 `severing` modifier and `PlayerBeheadingRecipe`; TinkPort `LivingDeathEvent` compatibility adapter for `keepInventory` | Native equivalent reused; old special player-head drop restored and build-verified; runtime parity pending |
 | Glowing (ambient legacy) | `tools/modifiers/ModGlowing.java` | TCon 3 `glowing` is a right-click interaction and is not equivalent; TCon 3 `GlowBlock` and `ToolDamageUtil` support the old selected-tool ambient-light behavior | Implemented as `tinkport:legacy_glowing`; build/runtime parity pending |
 | Shulking (offensive legacy) | `tools/modifiers/ModShulking.java`, `tools/TinkerModifiers.java` | TCon 3 incremental modifier recipe, `ModifierEntry#getAmount`, melee/monster/projectile hit hooks | Implemented; first build pending; intentionally separate from modern defensive `tconstruct:shulking` |
-| Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Partially implemented: legacy-only Ardite and Sponge definitions/stats/traits added; full material/stat/recipe/worldgen audit remains |
-| Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Audit required |
+| Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Partially implemented: Ardite/Sponge restored as addon materials; missing legacy melee stats restored for Obsidian, Prismarine, Magma, Earthslime, Skyslime, and Blazewood; ranged stats, processing chains, and worldgen remain |
+| Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Partially implemented: many legacy traits and material assignments restored; Slimey variants and full per-part compatibility audit remain |
 | Modifiers and slots | `library/modifiers`, `tools/modifiers`, modifier aspects | `Modifier`, `ModifierManager`, modifier modules, slot and validation hooks | Audit required |
 | Tool parts and tool definitions | `library/tools`, `tools/TinkerTools.java` | tool definitions, part items, stat modules, `ToolStack` | Audit required |
 | Tool progression | tool XP/level and modifier-slot logic across tools and modifiers | tool modifiers, slot modules, tool data | Audit required |
@@ -327,9 +327,9 @@ The next adapters restore the following 1.12 behaviors:
 - **Freezing** on ice: each hit applies Slowness for 30 ticks; if Slowness is already active, the amplifier increases by one, capped at IV.
 - **Prickly** on cactus heads: a successful hit triggers a randomized secondary cactus-style damage amount, using TCon 3's armor-piercing damage type.
 - **Splinters** is registered for embossment and future material compatibility: after a successful/failed melee attempt or block break, it has a 1-in-150 chance to deal 0.1 armor-piercing damage to the wielder while preserving the wielder's invulnerability timer. It was not assigned to a built-in material in the pinned 1.12 `TinkerMaterials` file.
-- **Squeaky** is mapped from the removed Sponge material to Wool as an explicit fallback. It applies Silk Touch, makes melee damage zero, and plays the TCon squeak sound on attack. Its old incompatibilities with Luck, Fortune, and Looting still need a general modifier/enchantment validation bridge.
+- **Squeaky** is now assigned to the restored `tinkport:sponge` material. It applies Silk Touch, makes melee damage zero, and plays the TCon squeak sound on attack. Its old incompatibilities with Luck, Fortune, and Looting still need a general modifier/enchantment validation bridge.
 
-The modern Ice and Wool traits are retained alongside the legacy defaults; Cactus retains its native Spiny and Thorns traits, with Prickly added only to the head stat. The exact Sponge-to-Wool material mapping is a compatibility approximation because Sponge is not a TCon 3 material. Build/runtime verification is pending.
+The modern Ice and Wool traits are retained alongside the legacy defaults; Cactus retains its native Spiny and Thorns traits, with Prickly added only to the head stat. The Sponge-to-Wool approximation has been removed; Sponge now has its own addon material definition, stats, recipe, and Squeaky assignment. Build/runtime verification is pending.
 
 
 ## Legacy Spiky: reflected damage while held
@@ -374,7 +374,7 @@ Where a stat-specific legacy trait list replaces its default list, the current T
 - **Unnatural** is attached to Knightslime's default trait list. It adds one flat mining-speed point for each harvest tier above the block's required tier. Knightslime heads retain the head-specific Crumbling trait instead of receiving the old default Unnatural trait; native Overwield and Overslime are repeated in the head list because TCon 3's stat-specific list replaces the default list.
 - **Splintering** is attached to Bone heads. It leaves a 40-tick stacking marker, capped at six stages, and adds 0.3 melee damage per stage. The head-specific list repeats native Pierce; the old Fractured default remains on non-head stats, matching the old material's stat-specific trait assignment.
 
-The old Squeaky host was Sponge, not Wool. The earlier Wool assignment has been removed; Squeaky remains registered but unassigned until the legacy Sponge material and its part data are restored. Build/runtime parity pending.
+The old Squeaky host was Sponge, not Wool. Sponge and its part stats are now restored as `tinkport:sponge`, and Squeaky is assigned to that material. The earlier Wool assignment remains removed. Runtime parity pending.
 
 
 ## Legacy Splitting: probabilistic second projectile
@@ -397,3 +397,24 @@ The 1.12 ToolNBT calculation is (head durability + extra durability) × handle m
 **Remaining integration work:** Ardite's recipe currently consumes the forge:ingots/ardite tag. TinkPort has not yet restored Ardite ore generation, ore/raw/ingot items, its smeltery fluid, or the associated smelting/casting chain. Sponge currently consumes the vanilla sponge item. Custom tool definitions with repeated or unusual handle/binding layouts still need stat-parity review.
 
 **Verification:** the resource definitions and dynamic modifier registrations are committed, but they are not runtime-verified. The current GitHub Actions run still fails in Java compilation on pre-existing TinkPort classes (event signatures, removed Minecraft APIs, typed stat updates, and persistent-data API calls); it reports no compilation error in the new material registration. The full project build therefore remains unverified.
+
+## Restored legacy melee stats on existing TCon 3 materials
+
+The 1.12 registry assigned melee-tool head, handle, and extra-part stats to several materials that still exist in TCon 3 but no longer expose those stat types. TinkPort now adds the missing `tconstruct:head`, `tconstruct:handle`, and `tconstruct:binding` stats for Obsidian, Prismarine, Magma, Earthslime, Skyslime, and Blazewood. Existing armor, slime, shell, arrow, and other native TCon 3 stat types are retained.
+
+| Legacy material → TCon 3 ID | Head durability / speed / attack / old tier | Handle multiplier / flat durability | Extra durability | Resulting old-formula durability |
+|---|---:|---:|---:|---:|
+| Obsidian → `tconstruct:obsidian` | 139 / 7.07 / 4.20 / Cobalt | 0.90 / -100 | 90 | 106.1 |
+| Prismarine → `tconstruct:prismarine` | 430 / 5.50 / 6.20 / Iron | 0.60 / -150 | 100 | 168 |
+| Magmaslime → `tconstruct:magma` | 600 / 2.10 / 7.00 / Stone | 0.85 / -200 | 150 | 437.5 |
+| Green slime → `tconstruct:earthslime` | 1000 / 4.24 / 1.80 / Stone | 0.70 / 0 | 350 | 945 |
+| Blue slime → `tconstruct:skyslime` | 780 / 4.03 / 1.80 / Stone | 1.30 / -50 | 200 | 1224 |
+| Firewood → `tconstruct:blazewood` | 550 / 6.00 / 5.50 / Stone | 1.00 / -200 | 150 | 500 |
+
+Old harvest tiers are mapped to the equivalent modern Minecraft tier IDs: Stone→wood, Iron→stone, Diamond→iron, Obsidian→diamond, and Cobalt→netherite. The TCon 3 material asset generators now list the new stat types so tool-part textures can be generated. Obsidian's material definition is enabled for crafting again; its existing TCon 3 material recipe is reused. The other five existing material recipes are also reused.
+
+To preserve the old durability formula for one head, one handle, and one binding, each new handle stat supplies the original percentage delta and a data-driven handle trait supplies its flat durability. The binding trait supplies `extra durability × handle multiplier`. The resulting values in the last table column are calculated from `(head + extra) × handle multiplier + flat handle durability`.
+
+**Still not restored by this material pass:** the old Green/Blue Slimey trait entity-spawn behavior; exact TCon 2 bow, bowstring, shaft, and fletching stat conversions; repeated/unusual tool-part layouts; and any missing material processing, fluids, ore generation, or worldgen. Blazewood uses TCon 3's native `autosmelt` modifier alongside its native `spectral` trait. These resources have not been tested in a running Forge game.
+
+**Build status:** GitHub Actions run [52715601054](https://github.com/pashalle/tinkport/actions/runs/52715601054) still fails during `compileJava` with the same 18 existing Java API/type errors in other TinkPort classes. It reports no new Java compilation error from the dynamic modifier registrations. Resource loading and material recipe usability remain unverified.
