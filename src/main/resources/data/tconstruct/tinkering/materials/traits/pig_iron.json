@@ -1,12 +1,38 @@
 {
   "default": [
-    { "level": 1, "name": "tconstruct:tasty" },
-    { "level": 1, "name": "tinkport:legacy_tasty" }
+    {
+      "level": 1,
+      "name": "tconstruct:tasty"
+    },
+    {
+      "level": 1,
+      "name": "tinkport:legacy_tasty"
+    }
   ],
   "perStat": {
     "tconstruct:skull": [
-      { "level": 1, "name": "tconstruct:vital_protection_skull" },
-      { "level": 1, "name": "tconstruct:zombified_piglin_disguise" }
+      {
+        "level": 1,
+        "name": "tconstruct:vital_protection_skull"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:zombified_piglin_disguise"
+      }
+    ],
+    "tconstruct:head": [
+      {
+        "level": 1,
+        "name": "tconstruct:tasty"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_tasty"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_baconlicious"
+      }
     ]
   }
 }

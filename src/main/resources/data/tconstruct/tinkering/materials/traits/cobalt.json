@@ -19,6 +19,14 @@
     "tconstruct:head": [
       {
         "level": 1,
+        "name": "tconstruct:lightweight"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_lightweight"
+      },
+      {
+        "level": 1,
         "name": "tinkport:legacy_momentum"
       }
     ]

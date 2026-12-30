@@ -19,6 +19,10 @@
     "tconstruct:head": [
       {
         "level": 1,
+        "name": "tconstruct:ambush"
+      },
+      {
+        "level": 1,
         "name": "tinkport:legacy_insatiable"
       }
     ]

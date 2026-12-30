@@ -355,3 +355,15 @@ The remaining timed-effect traits are now wired:
 - **Momentum** on Cobalt heads: after block breaks, grants an escalating 100-tick effect up to level 32. Mining speed receives the legacy level / 80 contribution.
 
 The shared timed-effect tick handler and Tasty event handler are now registered from the mod entrypoint. The Tasty event's modifier-level check compares the integer level directly. Runtime and build verification remain pending.
+
+
+## Legacy traits: Crude, Magnetic, Momentum, Insatiable, Writable, and Tasty
+
+- **Crude** is attached to Flint at level 1 by default and level 2 on heads. It adds 5% of base melee damage per level only against targets with zero armor; current native Jagged is retained on the head.
+- **Magnetic** is attached to Iron at level 1 by default and level 2 on heads. It applies the old 30-tick item attraction effect after block breaks and melee hits; its timer and pull formula are separate from TCon 3's native Magnetic effect, which remains present.
+- **Momentum** is attached to Cobalt heads alongside both native and legacy Lightweight. Each broken block increases its entity-persistent level up to 32; mining speed gains the old active-level / 80 bonus.
+- **Insatiable** is attached to Manyullyn heads while native Ambush is preserved. It increments to level 10 for 100 ticks, adds one-third damage per active level, and adds one durability wear per three active levels.
+- **Writable** is attached to Paper at level 1 by default and level 2 on heads. Its volatile-data hook adds that many upgrade slots without consuming modifier slots.
+- **Tasty** is attached to Pig Iron at level 1 by default and on heads. Its separate legacy passive-nibble behavior checks hunger, saturation, health, and remaining durability every selected-player tick. Native TCon 3 Tasty remains as a separate edible-tool capability.
+
+Where a stat-specific legacy trait list replaces its default list, the current TCon 3 traits are repeated explicitly. The timed legacy effects are stored under TinkPort-specific entity-persistent keys and do not reuse TCon 3's native effect IDs. Build/runtime parity pending.
