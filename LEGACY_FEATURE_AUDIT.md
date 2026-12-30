@@ -19,7 +19,7 @@ The audit compares the actual source trees, not only public wiki feature lists. 
 | Glowing (ambient legacy) | `tools/modifiers/ModGlowing.java` | TCon 3 `glowing` is a right-click interaction and is not equivalent; TCon 3 `GlowBlock` and `ToolDamageUtil` support the old selected-tool ambient-light behavior | Implemented as `tinkport:legacy_glowing`; build/runtime parity pending |
 | Shulking (offensive legacy) | `tools/modifiers/ModShulking.java`, `tools/TinkerModifiers.java` | TCon 3 incremental modifier recipe, `ModifierEntry#getAmount`, melee/monster/projectile hit hooks | Implemented; first build pending; intentionally separate from modern defensive `tconstruct:shulking` |
 | Materials and stats | `library/materials`, `tools/TinkerMaterials.java` | material definitions, `MaterialRegistry`, stat IDs/loaders, data providers | Partially implemented: Ardite/Sponge restored as addon materials; missing legacy melee stats restored for Obsidian, Prismarine, Magma, Earthslime, Skyslime, and Blazewood; ranged stats, processing chains, and worldgen remain |
-| Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Partially implemented: many legacy traits and material assignments restored; Slimey variants and full per-part compatibility audit remain |
+| Material traits | `library/traits`, `tools/TinkerTraits.java` | modifiers, modifier hooks, material trait data | Partially implemented: many legacy traits and material assignments restored, including Green/Blue Slimey; full per-part compatibility audit remains |
 | Modifiers and slots | `library/modifiers`, `tools/modifiers`, modifier aspects | `Modifier`, `ModifierManager`, modifier modules, slot and validation hooks | Audit required |
 | Tool parts and tool definitions | `library/tools`, `tools/TinkerTools.java` | tool definitions, part items, stat modules, `ToolStack` | Audit required |
 | Tool progression | tool XP/level and modifier-slot logic across tools and modifiers | tool modifiers, slot modules, tool data | Audit required |
@@ -387,10 +387,10 @@ The TCon 2 source defines both materials with distinct head, handle, and extra-p
 
 TinkPort now adds namespaced TCon 3 material definitions, head/handle/binding stats, trait data, sprite-generator palettes, localization, and material recipes for both materials.
 
-| Legacy material | Head stats (durability / mining speed / attack / harvest tier) | Handle stats (multiplier / flat durability) | Extra durability | Legacy traits |
-|---|---:|---:|---:|---|
-| Ardite | 990 / 3.50 / 3.60 / Cobalt | 1.40 / -200 | 450 | 1816; Stonebound on head; Petramor by default |
-| Sponge | 1050 / 3.02 / 0.00 / Stone | 1.20 / +250 | 250 | 1810; Squeaky by default |
+| Legacy material | Head stats (durability / mining speed / attack / harvest tier) | Handle stats (multiplier / flat durability) | Extra durability | Resulting durability | Legacy traits |
+|---|---:|---:|---:|---:|---|
+| Ardite | 990 / 3.50 / 3.60 / Cobalt | 1.40 / -200 | 450 | 1816 | Stonebound on head; Petramor by default |
+| Sponge | 1050 / 3.02 / 0.00 / Stone | 1.20 / +250 | 250 | 1810 | Squeaky by default |
 
 The 1.12 ToolNBT calculation rounds the averaged extra-part durability, multiplies the head-plus-extra total by the averaged handle multiplier with a second rounding step, then adds the averaged flat handle durability. TCon 3's stat builder accumulates ADD modules before handle percentages, and its integer durability read truncates the final float. The data therefore encodes handle-flat / multiplier on the handle trait and unscaled extra durability on the binding trait, plus a small positive precision margin to keep the truncated value at the intended integer. For the standard one-head/one-handle/one-binding assembly this yields Ardite 1816 durability and Sponge 1810, matching 1.12.
 
@@ -398,6 +398,12 @@ The 1.12 ToolNBT calculation rounds the averaged extra-part durability, multipli
 
 **Verification:** the resource definitions and dynamic modifier registrations are committed, but they are not runtime-verified. The current GitHub Actions run still fails in Java compilation on pre-existing TinkPort classes (event signatures, removed Minecraft APIs, typed stat updates, and persistent-data API calls); it reports no compilation error in the new material registration. The full project build therefore remains unverified.
 
+
+## Restored legacy Slimey traits
+
+Green Slimey and Blue Slimey each have the original 0.33% chance to spawn a size-1 slime after an effective block break or a confirmed kill. Green spawns a vanilla slime. Blue uses a separately registered slime entity with the TCon sky-slime particle and a loot table that drops the modern sky slime ball in the old blue-slime count range. The material defaults are assigned to Earthslime and Skyslime respectively; because stat-specific trait lists replace defaults, the Slimey trait is repeated in the new handle and binding lists alongside the durability compensation modifiers.
+
+Block-break procs use TCon 3's `BlockBreakModifierHook` and require `context.isEffective()`. Kill procs use Forge's `LivingDeathEvent`, after the target is confirmed dead, and inspect the attacker's held TinkPort tool. Projectile kill attribution and mixed main/offhand cases still require runtime verification. Entity registration, client rendering, loot data, and the modifier wiring are implemented but not yet runtime-tested.
 ## Restored legacy melee stats on existing TCon 3 materials
 
 The 1.12 registry assigned melee-tool head, handle, and extra-part stats to several materials that still exist in TCon 3 but no longer expose those stat types. TinkPort now adds the missing `tconstruct:head`, `tconstruct:handle`, and `tconstruct:binding` stats for Obsidian, Prismarine, Magma, Earthslime, Skyslime, and Blazewood. Existing armor, slime, shell, arrow, and other native TCon 3 stat types are retained.
@@ -415,6 +421,6 @@ Old harvest tiers are mapped to the equivalent modern Minecraft tier IDs: Stone�
 
 TCon 3's `FloatToolStat` computes `(base + additions) × (1 + percentage) × multiplier`; all `stat_boost` ADD modules therefore receive the handle percentage. TinkPort divides the old flat handle bonus by the handle multiplier before adding it, and adds the raw extra-part amount on the binding trait. This algebraically produces the old post-multiplier flat bonus. Because TCon 3's `StatsNBT.getInt` truncates instead of rounding, the binding amount carries a small positive precision margin; Magma also receives the additional half-point needed to reproduce 1.12's `Math.round(637.5) = 638`. For the standard part arrangement the final integer durability matches the old calculation: Obsidian 106, Prismarine 168, Magma 438, Earthslime 945, Skyslime 1224, and Blazewood 500.
 
-**Still not restored by this material pass:** the old Green/Blue Slimey trait entity-spawn behavior; exact TCon 2 bow, bowstring, shaft, and fletching stat conversions; repeated/unusual tool-part layouts; and any missing material processing, fluids, ore generation, or worldgen. Blazewood uses TCon 3's native `autosmelt` modifier alongside its native `spectral` trait. These resources have not been tested in a running Forge game.
+**Still not restored by this material pass:** exact TCon 2 bow, bowstring, shaft, and fletching stat conversions; repeated/unusual tool-part layouts; and any missing material processing, fluids, ore generation, or worldgen. Blazewood uses TCon 3's native `autosmelt` modifier alongside its native `spectral` trait. These resources have not been tested in a running Forge game.
 
 **Build status:** GitHub Actions run [52715601054](https://github.com/pashalle/tinkport/actions/runs/52715601054) still fails during `compileJava` with the same 18 existing Java API/type errors in other TinkPort classes. It reports no new Java compilation error from the dynamic modifier registrations. Resource loading and material recipe usability remain unverified.
