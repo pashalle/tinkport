@@ -8,6 +8,7 @@
       { "level": 1, "name": "tconstruct:scorch_protection" }
     ],
     "tconstruct:head": [
+      { "level": 1, "name": "tconstruct:scorching" },
       { "level": 1, "name": "tinkport:legacy_aridiculous" },
       { "level": 1, "name": "tinkport:legacy_hellish" }
     ]

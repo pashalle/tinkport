@@ -5,6 +5,7 @@
   ],
   "perStat": {
     "tconstruct:head": [
+      { "level": 1, "name": "tconstruct:stonebound" },
       { "level": 1, "name": "tinkport:legacy_cheapskate" }
     ]
   }

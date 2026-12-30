@@ -275,9 +275,9 @@ The 1.12 `ModLuck` is applicable to harvest tools, weapons, and projectiles, wit
 TinkPort restores the automatic progress and Fortune/Looting mapping as `tinkport:legacy_luck`. The initial recipe packages 60 lapis progress and one upgrade slot; subsequent levels use the old 120-then-180 progression and consume no additional slots. The progress counter is stored in namespaced persistent tool data. The enchantment hook uses the maximum of the current Fortune/Looting level and the earned Luck level, matching the legacy `applyEnchantments` logic rather than adding the two levels. Manual lapis feeding into an existing modifier and the Silk Touch incompatibility rule remain outstanding. Projectile-specific use and hit progression also requires a separate parity pass. Build/runtime verification pending.
 
 
-## Legacy material traits: first additive compatibility batch
+## Material-trait resource overlay semantics
 
-TCon 3's material-trait loader merges contributions from multiple data-pack resources. TinkPort supplies resources in the `tconstruct` namespace for the existing TCon 3 materials, so these additions merge into (rather than replace) the native material-trait lists.
+TCon 3's `MergingJsonDataLoader` reads resource stacks by resource ID. TinkPort places overlays under the same `tconstruct` resource IDs as the upstream material files, so the TinkPort resource is layered over the TCon resource. The merge is at the JSON-resource level, not by appending trait arrays: `MaterialTraits.Builder.setDefaultTraits` replaces the default list when supplied, and `setTraits` replaces the list for each supplied stat key. Stat keys omitted by the overlay remain inherited from lower-priority resources. Consequently, every default or per-stat list that TinkPort changes must explicitly retain the native TCon traits that belong in that list. The current overlays are being reconciled against the pinned upstream source for that reason.
 
 The first batch restores:
 
@@ -317,7 +317,7 @@ The source-level comparison and adapters now include four more 1.12 material tra
 - **Poisonous** on lead: after a successful melee hit, applies Poison for 101 ticks.
 - **Superheat** on the head stat of modern magma: against a burning target, adds 35% of base attack damage. The current adapter covers melee and monster-melee damage hooks; ranged damage parity remains pending.
 
-The earlier trait batch now retains the native TCon 3 traits in every modified default list and preserves existing per-stat entries: wood/cultivated, rock/stonebound, bone/pierce, manyullyn/ambush, lead/heavy, bronze/maintained, scorched stone/scorching, cobalt/lightweight, prismarine's ammunition and shell traits, knight's slime's default and armor traits, and silver's armor/melee/ranged traits. The material JSON overlays use the TCon namespace to merge into the existing material records. Build and runtime verification remain pending.
+The earlier trait batch now retains the native TCon 3 traits in every modified default list and preserves existing per-stat entries: wood/cultivated, rock/stonebound, bone/pierce, manyullyn/ambush, lead/heavy, bronze/maintained, scorched stone/scorching, cobalt/lightweight, prismarine's ammunition and shell traits, knight's slime's default and armor traits, and silver's armor/melee/ranged traits. The material JSON files use the same `tconstruct` resource IDs as the upstream files. Each replaced default or per-stat list explicitly carries forward native entries; unmentioned stat keys remain inherited. Build and runtime verification remain pending.
 
 
 ## Legacy on-hit traits: Freezing, Prickly, Splinters, and Squeaky
@@ -367,3 +367,11 @@ The shared timed-effect tick handler and Tasty event handler are now registered 
 - **Tasty** is attached to Pig Iron at level 1 by default and on heads. Its separate legacy passive-nibble behavior checks hunger, saturation, health, and remaining durability every selected-player tick. Native TCon 3 Tasty remains as a separate edible-tool capability.
 
 Where a stat-specific legacy trait list replaces its default list, the current TCon 3 traits are repeated explicitly. The timed legacy effects are stored under TinkPort-specific entity-persistent keys and do not reuse TCon 3's native effect IDs. Build/runtime parity pending.
+
+
+## Further trait restoration: Unnatural and Splintering
+
+- **Unnatural** is attached to Knightslime's default trait list. It adds one flat mining-speed point for each harvest tier above the block's required tier. Knightslime heads retain the head-specific Crumbling trait instead of receiving the old default Unnatural trait; native Overwield and Overslime are repeated in the head list because TCon 3's stat-specific list replaces the default list.
+- **Splintering** is attached to Bone heads. It leaves a 40-tick stacking marker, capped at six stages, and adds 0.3 melee damage per stage. The head-specific list repeats native Pierce; the old Fractured default remains on non-head stats, matching the old material's stat-specific trait assignment.
+
+The old Squeaky host was Sponge, not Wool. The earlier Wool assignment has been removed; Squeaky remains registered but unassigned until the legacy Sponge material and its part data are restored. Build/runtime parity pending.

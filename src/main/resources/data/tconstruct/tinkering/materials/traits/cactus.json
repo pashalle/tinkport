@@ -5,6 +5,7 @@
   ],
   "perStat": {
     "tconstruct:head": [
+      { "level": 1, "name": "tconstruct:spiny" },
       { "level": 1, "name": "tinkport:legacy_prickly" }
     ],
     "tconstruct:armor": [

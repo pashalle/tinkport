@@ -1,7 +1,4 @@
 {
-  "default": [
-    { "level": 1, "name": "tinkport:legacy_squeaky" }
-  ],
   "perStat": {
     "tconstruct:ammo": [
       { "level": 1, "name": "tconstruct:soft" }

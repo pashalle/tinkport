@@ -4,10 +4,12 @@
   ],
   "perStat": {
     "tconstruct:armor": [
-      { "level": 1, "name": "tconstruct:consecrated" }
+      { "level": 1, "name": "tconstruct:consecrated" },
+      { "level": 1, "name": "tinkport:legacy_holy" }
     ],
     "tconstruct:melee_harvest": [
-      { "level": 1, "name": "tconstruct:smite" }
+      { "level": 1, "name": "tconstruct:smite" },
+      { "level": 1, "name": "tinkport:legacy_holy" }
     ],
     "tconstruct:ranged": [
       { "level": 1, "name": "tconstruct:holy" }
