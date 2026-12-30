@@ -173,15 +173,15 @@
   "modifier.tinkport.legacy_writable.flavor": "Paper remembers another possible improvement.",
   "modifier.tinkport.legacy_writable.description": "Adds free upgrade slots equal to the material trait level.",
   "modifier.tinkport.legacy_tasty": "Tasty (Legacy)",
-  "modifier.tinkport.legacy_tasty.flavor": "The tool occasionally becomes a snack.",
-  "modifier.tinkport.legacy_tasty.description": "When selected while the player needs food, occasionally consumes 5 durability to restore 1 food.",
+  "modifier.tinkport.legacy_tasty.flavor": "The tool occasionally takes a bite out of itself to feed its wielder.",
+  "modifier.tinkport.legacy_tasty.description": "While selected and the wielder needs food, randomly restores one hunger at the cost of five durability. The chance rises when hurt or hungry.",
   "modifier.tinkport.legacy_insatiable": "Insatiable (Legacy)",
-  "modifier.tinkport.legacy_insatiable.flavor": "A successful strike feeds a short-lived hunger for more damage.",
-  "modifier.tinkport.legacy_insatiable.description": "Each successful hit increases a 100-tick buff up to level 10. Each level adds 1/3 damage and 1/3 tool durability damage.",
+  "modifier.tinkport.legacy_insatiable.flavor": "Every successful hit feeds an ever-growing hunger for damage.",
+  "modifier.tinkport.legacy_insatiable.description": "Builds a 100-tick effect up to level 10; each level adds one-third melee damage and one durability damage per three levels.",
   "modifier.tinkport.legacy_magnetic": "Magnetic (Legacy)",
-  "modifier.tinkport.legacy_magnetic.flavor": "A magnetic field pulls nearby drops toward the wielder.",
-  "modifier.tinkport.legacy_magnetic.description": "For 30 ticks after a hit or block break, attracts item drops within 1.8 blocks plus 0.3 per effect level.",
+  "modifier.tinkport.legacy_magnetic.flavor": "A magnetic field pulls loose items towards the wielder.",
+  "modifier.tinkport.legacy_magnetic.description": "After a block break or melee hit, pulls nearby items for 30 ticks. Range and force follow the old material-trait level.",
   "modifier.tinkport.legacy_momentum": "Momentum (Legacy)",
-  "modifier.tinkport.legacy_momentum.flavor": "Each mined block builds speed for the next.",
-  "modifier.tinkport.legacy_momentum.description": "Builds a 100-tick momentum effect after each block break. Each level adds 1/80 of original break speed, up to 40%."
+  "modifier.tinkport.legacy_momentum.flavor": "Every block broken builds momentum for the next.",
+  "modifier.tinkport.legacy_momentum.description": "Each block break increases the Momentum level up to 32; mining speed increases by the active level divided by 80."
 }

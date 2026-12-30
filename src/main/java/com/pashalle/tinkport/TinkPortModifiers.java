@@ -10,6 +10,9 @@ import com.pashalle.tinkport.modifier.LegacyCheapskateModifier;
 import com.pashalle.tinkport.modifier.LegacyCrudeModifier;
 import com.pashalle.tinkport.modifier.LegacyWritableModifier;
 import com.pashalle.tinkport.modifier.LegacyTastyModifier;
+import com.pashalle.tinkport.modifier.LegacyMagneticModifier;
+import com.pashalle.tinkport.modifier.LegacyMomentumModifier;
+import com.pashalle.tinkport.modifier.LegacyInsatiableModifier;
 import com.pashalle.tinkport.modifier.LegacyColdbloodedModifier;
 import com.pashalle.tinkport.modifier.LegacyCreativeModifier;
 import com.pashalle.tinkport.modifier.LegacyDepthdiggerModifier;
@@ -122,6 +125,12 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_writable", LegacyWritableModifier::new);
     public static final StaticModifier<LegacyTastyModifier> LEGACY_TASTY =
             MODIFIERS.register("legacy_tasty", LegacyTastyModifier::new);
+    public static final StaticModifier<LegacyMagneticModifier> LEGACY_MAGNETIC =
+            MODIFIERS.register("legacy_magnetic", LegacyMagneticModifier::new);
+    public static final StaticModifier<LegacyMomentumModifier> LEGACY_MOMENTUM =
+            MODIFIERS.register("legacy_momentum", LegacyMomentumModifier::new);
+    public static final StaticModifier<LegacyInsatiableModifier> LEGACY_INSATIABLE =
+            MODIFIERS.register("legacy_insatiable", LegacyInsatiableModifier::new);
     public static final StaticModifier<LegacyFracturedModifier> LEGACY_FRACTURED =
             MODIFIERS.register("legacy_fractured", LegacyFracturedModifier::new);
     public static final StaticModifier<LegacyDepthdiggerModifier> LEGACY_DEPTHDIGGER =

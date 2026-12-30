@@ -17,8 +17,7 @@ public final class LegacyTimedEffectsEvents {
         if (living.level().isClientSide) {
             return;
         }
-        if (LegacyTimedEffects.tick(living, "magnetic")
-                && (living.tickCount & 1) == 0) {
+        if (LegacyTimedEffects.tick(living, "magnetic") && (living.tickCount & 1) == 0) {
             pullItems(living, LegacyTimedEffects.getLevel(living, "magnetic"));
         }
         LegacyTimedEffects.tick(living, "momentum");
@@ -33,12 +32,17 @@ public final class LegacyTimedEffectsEvents {
         List<ItemEntity> items = living.level().getEntitiesOfClass(ItemEntity.class, bounds);
         int pulled = 0;
         for (ItemEntity item : items) {
-            if (item.getItem().isEmpty() || item.isRemoved()
-                    || pulled > 200) {
+            if (pulled > 200) {
+                break;
+            }
+            if (item.getItem().isEmpty() || item.isRemoved()) {
                 continue;
             }
-            Vec3 direction = origin.subtract(item.position()).normalize().scale(0.07d);
-            item.setDeltaMovement(item.getDeltaMovement().add(direction));
+            Vec3 offset = origin.subtract(item.position());
+            if (offset.lengthSqr() < 1.0E-8) {
+                continue;
+            }
+            item.setDeltaMovement(item.getDeltaMovement().add(offset.normalize().scale(0.07d)));
             pulled++;
         }
     }
