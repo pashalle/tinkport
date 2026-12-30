@@ -1,0 +1,16 @@
+{
+  "default": [
+    { "level": 1, "name": "tinkport:legacy_petramor" }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      { "level": 1, "name": "tinkport:legacy_stonebound" }
+    ],
+    "tconstruct:handle": [
+      { "level": 1, "name": "tinkport:legacy_ardite_handle_durability" }
+    ],
+    "tconstruct:binding": [
+      { "level": 1, "name": "tinkport:legacy_ardite_extra_durability" }
+    ]
+  }
+}
