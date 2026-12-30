@@ -9,6 +9,7 @@ import com.pashalle.tinkport.event.LegacyGlowingEvents;
 import com.pashalle.tinkport.event.LegacyProjectileMovementEvents;
 import com.pashalle.tinkport.event.LegacySpikyEvents;
 import com.pashalle.tinkport.event.LegacySlimeyEvents;
+import com.pashalle.tinkport.event.LegacyEnderferenceEvents;
 import com.pashalle.tinkport.event.LegacyShockingEvents;
 import com.pashalle.tinkport.event.LegacyTastyEvents;
 import com.pashalle.tinkport.event.LegacyTimedEffectsEvents;
@@ -40,6 +41,7 @@ public final class TinkPort {
         MinecraftForge.EVENT_BUS.register(new LegacyAlienEvents());
         MinecraftForge.EVENT_BUS.register(new LegacySpikyEvents());
         MinecraftForge.EVENT_BUS.register(new LegacySlimeyEvents());
+        MinecraftForge.EVENT_BUS.register(new LegacyEnderferenceEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyShockingEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyTimedEffectsEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyTastyEvents());
