@@ -68,6 +68,7 @@ import com.pashalle.tinkport.modifier.WebbedModifier;
 import net.minecraftforge.eventbus.api.IEventBus;
 import slimeknights.tconstruct.library.modifiers.util.ModifierDeferredRegister;
 import slimeknights.tconstruct.library.modifiers.util.StaticModifier;
+import slimeknights.tconstruct.library.modifiers.util.DynamicModifier;
 
 /** Registrations for TinkPort's restored TCon 2 modifiers. */
 public final class TinkPortModifiers {
@@ -117,6 +118,16 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_fins", LegacyFinsModifier::new);
     public static final StaticModifier<LegacyBreakableModifier> LEGACY_BREAKABLE =
             MODIFIERS.register("legacy_breakable", LegacyBreakableModifier::new);
+
+    // Datapack-defined traits used by the restored Ardite and Sponge material stats.
+    public static final DynamicModifier LEGACY_ARDITE_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_ardite_handle_durability");
+    public static final DynamicModifier LEGACY_ARDITE_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_ardite_extra_durability");
+    public static final DynamicModifier LEGACY_SPONGE_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_sponge_handle_durability");
+    public static final DynamicModifier LEGACY_SPONGE_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_sponge_extra_durability");
     public static final StaticModifier<LegacyHoveringModifier> LEGACY_HOVERING =
             MODIFIERS.register("legacy_hovering", LegacyHoveringModifier::new);
     public static final StaticModifier<LegacyEndspeedModifier> LEGACY_ENDSPEED =
