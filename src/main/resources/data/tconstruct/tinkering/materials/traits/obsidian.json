@@ -1,10 +1,36 @@
 {
   "default": [
-    { "level": 1, "name": "tinkport:legacy_duritos" }
+    {
+      "level": 1,
+      "name": "tinkport:legacy_duritos"
+    }
   ],
   "perStat": {
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_duritos"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_obsidian_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_duritos"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_obsidian_extra_durability"
+      }
+    ],
     "tconstruct:armor": [
-      { "level": 1, "name": "tconstruct:blast_protection" }
+      {
+        "level": 1,
+        "name": "tconstruct:blast_protection"
+      }
     ]
   }
 }
