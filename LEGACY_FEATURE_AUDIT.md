@@ -180,3 +180,18 @@ TinkPort now restores the arthropod branch as `tinkport:legacy_bane_of_arthropod
 The 1.12 `ModKnockback` is a 99-level `ModifierTrait` with ten progress items per level. Both a regular piston and a sticky piston are accepted, and each progress item adds exactly 0.1 to the calculated melee knockback. It does not define projectile knockback or sling behavior itself.
 
 TCon 3's native `tconstruct:knockback` applies a different amount per level and also participates in projectile, armor-attribute, and sling systems. TinkPort therefore adds `tinkport:legacy_knockback`, with a tag containing the two legacy piston ingredients and an incremental recipe requiring ten pistons per level. Its melee hook adds 0.1 per total progress, including partial progress. The old `ModifierTrait` path consumes one upgrade slot per full level. Player melee knockback is implemented; parity for TCon 3 monster tool attacks is not yet established because the modern monster-hit callback does not return a replacement knockback value. Build and runtime verification are pending.
+
+
+## Legacy Reinforced: probabilistic durability negation
+
+The 1.12 `ModReinforced` has five levels and grants a 20% chance per level to negate incoming tool damage. At level five it writes the vanilla `Unbreakable` flag. Its old ingredient is the generic metadata item `tconstruct:materials` with metadata 14 (`reinforcement`), one per level.
+
+TCon 3's native `reinforced` is not an equivalent: it reduces damage according to its own level formula and has a separate `unbreakable` modifier interaction. TinkPort adds `tinkport:legacy_reinforced`. Its tool-damage hook cancels a damage operation with probability 0.2 × level, reaching guaranteed cancellation at level five. This reproduces the effective durability behavior for damage routed through TCon 3's `ToolDamageUtil`; it does not set the unmanaged vanilla NBT flag, so external mods that inspect that raw flag may observe a difference.
+
+The old generic reinforcement metadata item is absent in TCon 3. The recipe therefore accepts the current TCon reinforcement variants through `tinkport:legacy_reinforcement_inputs` as a practical ingredient bridge. The original metadata-item crafting route remains part of the broader item/material port. Build and runtime verification are pending.
+
+## Legacy Sharpness: original diminishing-return attack formula
+
+The 1.12 `ModSharpness` accepts quartz gems at one progress each and quartz blocks at four progress each. It has five levels, with 72 progress per level. Its bonus is calculated from the tool's original attack stat: each progress item adds 0.05 − 0.025 × attack/10 while attack is at most 10; 0.025 − 0.01 × attack/20 while attack is at most 20; and 0.015 above 20. Each complete level adds another flat 0.25 attack damage. The old formula's code adds 0.015 in the last branch even though its comment says 0.02; TinkPort follows the executable formula.
+
+TCon 3's same-named Sharpness uses a flat +0.75 attack damage per level, so TinkPort registers `tinkport:legacy_sharpness`. Two incremental recipes preserve the old quartz-gem and quartz-block progress values, and the melee damage hook computes the legacy bonus from the base damage supplied by the modern attack context. This covers the TCon 3 melee damage hook; exact equivalence for external attribute modifiers or non-melee tool damage paths remains to be tested. Build and runtime verification are pending.

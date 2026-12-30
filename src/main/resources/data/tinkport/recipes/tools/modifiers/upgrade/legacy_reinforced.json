@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    {
+      "tag": "tinkport:legacy_reinforcement_inputs"
+    }
+  ],
+  "level": {
+    "max": 5
+  },
+  "result": "tinkport:legacy_reinforced",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/durability"
+  }
+}

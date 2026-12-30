@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:incremental_modifier",
+  "amount_per_item": 4,
+  "input": {
+    "item": "minecraft:quartz_block"
+  },
+  "needed_per_level": 72,
+  "level": {
+    "max": 5
+  },
+  "result": "tinkport:legacy_sharpness",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/melee"
+  }
+}

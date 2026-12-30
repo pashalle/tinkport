@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "tconstruct:cobalt_reinforcement",
+    "tconstruct:emerald_reinforcement",
+    "tconstruct:gold_reinforcement",
+    "tconstruct:iron_reinforcement",
+    "tconstruct:obsidian_reinforcement",
+    "tconstruct:seared_reinforcement",
+    "tconstruct:slimesteel_reinforcement"
+  ]
+}
