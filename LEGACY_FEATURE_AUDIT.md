@@ -159,3 +159,10 @@ A feature is not complete until the statuses required by its behaviour are evide
 ## Legacy Glowing: ambient light restoration
 
 The 1.12 `ModGlowing` is not equivalent to TCon 3's modifier with the same name. The old modifier ran while its tool was selected, checked local light, attempted to place a glow block at the holder and adjacent positions, and damaged the tool by one durability point on success (except in creative mode). TCon 3's native `glowing` is a block-interaction ability. TinkPort therefore registers `tinkport:legacy_glowing` with the original glowstone-dust / ender-eye / glowstone-dust recipe and restores the ambient behavior through the living-tick event. The implementation uses TCon 3's own `GlowBlock` and `ToolDamageUtil`; it does not replace or shadow the modern modifier. Runtime timing, light checks, and non-player holders remain to be tested in-game.
+
+
+## Legacy Necrotic: damage-based healing
+
+The original 1.12 `ModNecrotic` heals the attacker for 10% of successful damage dealt per modifier level. It is a ten-level `ModifierTrait` and has no durability cost. TCon 3's native `tconstruct:necrotic` instead uses a 5% per-level lifesteal module and consumes one durability per level, so simply reusing the modern modifier would not preserve the old behavior.
+
+TinkPort registers the restored behavior as `tinkport:legacy_necrotic`. The recipe accepts the `forge:wither_bones` tag (the current tag equivalent of the old `boneWithered` ore-dictionary ingredient), allows ten levels, and consumes one upgrade slot per application. The implementation heals after successful player and monster melee hits and does not add any durability damage. Build verification and runtime parity are pending.

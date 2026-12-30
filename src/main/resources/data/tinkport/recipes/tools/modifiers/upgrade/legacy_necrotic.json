@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    { "tag": "forge:wither_bones" }
+  ],
+  "level": {
+    "max": 10
+  },
+  "result": "tinkport:legacy_necrotic",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}

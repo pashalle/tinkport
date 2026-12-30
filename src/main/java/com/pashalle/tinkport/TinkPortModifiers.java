@@ -2,6 +2,7 @@ package com.pashalle.tinkport;
 
 import com.pashalle.tinkport.modifier.EmbossmentModifier;
 import com.pashalle.tinkport.modifier.FortifyModifier;
+import com.pashalle.tinkport.modifier.LegacyNecroticModifier;
 import com.pashalle.tinkport.modifier.LegacyShulkingModifier;
 import com.pashalle.tinkport.modifier.LegacyGlowingModifier;
 import com.pashalle.tinkport.modifier.MendingMossModifier;
@@ -28,6 +29,9 @@ public final class TinkPortModifiers {
 
     public static final StaticModifier<LegacyGlowingModifier> LEGACY_GLOWING =
             MODIFIERS.register("legacy_glowing", LegacyGlowingModifier::new);
+
+    public static final StaticModifier<LegacyNecroticModifier> LEGACY_NECROTIC =
+            MODIFIERS.register("legacy_necrotic", LegacyNecroticModifier::new);
 
     public static final StaticModifier<MendingMossModifier> MENDING_MOSS =
             MODIFIERS.register("mending_moss", MendingMossModifier::new);
