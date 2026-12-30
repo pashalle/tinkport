@@ -65,11 +65,12 @@ public final class LegacyFieryModifier extends Modifier implements MeleeHitModif
     }
 
     @Override
-    public void onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData,
-                                      ModifierEntry modifier, Projectile projectile,
-                                      EntityHitResult hit, LivingEntity attacker, LivingEntity target) {
+    public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData,
+                                         ModifierEntry modifier, Projectile projectile,
+                                         EntityHitResult hit, LivingEntity attacker, LivingEntity target) {
         if (target != null) {
             applyFire(modifier, target);
         }
+        return false;
     }
 }
