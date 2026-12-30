@@ -1,6 +1,42 @@
 {
   "default": [
-    { "level": 1, "name": "tconstruct:ductile" },
-    { "level": 1, "name": "tinkport:legacy_stiff" }
-  ]
+    {
+      "level": 1,
+      "name": "tconstruct:ductile"
+    },
+    {
+      "level": 1,
+      "name": "tinkport:legacy_stiff"
+    }
+  ],
+  "perStat": {
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:ductile"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_stiff"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_steel_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:ductile"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_stiff"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_steel_extra_durability"
+      }
+    ]
+  }
 }

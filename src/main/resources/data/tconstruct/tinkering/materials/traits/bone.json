@@ -1,23 +1,78 @@
 {
   "default": [
-    { "level": 1, "name": "tconstruct:pierce" },
-    { "level": 1, "name": "tinkport:legacy_fractured" }
+    {
+      "level": 1,
+      "name": "tconstruct:pierce"
+    },
+    {
+      "level": 1,
+      "name": "tinkport:legacy_fractured"
+    }
   ],
   "perStat": {
     "tconstruct:head": [
-      { "level": 1, "name": "tconstruct:pierce" },
-      { "level": 1, "name": "tinkport:legacy_splintering" }
+      {
+        "level": 1,
+        "name": "tconstruct:pierce"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_splintering"
+      }
     ],
     "tconstruct:ammo": [
-      { "level": 1, "name": "tconstruct:spike" },
-      { "level": 1, "name": "tinkport:legacy_splitting" }
+      {
+        "level": 1,
+        "name": "tconstruct:spike"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_splitting"
+      }
     ],
     "tconstruct:armor": [
-      { "level": 1, "name": "tconstruct:piercing_guard" }
+      {
+        "level": 1,
+        "name": "tconstruct:piercing_guard"
+      }
     ],
     "tconstruct:skull": [
-      { "level": 1, "name": "tconstruct:strong_bones" },
-      { "level": 1, "name": "tconstruct:skeleton_disguise" }
+      {
+        "level": 1,
+        "name": "tconstruct:strong_bones"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:skeleton_disguise"
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:pierce"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_fractured"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bone_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:pierce"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_fractured"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bone_extra_durability"
+      }
     ]
   }
 }

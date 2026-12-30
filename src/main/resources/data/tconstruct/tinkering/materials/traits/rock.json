@@ -1,12 +1,52 @@
 {
   "default": [
-    { "level": 1, "name": "tconstruct:stonebound" },
-    { "level": 1, "name": "tinkport:legacy_cheap" }
+    {
+      "level": 1,
+      "name": "tconstruct:stonebound"
+    },
+    {
+      "level": 1,
+      "name": "tinkport:legacy_cheap"
+    }
   ],
   "perStat": {
     "tconstruct:head": [
-      { "level": 1, "name": "tconstruct:stonebound" },
-      { "level": 1, "name": "tinkport:legacy_cheapskate" }
+      {
+        "level": 1,
+        "name": "tconstruct:stonebound"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_cheapskate"
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:stonebound"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_cheap"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_rock_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:stonebound"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_cheap"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_rock_extra_durability"
+      }
     ]
   }
 }

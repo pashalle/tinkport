@@ -1,18 +1,78 @@
 {
   "default": [
-    { "level": 1, "name": "tconstruct:overwield" },
-    { "level": 1, "name": "tconstruct:overslime" },
-    { "level": 1, "name": "tinkport:legacy_unnatural" }
+    {
+      "level": 1,
+      "name": "tconstruct:overwield"
+    },
+    {
+      "level": 1,
+      "name": "tconstruct:overslime"
+    },
+    {
+      "level": 1,
+      "name": "tinkport:legacy_unnatural"
+    }
   ],
   "perStat": {
     "tconstruct:head": [
-      { "level": 1, "name": "tconstruct:overwield" },
-      { "level": 1, "name": "tconstruct:overslime" },
-      { "level": 1, "name": "tinkport:legacy_crumbling" }
+      {
+        "level": 1,
+        "name": "tconstruct:overwield"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:overslime"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_crumbling"
+      }
     ],
     "tconstruct:armor": [
-      { "level": 1, "name": "tconstruct:overshield" },
-      { "level": 1, "name": "tconstruct:overslime" }
+      {
+        "level": 1,
+        "name": "tconstruct:overshield"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:overslime"
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:overwield"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:overslime"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_unnatural"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_knightslime_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:overwield"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:overslime"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_unnatural"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_knightslime_extra_durability"
+      }
     ]
   }
 }

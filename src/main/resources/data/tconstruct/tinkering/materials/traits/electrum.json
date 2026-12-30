@@ -1,6 +1,42 @@
 {
   "default": [
-    { "level": 1, "name": "tconstruct:shock" },
-    { "level": 1, "name": "tinkport:legacy_shocking" }
-  ]
+    {
+      "level": 1,
+      "name": "tconstruct:shock"
+    },
+    {
+      "level": 1,
+      "name": "tinkport:legacy_shocking"
+    }
+  ],
+  "perStat": {
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:shock"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_shocking"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_electrum_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:shock"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_shocking"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_electrum_extra_durability"
+      }
+    ]
+  }
 }

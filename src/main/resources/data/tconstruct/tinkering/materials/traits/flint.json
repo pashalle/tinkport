@@ -25,6 +25,34 @@
         "level": 1,
         "name": "tconstruct:tipped"
       }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:jagged"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_crude"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_flint_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:jagged"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_crude"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_flint_extra_durability"
+      }
     ]
   }
 }

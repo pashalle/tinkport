@@ -1,6 +1,42 @@
 {
   "default": [
-    { "level": 1, "name": "tconstruct:maintained" },
-    { "level": 1, "name": "tinkport:legacy_dense" }
-  ]
+    {
+      "level": 1,
+      "name": "tconstruct:maintained"
+    },
+    {
+      "level": 1,
+      "name": "tinkport:legacy_dense"
+    }
+  ],
+  "perStat": {
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:maintained"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_dense"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bronze_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:maintained"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_dense"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bronze_extra_durability"
+      }
+    ]
+  }
 }

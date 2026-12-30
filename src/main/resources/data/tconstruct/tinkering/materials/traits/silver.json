@@ -1,18 +1,56 @@
 {
   "default": [
-    { "level": 1, "name": "tinkport:legacy_holy" }
+    {
+      "level": 1,
+      "name": "tinkport:legacy_holy"
+    }
   ],
   "perStat": {
     "tconstruct:armor": [
-      { "level": 1, "name": "tconstruct:consecrated" },
-      { "level": 1, "name": "tinkport:legacy_holy" }
+      {
+        "level": 1,
+        "name": "tconstruct:consecrated"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_holy"
+      }
     ],
     "tconstruct:melee_harvest": [
-      { "level": 1, "name": "tconstruct:smite" },
-      { "level": 1, "name": "tinkport:legacy_holy" }
+      {
+        "level": 1,
+        "name": "tconstruct:smite"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_holy"
+      }
     ],
     "tconstruct:ranged": [
-      { "level": 1, "name": "tconstruct:holy" }
+      {
+        "level": 1,
+        "name": "tconstruct:holy"
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_holy"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_silver_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_holy"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_silver_extra_durability"
+      }
     ]
   }
 }

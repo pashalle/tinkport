@@ -29,6 +29,34 @@
         "level": 1,
         "name": "tinkport:legacy_momentum"
       }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:lightweight"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_lightweight"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_cobalt_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:lightweight"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_lightweight"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_cobalt_extra_durability"
+      }
     ]
   }
 }

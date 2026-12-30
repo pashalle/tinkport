@@ -1,23 +1,78 @@
 {
   "default": [
-    { "level": 1, "name": "tconstruct:magnetic" },
-    { "level": 1, "name": "tinkport:legacy_magnetic" }
+    {
+      "level": 1,
+      "name": "tconstruct:magnetic"
+    },
+    {
+      "level": 1,
+      "name": "tinkport:legacy_magnetic"
+    }
   ],
   "perStat": {
     "tconstruct:head": [
-      { "level": 1, "name": "tconstruct:magnetic" },
-      { "level": 2, "name": "tinkport:legacy_magnetic" }
+      {
+        "level": 1,
+        "name": "tconstruct:magnetic"
+      },
+      {
+        "level": 2,
+        "name": "tinkport:legacy_magnetic"
+      }
     ],
     "tconstruct:armor": [
-      { "level": 1, "name": "tconstruct:projectile_protection" },
-      { "level": 1, "name": "tconstruct:iron_armor" }
+      {
+        "level": 1,
+        "name": "tconstruct:projectile_protection"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:iron_armor"
+      }
     ],
     "tconstruct:maille": [
-      { "level": 1, "name": "tconstruct:projectile_protection" }
+      {
+        "level": 1,
+        "name": "tconstruct:projectile_protection"
+      }
     ],
     "tconstruct:skull": [
-      { "level": 1, "name": "tconstruct:rebuff" },
-      { "level": 1, "name": "tconstruct:husk_disguise" }
+      {
+        "level": 1,
+        "name": "tconstruct:rebuff"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:husk_disguise"
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:magnetic"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_magnetic"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_iron_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:magnetic"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_magnetic"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_iron_extra_durability"
+      }
     ]
   }
 }

@@ -1,15 +1,58 @@
 {
   "default": [
-    { "level": 1, "name": "tconstruct:spiny" },
-    { "level": 1, "name": "tinkport:legacy_spiky" }
+    {
+      "level": 1,
+      "name": "tconstruct:spiny"
+    },
+    {
+      "level": 1,
+      "name": "tinkport:legacy_spiky"
+    }
   ],
   "perStat": {
     "tconstruct:head": [
-      { "level": 1, "name": "tconstruct:spiny" },
-      { "level": 1, "name": "tinkport:legacy_prickly" }
+      {
+        "level": 1,
+        "name": "tconstruct:spiny"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_prickly"
+      }
     ],
     "tconstruct:armor": [
-      { "level": 1, "name": "tconstruct:thorns" }
+      {
+        "level": 1,
+        "name": "tconstruct:thorns"
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:spiny"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_spiky"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_cactus_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:spiny"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_spiky"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_cactus_extra_durability"
+      }
     ]
   }
 }

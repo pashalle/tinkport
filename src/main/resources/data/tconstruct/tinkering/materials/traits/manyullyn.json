@@ -25,6 +25,34 @@
         "level": 1,
         "name": "tinkport:legacy_insatiable"
       }
+    ],
+    "tconstruct:handle": [
+      {
+        "level": 1,
+        "name": "tconstruct:ambush"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_coldblooded"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_manyullyn_handle_durability"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "tconstruct:ambush"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_coldblooded"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_manyullyn_extra_durability"
+      }
     ]
   }
 }
