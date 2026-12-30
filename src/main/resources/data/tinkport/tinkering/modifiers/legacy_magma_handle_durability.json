@@ -3,7 +3,7 @@
   "modules": [
     {
       "type": "tconstruct:stat_boost",
-      "flat": -200,
+      "flat": -235.29411764705884,
       "operation": "add",
       "stat": "tconstruct:durability"
     }
