@@ -1,0 +1,11 @@
+{
+  "default": [
+    { "level": 1, "name": "tinkport:legacy_hellish" }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      { "level": 1, "name": "tinkport:legacy_aridiculous" },
+      { "level": 1, "name": "tinkport:legacy_hellish" }
+    ]
+  }
+}

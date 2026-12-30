@@ -2,15 +2,23 @@ package com.pashalle.tinkport;
 
 import com.pashalle.tinkport.modifier.EmbossmentModifier;
 import com.pashalle.tinkport.modifier.FortifyModifier;
-import com.pashalle.tinkport.modifier.LegacyBaneOfArthropodsModifier;\nimport com.pashalle.tinkport.modifier.LegacySmiteModifier;\nimport com.pashalle.tinkport.modifier.LegacyLuckModifier;
+import com.pashalle.tinkport.modifier.LegacyAquadynamicModifier;
+import com.pashalle.tinkport.modifier.LegacyAridiculousModifier;
+import com.pashalle.tinkport.modifier.LegacyBaneOfArthropodsModifier;
 import com.pashalle.tinkport.modifier.LegacyBlastingModifier;
-import com.pashalle.tinkport.modifier.LegacyCreativeModifier;\nimport com.pashalle.tinkport.modifier.LegacyFinsModifier;
+import com.pashalle.tinkport.modifier.LegacyCheapskateModifier;
+import com.pashalle.tinkport.modifier.LegacyColdbloodedModifier;
+import com.pashalle.tinkport.modifier.LegacyCreativeModifier;
+import com.pashalle.tinkport.modifier.LegacyDepthdiggerModifier;
 import com.pashalle.tinkport.modifier.LegacyDiamondModifier;
 import com.pashalle.tinkport.modifier.LegacyEmeraldModifier;
 import com.pashalle.tinkport.modifier.LegacyFieryModifier;
 import com.pashalle.tinkport.modifier.LegacyFinsModifier;
+import com.pashalle.tinkport.modifier.LegacyFracturedModifier;
 import com.pashalle.tinkport.modifier.LegacyGlowingModifier;
 import com.pashalle.tinkport.modifier.LegacyHasteModifier;
+import com.pashalle.tinkport.modifier.LegacyHellishModifier;
+import com.pashalle.tinkport.modifier.LegacyHolyModifier;
 import com.pashalle.tinkport.modifier.LegacyKnockbackModifier;
 import com.pashalle.tinkport.modifier.LegacyLuckModifier;
 import com.pashalle.tinkport.modifier.LegacyNecroticModifier;
@@ -26,9 +34,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import slimeknights.tconstruct.library.modifiers.util.ModifierDeferredRegister;
 import slimeknights.tconstruct.library.modifiers.util.StaticModifier;
 
-/**
- * Registrations for restored Tinkers' Construct 2 modifiers.
- */
+/** Registrations for TinkPort's restored TCon 2 modifiers. */
 public final class TinkPortModifiers {
     private static final ModifierDeferredRegister MODIFIERS =
             ModifierDeferredRegister.create(TinkPort.MOD_ID);
@@ -74,6 +80,23 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_creative", LegacyCreativeModifier::new);
     public static final StaticModifier<LegacyFinsModifier> LEGACY_FINS =
             MODIFIERS.register("legacy_fins", LegacyFinsModifier::new);
+
+    public static final StaticModifier<LegacyAquadynamicModifier> LEGACY_AQUADYNAMIC =
+            MODIFIERS.register("legacy_aquadynamic", LegacyAquadynamicModifier::new);
+    public static final StaticModifier<LegacyAridiculousModifier> LEGACY_ARIDICULOUS =
+            MODIFIERS.register("legacy_aridiculous", LegacyAridiculousModifier::new);
+    public static final StaticModifier<LegacyColdbloodedModifier> LEGACY_COLDBLOODED =
+            MODIFIERS.register("legacy_coldblooded", LegacyColdbloodedModifier::new);
+    public static final StaticModifier<LegacyCheapskateModifier> LEGACY_CHEAPSKATE =
+            MODIFIERS.register("legacy_cheapskate", LegacyCheapskateModifier::new);
+    public static final StaticModifier<LegacyFracturedModifier> LEGACY_FRACTURED =
+            MODIFIERS.register("legacy_fractured", LegacyFracturedModifier::new);
+    public static final StaticModifier<LegacyDepthdiggerModifier> LEGACY_DEPTHDIGGER =
+            MODIFIERS.register("legacy_depthdigger", LegacyDepthdiggerModifier::new);
+    public static final StaticModifier<LegacyHellishModifier> LEGACY_HELLISH =
+            MODIFIERS.register("legacy_hellish", LegacyHellishModifier::new);
+    public static final StaticModifier<LegacyHolyModifier> LEGACY_HOLY =
+            MODIFIERS.register("legacy_holy", LegacyHolyModifier::new);
 
     public static final StaticModifier<MendingMossModifier> MENDING_MOSS =
             MODIFIERS.register("mending_moss", MendingMossModifier::new);

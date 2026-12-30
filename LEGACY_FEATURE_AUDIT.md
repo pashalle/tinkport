@@ -285,3 +285,21 @@ TinkPort restores the automatic progress and Fortune/Looting mapping as `tinkpor
 The 1.12 `ModLuck` is applicable to harvest, weapon, and projectile categories, with a maximum of three effective Luck levels. Its effective progression thresholds are 60, 180, and 360 cumulative points, corresponding to 60, 120, and 180 additional progress for levels I–III. One lapis gem contributes one progress and one lapis block contributes nine. Each successful block break has a 3% chance to add one progress; each full heart (two damage) dealt on a successful melee hit grants an independent 3% chance. Harvest tools receive Fortune at the effective Luck level; weapons receive Looting at that level. The old FreeFirst slot aspect charges a single upgrade slot for the entire modifier, not one per level.
 
 TinkPort restores the Fortune/Looting mapping and the automatic progress triggers as `tinkport:legacy_luck`. The initial recipe consumes six lapis blocks plus six lapis gems (60 progress) and one upgrade slot. Additional levels are advanced automatically using the old 120-then-180 incremental progression; the tool stores partial progress in namespaced persistent data, and added Luck levels do not consume further slots. This recreates the gameplay growth curve, but it does not yet restore manually feeding lapis into the existing modifier for additional progress; a dedicated variable-threshold recipe interaction is still required for that exact crafting workflow. The old projectile-only category is mapped to TCon 3 thrown ammunition. Build and runtime verification are pending.
+
+
+## Legacy material traits: first additive compatibility batch
+
+TCon 3's material-trait loader merges contributions from multiple data-pack resources. TinkPort supplies resources in the `tconstruct` namespace for the existing TCon 3 materials, so these additions merge into (rather than replace) the native material-trait lists.
+
+The first batch restores:
+
+- **Aquadynamic** on prismarine: the old water bonus and rainfall/downfall-scaled mining-speed bonus.
+- **Aridiculous** on scorched stone heads: the original biome temperature/rainfall coefficient affects mining speed and melee damage.
+- **Cheapskate** on rock heads: multiply the built tool's durability by 0.8.
+- **Coldblooded** on manyullyn: add half the base attack damage against targets at full health.
+- **Fractured** on bone: add 1.5 attack damage to the built tool stat.
+- **Depthdigger** as a registered trait modifier: add (72 − Y) / 30 mining speed below Y=72. The legacy source registered it but did not assign it to a built-in material in `TinkerMaterials`, so it is not automatically attached.
+- **Hellish** on scorched stone (default and head): +4 damage against non-fire-immune targets.
+- **Holy** on silver: +5 undead damage and Weakness for 50 ticks.
+
+The material mappings follow the closest modern material identifiers: `rock` for Stone, `scorched_stone` for Netherrack, and the same IDs for prismarine, manyullyn, bone, and silver. Per-stat placement follows the old `TinkerMaterials` calls. These are new legacy modifier IDs, so TCon 3's native traits remain alongside them. Build and runtime parity are pending.
