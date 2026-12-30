@@ -1,10 +1,20 @@
 {
   "default": [
-    { "level": 1, "name": "tinkport:legacy_aquadynamic" }
+    {
+      "level": 1,
+      "name": "tinkport:legacy_aquadynamic"
+    }
   ],
   "perStat": {
     "tconstruct:head": [
-      { "level": 1, "name": "tinkport:legacy_aquadynamic" }
+      {
+        "level": 1,
+        "name": "tinkport:legacy_aquadynamic"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_jagged"
+      }
     ]
   }
 }

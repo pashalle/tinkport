@@ -1,7 +1,16 @@
 {
   "perStat": {
     "tconstruct:head": [
-      { "level": 1, "name": "tinkport:legacy_cheapskate" }
+      {
+        "level": 1,
+        "name": "tinkport:legacy_cheapskate"
+      }
     ]
-  }
+  },
+  "default": [
+    {
+      "level": 1,
+      "name": "tinkport:legacy_cheap"
+    }
+  ]
 }

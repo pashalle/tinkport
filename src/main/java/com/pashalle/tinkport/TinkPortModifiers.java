@@ -10,6 +10,13 @@ import com.pashalle.tinkport.modifier.LegacyCheapskateModifier;
 import com.pashalle.tinkport.modifier.LegacyColdbloodedModifier;
 import com.pashalle.tinkport.modifier.LegacyCreativeModifier;
 import com.pashalle.tinkport.modifier.LegacyDepthdiggerModifier;
+import com.pashalle.tinkport.modifier.LegacyCheapModifier;
+import com.pashalle.tinkport.modifier.LegacyDenseModifier;
+import com.pashalle.tinkport.modifier.LegacyDuritosModifier;
+import com.pashalle.tinkport.modifier.LegacyCrumblingModifier;
+import com.pashalle.tinkport.modifier.LegacyStoneboundModifier;
+import com.pashalle.tinkport.modifier.LegacyJaggedModifier;
+import com.pashalle.tinkport.modifier.LegacyLightweightModifier;
 import com.pashalle.tinkport.modifier.LegacyDiamondModifier;
 import com.pashalle.tinkport.modifier.LegacyEmeraldModifier;
 import com.pashalle.tinkport.modifier.LegacyFieryModifier;
@@ -93,6 +100,20 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_fractured", LegacyFracturedModifier::new);
     public static final StaticModifier<LegacyDepthdiggerModifier> LEGACY_DEPTHDIGGER =
             MODIFIERS.register("legacy_depthdigger", LegacyDepthdiggerModifier::new);
+    public static final StaticModifier<LegacyCheapModifier> LEGACY_CHEAP =
+            MODIFIERS.register("legacy_cheap", LegacyCheapModifier::new);
+    public static final StaticModifier<LegacyDenseModifier> LEGACY_DENSE =
+            MODIFIERS.register("legacy_dense", LegacyDenseModifier::new);
+    public static final StaticModifier<LegacyDuritosModifier> LEGACY_DURITOS =
+            MODIFIERS.register("legacy_duritos", LegacyDuritosModifier::new);
+    public static final StaticModifier<LegacyCrumblingModifier> LEGACY_CRUMBLING =
+            MODIFIERS.register("legacy_crumbling", LegacyCrumblingModifier::new);
+    public static final StaticModifier<LegacyStoneboundModifier> LEGACY_STONEBOUND =
+            MODIFIERS.register("legacy_stonebound", LegacyStoneboundModifier::new);
+    public static final StaticModifier<LegacyJaggedModifier> LEGACY_JAGGED =
+            MODIFIERS.register("legacy_jagged", LegacyJaggedModifier::new);
+    public static final StaticModifier<LegacyLightweightModifier> LEGACY_LIGHTWEIGHT =
+            MODIFIERS.register("legacy_lightweight", LegacyLightweightModifier::new);
     public static final StaticModifier<LegacyHellishModifier> LEGACY_HELLISH =
             MODIFIERS.register("legacy_hellish", LegacyHellishModifier::new);
     public static final StaticModifier<LegacyHolyModifier> LEGACY_HOLY =

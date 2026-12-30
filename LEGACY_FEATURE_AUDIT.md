@@ -303,3 +303,18 @@ The first batch restores:
 - **Holy** on silver: +5 undead damage and Weakness for 50 ticks.
 
 The material mappings follow the closest modern material identifiers: `rock` for Stone, `scorched_stone` for Netherrack, and the same IDs for prismarine, manyullyn, bone, and silver. Per-stat placement follows the old `TinkerMaterials` calls. These are new legacy modifier IDs, so TCon 3's native traits remain alongside them. Build and runtime parity are pending.
+
+
+## Legacy trait adapters: repair, durability, and stat formulas
+
+This batch separates old material traits from modern TCon 3 traits where their formulas materially differ:
+
+- **Cheap** on rock: +5% repair factor.
+- **Dense** on bronze: the original cubic wear-dependent chance to reduce an incoming durability hit by at least one and at most half the hit.
+- **Duritos** on obsidian: 10% chance to double tool damage, 40% chance to cancel it, and 50% chance to leave it unchanged.
+- **Crumbling** on knightslime heads: multiplies break speed against blocks that do not require the correct tool by half the tool's mining-speed stat.
+- **Jagged** on prismarine heads: adds the original `2 × ln(durability damage / 72 + 1)` melee damage.
+- **Lightweight** on cobalt: restores the 10% attack-speed, mining-speed, and launcher draw-speed increases.
+- **Stonebound** is registered with its original logarithmic mining-speed formula but is not yet attached to a material. TCon 3 has no Ardite material definition; silently moving this trait to Cobalt or another material would alter the 1.12 material mapping. Restoring Ardite's material and part data remains outstanding.
+
+Modern `cheap`, `dense`, `crumbling`, `jagged`, `stonebound`, and `lightweight` IDs remain untouched. These adapters use `legacy_*` IDs to preserve the executable 1.12 behavior. Build/runtime verification is pending.
