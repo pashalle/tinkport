@@ -268,23 +268,11 @@ TinkPort registers `tinkport:legacy_smite` separately from modern TCon 3 Smite, 
 The 1.12 `ModFins` extends `ProjectileModifierTrait`, whose constructor follows `ModifierTrait`'s non-levelled path: it is a projectile-only trait and consumes one modifier slot. Its recipe accepts two fish. In the TCon 2 projectile update, the ordinary air slowdown and the extra water multiplier are applied first; the trait then restores velocity by the inverse of that combined slowdown and applies `1 - getSlowdown() × 0.8`. With the standard 0.01 projectile slowdown, the final velocity after each in-water movement step is 0.992 of the velocity before the ordinary drag.
 
 TinkPort registers `tinkport:legacy_fins` separately from modern TCon 3 Fins. It records the projectile's water inertia through the current launch/thrown hooks and adjusts the post-tick drag on the server for `AbstractArrow` instances, including TCon's `ThrownTool`. The recipe consumes two fish and one upgrade slot and is limited to current ranged launchers and thrown-ammo tools. This is an adapter rather than a true per-projectile movement hook: non-arrow projectile subclasses and client-side interpolation need runtime parity testing.
-## Legacy Smite: incremental undead damage
-
-The 1.12 `ModAntiMonsterType` is instantiated twice: Bane of Arthropods targets `ARTHROPOD`, while Smite targets `UNDEAD`. Both use five levels, 24 progress items per level, and `7 / 24` bonus damage per progress item. The Smite ingredient is one consecrated-soil item per application. The maximum bonus is therefore +35 damage.
-
-TinkPort now restores the undead branch as `tinkport:legacy_smite`, with a 24-progress, five-level incremental recipe using `tconstruct:consecrated_soil`. Its melee damage hook adds the original progress-scaled bonus only when the target's mob type is undead. The modern TCon 3 `smite` remains unchanged; its two damage per level and glistering-melon recipe do not match the 1.12 formula. Projectile-hit parity remains part of the ranged-combat pass. Build and runtime verification are pending.
-
-
 ## Legacy Luck: fortune, looting, and probabilistic progression
 
 The 1.12 `ModLuck` is applicable to harvest tools, weapons, and projectiles, with three effective Luck levels. Its level thresholds are 60, 180, and 360 cumulative progress (60, then 120, then 180 additional points). One lapis gem grants one progress and a lapis block grants nine. Each successful block break is one 3% progress attempt; each full two health points successfully dealt in melee is another independent 3% attempt. Harvest tools receive Fortune at the effective Luck level, and weapons receive Looting at that level. Its `FreeFirstModifierAspect` consumes one slot only when the modifier is first added. Luck cannot coexist with Silk Touch.
 
 TinkPort restores the automatic progress and Fortune/Looting mapping as `tinkport:legacy_luck`. The initial recipe packages 60 lapis progress and one upgrade slot; subsequent levels use the old 120-then-180 progression and consume no additional slots. The progress counter is stored in namespaced persistent tool data. The enchantment hook uses the maximum of the current Fortune/Looting level and the earned Luck level, matching the legacy `applyEnchantments` logic rather than adding the two levels. Manual lapis feeding into an existing modifier and the Silk Touch incompatibility rule remain outstanding. Projectile-specific use and hit progression also requires a separate parity pass. Build/runtime verification pending.
-
-
-The 1.12 `ModLuck` is applicable to harvest, weapon, and projectile categories, with a maximum of three effective Luck levels. Its effective progression thresholds are 60, 180, and 360 cumulative points, corresponding to 60, 120, and 180 additional progress for levels I–III. One lapis gem contributes one progress and one lapis block contributes nine. Each successful block break has a 3% chance to add one progress; each full heart (two damage) dealt on a successful melee hit grants an independent 3% chance. Harvest tools receive Fortune at the effective Luck level; weapons receive Looting at that level. The old FreeFirst slot aspect charges a single upgrade slot for the entire modifier, not one per level.
-
-TinkPort restores the Fortune/Looting mapping and the automatic progress triggers as `tinkport:legacy_luck`. The initial recipe consumes six lapis blocks plus six lapis gems (60 progress) and one upgrade slot. Additional levels are advanced automatically using the old 120-then-180 incremental progression; the tool stores partial progress in namespaced persistent data, and added Luck levels do not consume further slots. This recreates the gameplay growth curve, but it does not yet restore manually feeding lapis into the existing modifier for additional progress; a dedicated variable-threshold recipe interaction is still required for that exact crafting workflow. The old projectile-only category is mapped to TCon 3 thrown ammunition. Build and runtime verification are pending.
 
 
 ## Legacy material traits: first additive compatibility batch
@@ -318,3 +306,15 @@ This batch separates old material traits from modern TCon 3 traits where their f
 - **Stonebound** is registered with its original logarithmic mining-speed formula but is not yet attached to a material. TCon 3 has no Ardite material definition; silently moving this trait to Cobalt or another material would alter the 1.12 material mapping. Restoring Ardite's material and part data remains outstanding.
 
 Modern `cheap`, `dense`, `crumbling`, `jagged`, `stonebound`, and `lightweight` IDs remain untouched. These adapters use `legacy_*` IDs to preserve the executable 1.12 behavior. Build/runtime verification is pending.
+
+
+## Additional legacy traits: passive repair, knockback, poison, and fire synergy
+
+The source-level comparison and adapters now include four more 1.12 material traits:
+
+- **Ecological** on wood: while the tool is carried but not actively being used, it rolls a 1-in-800 chance each tick to repair one durability. The adapter uses TCon 3's inventory-tick hook and direct repair utility.
+- **Heavy** on lead: adds 1.0 knockback resistance while held in either hand.
+- **Poisonous** on lead: after a successful melee hit, applies Poison for 101 ticks.
+- **Superheat** on the head stat of modern magma: against a burning target, adds 35% of base attack damage. The current adapter covers melee and monster-melee damage hooks; ranged damage parity remains pending.
+
+The earlier trait batch now retains the native TCon 3 traits in every modified default list and preserves existing per-stat entries: wood/cultivated, rock/stonebound, bone/pierce, manyullyn/ambush, lead/heavy, bronze/maintained, scorched stone/scorching, cobalt/lightweight, prismarine's ammunition and shell traits, knight's slime's default and armor traits, and silver's armor/melee/ranged traits. The material JSON overlays use the TCon namespace to merge into the existing material records. Build and runtime verification remain pending.

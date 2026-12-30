@@ -77,7 +77,7 @@
   "modifier.tinkport.legacy_creative.description": "Adds triangularly increasing upgrade slots: level 1 grants 1, level 2 grants 3 total, and so on.",
   "modifier.tinkport.legacy_fins": "Fins (Legacy)",
   "modifier.tinkport.legacy_fins.flavor": "The projectile cuts through water with almost no loss of speed.",
-  "modifier.tinkport.legacy_fins.description": "Restores the old underwater projectile damping, raising water inertia from 0.6 to the 0.99 cap. Slotless.",
+  "modifier.tinkport.legacy_fins.description": "Restores the old 0.992 underwater projectile velocity after each movement step. Uses one upgrade slot.",
   "item.tinkport.legacy_consecrated_soil": "Consecrated Soil (Legacy)",
   "modifier.tinkport.legacy_aquadynamic": "Aquadynamic (Legacy)",
   "modifier.tinkport.legacy_aquadynamic.flavor": "Prismarine drives mining speed in water and rain.",
