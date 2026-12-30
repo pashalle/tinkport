@@ -1,0 +1,11 @@
+{
+  "level_display": "tconstruct:no_levels",
+  "modules": [
+    {
+      "type": "tconstruct:stat_boost",
+      "flat": -22.727272727272727,
+      "operation": "add",
+      "stat": "tconstruct:durability"
+    }
+  ]
+}

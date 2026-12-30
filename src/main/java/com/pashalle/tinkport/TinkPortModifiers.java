@@ -155,6 +155,83 @@ public final class TinkPortModifiers {
             MODIFIERS.registerDynamic("legacy_blazewood_handle_durability");
     public static final DynamicModifier LEGACY_BLAZEWOOD_EXTRA_DURABILITY =
             MODIFIERS.registerDynamic("legacy_blazewood_extra_durability");
+    // Legacy material durability adapters for restored 1.12 stat triplets.
+    public static final DynamicModifier LEGACY_WOOD_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_wood_handle_durability");
+    public static final DynamicModifier LEGACY_WOOD_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_wood_extra_durability");
+    public static final DynamicModifier LEGACY_ROCK_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_rock_handle_durability");
+    public static final DynamicModifier LEGACY_ROCK_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_rock_extra_durability");
+    public static final DynamicModifier LEGACY_FLINT_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_flint_handle_durability");
+    public static final DynamicModifier LEGACY_FLINT_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_flint_extra_durability");
+    public static final DynamicModifier LEGACY_CACTUS_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_cactus_handle_durability");
+    public static final DynamicModifier LEGACY_CACTUS_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_cactus_extra_durability");
+    public static final DynamicModifier LEGACY_BONE_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_bone_handle_durability");
+    public static final DynamicModifier LEGACY_BONE_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_bone_extra_durability");
+    public static final DynamicModifier LEGACY_WHITESTONE_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_whitestone_handle_durability");
+    public static final DynamicModifier LEGACY_WHITESTONE_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_whitestone_extra_durability");
+    public static final DynamicModifier LEGACY_PAPER_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_paper_handle_durability");
+    public static final DynamicModifier LEGACY_PAPER_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_paper_extra_durability");
+    public static final DynamicModifier LEGACY_KNIGHTSLIME_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_knightslime_handle_durability");
+    public static final DynamicModifier LEGACY_KNIGHTSLIME_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_knightslime_extra_durability");
+    public static final DynamicModifier LEGACY_SCORCHED_STONE_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_scorched_stone_handle_durability");
+    public static final DynamicModifier LEGACY_SCORCHED_STONE_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_scorched_stone_extra_durability");
+    public static final DynamicModifier LEGACY_COBALT_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_cobalt_handle_durability");
+    public static final DynamicModifier LEGACY_COBALT_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_cobalt_extra_durability");
+    public static final DynamicModifier LEGACY_MANYULLYN_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_manyullyn_handle_durability");
+    public static final DynamicModifier LEGACY_MANYULLYN_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_manyullyn_extra_durability");
+    public static final DynamicModifier LEGACY_IRON_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_iron_handle_durability");
+    public static final DynamicModifier LEGACY_IRON_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_iron_extra_durability");
+    public static final DynamicModifier LEGACY_PIG_IRON_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_pig_iron_handle_durability");
+    public static final DynamicModifier LEGACY_PIG_IRON_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_pig_iron_extra_durability");
+    public static final DynamicModifier LEGACY_COPPER_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_copper_handle_durability");
+    public static final DynamicModifier LEGACY_COPPER_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_copper_extra_durability");
+    public static final DynamicModifier LEGACY_BRONZE_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_bronze_handle_durability");
+    public static final DynamicModifier LEGACY_BRONZE_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_bronze_extra_durability");
+    public static final DynamicModifier LEGACY_LEAD_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_lead_handle_durability");
+    public static final DynamicModifier LEGACY_LEAD_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_lead_extra_durability");
+    public static final DynamicModifier LEGACY_SILVER_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_silver_handle_durability");
+    public static final DynamicModifier LEGACY_SILVER_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_silver_extra_durability");
+    public static final DynamicModifier LEGACY_ELECTRUM_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_electrum_handle_durability");
+    public static final DynamicModifier LEGACY_ELECTRUM_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_electrum_extra_durability");
+    public static final DynamicModifier LEGACY_STEEL_HANDLE_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_steel_handle_durability");
+    public static final DynamicModifier LEGACY_STEEL_EXTRA_DURABILITY =
+            MODIFIERS.registerDynamic("legacy_steel_extra_durability");
     public static final StaticModifier<LegacyHoveringModifier> LEGACY_HOVERING =
             MODIFIERS.register("legacy_hovering", LegacyHoveringModifier::new);
     public static final StaticModifier<LegacyEndspeedModifier> LEGACY_ENDSPEED =
