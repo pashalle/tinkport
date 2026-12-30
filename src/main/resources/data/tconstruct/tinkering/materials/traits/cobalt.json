@@ -1,8 +1,11 @@
 {
   "default": [
-    {
-      "level": 1,
-      "name": "tinkport:legacy_lightweight"
-    }
-  ]
+    { "level": 1, "name": "tconstruct:lightweight" },
+    { "level": 1, "name": "tinkport:legacy_lightweight" }
+  ],
+  "perStat": {
+    "tconstruct:armor": [
+      { "level": 1, "name": "tconstruct:melee_protection" }
+    ]
+  }
 }

@@ -1,0 +1,7 @@
+{
+  "default": [
+    { "level": 1, "name": "tconstruct:heavy" },
+    { "level": 1, "name": "tinkport:legacy_heavy" },
+    { "level": 1, "name": "tinkport:legacy_poisonous" }
+  ]
+}

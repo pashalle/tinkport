@@ -1,8 +1,10 @@
 {
   "default": [
-    {
-      "level": 1,
-      "name": "tinkport:legacy_duritos"
-    }
-  ]
+    { "level": 1, "name": "tinkport:legacy_duritos" }
+  ],
+  "perStat": {
+    "tconstruct:armor": [
+      { "level": 1, "name": "tconstruct:blast_protection" }
+    ]
+  }
 }

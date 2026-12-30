@@ -1,8 +1,6 @@
 {
   "default": [
-    {
-      "level": 1,
-      "name": "tinkport:legacy_dense"
-    }
+    { "level": 1, "name": "tconstruct:maintained" },
+    { "level": 1, "name": "tinkport:legacy_dense" }
   ]
 }
