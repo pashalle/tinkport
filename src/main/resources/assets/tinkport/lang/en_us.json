@@ -19,5 +19,8 @@
   "modifier.tinkport.legacy_skyslime_handle_durability": "Skyslime Handle Durability",
   "modifier.tinkport.legacy_skyslime_extra_durability": "Skyslime Extra Durability",
   "modifier.tinkport.legacy_blazewood_handle_durability": "Blazewood Handle Durability",
-  "modifier.tinkport.legacy_blazewood_extra_durability": "Blazewood Extra Durability"
+  "modifier.tinkport.legacy_blazewood_extra_durability": "Blazewood Extra Durability",
+  "modifier.tinkport.legacy_slimey_green": "Slimey (Green)",
+  "modifier.tinkport.legacy_slimey_blue": "Slimey (Blue)",
+  "entity.tinkport.legacy_blue_slime": "Blue Slime"
 }
