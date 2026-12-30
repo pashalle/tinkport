@@ -1,0 +1,13 @@
+{
+  "default": [
+    { "level": 1, "name": "tinkport:legacy_squeaky" }
+  ],
+  "perStat": {
+    "tconstruct:handle": [
+      { "level": 1, "name": "tinkport:legacy_sponge_handle_durability" }
+    ],
+    "tconstruct:binding": [
+      { "level": 1, "name": "tinkport:legacy_sponge_extra_durability" }
+    ]
+  }
+}
