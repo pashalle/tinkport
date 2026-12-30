@@ -396,7 +396,7 @@ The 1.12 ToolNBT calculation rounds the averaged extra-part durability, multipli
 
 **Remaining integration work:** Ardite's recipe currently consumes the forge:ingots/ardite tag. TinkPort has not yet restored Ardite ore generation, ore/raw/ingot items, its smeltery fluid, or the associated smelting/casting chain. Sponge currently consumes the vanilla sponge item. Custom tool definitions with repeated or unusual handle/binding layouts still need stat-parity review.
 
-**Verification:** the resource definitions and dynamic modifier registrations are committed, but they are not runtime-verified. The current GitHub Actions run still fails in Java compilation on pre-existing TinkPort classes (event signatures, removed Minecraft APIs, typed stat updates, and persistent-data API calls); it reports no compilation error in the new material registration. The full project build therefore remains unverified.
+**Verification:** the resource definitions and dynamic modifier registrations are committed, but they are not runtime-verified. The current GitHub Actions run [52717985986](https://github.com/pashalle/tinkport/actions/runs/52717985986) still fails in Java compilation on the same 18 pre-existing TinkPort errors (event signatures, removed Minecraft APIs, typed stat updates, and persistent-data API calls). The newly added Slimey Java classes are not among the reported errors. The full project build and resource loading therefore remain unverified.
 
 
 ## Restored legacy Slimey traits
@@ -423,4 +423,4 @@ TCon 3's `FloatToolStat` computes `(base + additions) × (1 + percentage) × mul
 
 **Still not restored by this material pass:** exact TCon 2 bow, bowstring, shaft, and fletching stat conversions; repeated/unusual tool-part layouts; and any missing material processing, fluids, ore generation, or worldgen. Blazewood uses TCon 3's native `autosmelt` modifier alongside its native `spectral` trait. These resources have not been tested in a running Forge game.
 
-**Build status:** GitHub Actions run [52715601054](https://github.com/pashalle/tinkport/actions/runs/52715601054) still fails during `compileJava` with the same 18 existing Java API/type errors in other TinkPort classes. It reports no new Java compilation error from the dynamic modifier registrations. Resource loading and material recipe usability remain unverified.
+**Build status:** GitHub Actions run [52717985986](https://github.com/pashalle/tinkport/actions/runs/52717985986) fails during `compileJava` with the same 18 pre-existing Java API/type errors in other TinkPort classes. The newly added Slimey classes, blue slime entity registration, renderer registration, and death-event adapter produced no additional compiler diagnostics in that run. Resource loading and in-game behavior remain unverified.
