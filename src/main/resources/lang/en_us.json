@@ -162,5 +162,8 @@
   "modifier.tinkport.legacy_splinters.description": "After a hit or block break, has a 1-in-150 chance to deal 0.1 armor-bypassing damage to the wielder.",
   "modifier.tinkport.legacy_squeaky": "Squeaky (Legacy)",
   "modifier.tinkport.legacy_squeaky.flavor": "The tool refuses to hurt anything; it only squeaks.",
-  "modifier.tinkport.legacy_squeaky.description": "Deals no melee damage, applies Silk Touch, and squeaks on attack."
+  "modifier.tinkport.legacy_squeaky.description": "Deals no melee damage, applies Silk Touch, and squeaks on attack.",
+  "modifier.tinkport.legacy_spiky": "Spiky (Legacy)",
+  "modifier.tinkport.legacy_spiky.flavor": "A cactus-like surface punishes attackers.",
+  "modifier.tinkport.legacy_spiky.description": "When hurt, reflects the held tool's full attack damage while blocking, or half while not blocking. Reflection bypasses armor."
 }

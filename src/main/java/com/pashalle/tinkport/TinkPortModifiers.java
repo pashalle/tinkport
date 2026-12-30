@@ -33,6 +33,7 @@ import com.pashalle.tinkport.modifier.LegacyFreezingModifier;
 import com.pashalle.tinkport.modifier.LegacyPricklyModifier;
 import com.pashalle.tinkport.modifier.LegacySplintersModifier;
 import com.pashalle.tinkport.modifier.LegacySqueakyModifier;
+import com.pashalle.tinkport.modifier.LegacySpikyModifier;
 import com.pashalle.tinkport.modifier.LegacyFinsModifier;
 import com.pashalle.tinkport.modifier.LegacyFracturedModifier;
 import com.pashalle.tinkport.modifier.LegacyGlowingModifier;
@@ -143,6 +144,8 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_splinters", LegacySplintersModifier::new);
     public static final StaticModifier<LegacySqueakyModifier> LEGACY_SQUEAKY =
             MODIFIERS.register("legacy_squeaky", LegacySqueakyModifier::new);
+    public static final StaticModifier<LegacySpikyModifier> LEGACY_SPIKY =
+            MODIFIERS.register("legacy_spiky", LegacySpikyModifier::new);
     public static final StaticModifier<LegacyBaconliciousModifier> LEGACY_BACONLICIOUS =
             MODIFIERS.register("legacy_baconlicious", LegacyBaconliciousModifier::new);
     public static final StaticModifier<LegacyPetramorModifier> LEGACY_PETRAMOR =

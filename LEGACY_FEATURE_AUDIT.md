@@ -330,3 +330,8 @@ The next adapters restore the following 1.12 behaviors:
 - **Squeaky** is mapped from the removed Sponge material to Wool as an explicit fallback. It applies Silk Touch, makes melee damage zero, and plays the TCon squeak sound on attack. Its old incompatibilities with Luck, Fortune, and Looting still need a general modifier/enchantment validation bridge.
 
 The modern Ice and Wool traits are retained alongside the legacy defaults; Cactus retains its native Spiny and Thorns traits, with Prickly added only to the head stat. The exact Sponge-to-Wool material mapping is a compatibility approximation because Sponge is not a TCon 3 material. Build/runtime verification is pending.
+
+
+## Legacy Spiky: reflected damage while held
+
+The 1.12 Spiky trait is a held-tool defensive effect. When its wielder is hurt by another living entity, it reflects half the tool's actual attack damage. When the player blocks, it reflects the full attack damage instead. The reflected hit bypasses armor, is marked as thorns damage, and restores the target's prior hurt-resistance timer. The adapter uses Forge's living-hurt event, chooses the main-hand tool before the offhand tool, and guards its secondary damage event against recursive Spiky reflections. It is assigned as a default Cactus trait, while the separate Prickly trait remains on Cactus heads. Build and runtime verification are pending.

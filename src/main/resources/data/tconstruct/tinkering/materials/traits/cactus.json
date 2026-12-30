@@ -1,6 +1,7 @@
 {
   "default": [
-    { "level": 1, "name": "tconstruct:spiny" }
+    { "level": 1, "name": "tconstruct:spiny" },
+    { "level": 1, "name": "tinkport:legacy_spiky" }
   ],
   "perStat": {
     "tconstruct:head": [
