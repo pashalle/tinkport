@@ -2,6 +2,7 @@ package com.pashalle.tinkport;
 
 import com.pashalle.tinkport.event.BeheadingCompatibilityEvents;
 import com.pashalle.tinkport.event.LegacyEstablishedEvents;
+import com.pashalle.tinkport.event.LegacyAlienEvents;
 import com.pashalle.tinkport.event.LegacyFinsEvents;
 import com.pashalle.tinkport.event.LegacyFlammableEvents;
 import com.pashalle.tinkport.event.LegacyGlowingEvents;
@@ -33,6 +34,7 @@ public final class TinkPort {
         MinecraftForge.EVENT_BUS.register(new LegacyGlowingEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyFinsEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyProjectileMovementEvents());
+        MinecraftForge.EVENT_BUS.register(new LegacyAlienEvents());
         MinecraftForge.EVENT_BUS.register(new LegacySpikyEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyTimedEffectsEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyTastyEvents());
