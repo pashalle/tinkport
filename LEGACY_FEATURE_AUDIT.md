@@ -284,3 +284,10 @@ The 1.12 `ModFins` is a projectile-only trait. After the projectile's ordinary m
 TCon 3 has no per-projectile movement callback. TinkPort adds `tinkport:legacy_fins` and records the launched projectile's water inertia through the projectile launch/thrown hooks. A server level-tick handler finds arrows carrying the modifier and corrects the just-applied water drag to the legacy 0.992 factor. For thrown TCon tools it reads the actual `WATER_INERTIA` stat from the thrown tool; for vanilla arrows it uses the vanilla `AbstractArrow` water inertia of 0.6. The recipe accepts two fish and is available to ranged launchers and thrown ammunition, matching the projectile-facing behavior rather than changing TCon 3's native `fins` modifier.
 
 The adapter is limited to `AbstractArrow` projectiles (including TCon's `ThrownTool`). Other custom `Projectile` subclasses do not use the same confirmed water-inertia path and remain outside this implementation pending a dedicated adapter. Runtime parity and client-side visual interpolation require testing.
+
+
+## Legacy Smite: incremental undead damage
+
+The 1.12 `ModAntiMonsterType` is instantiated twice: Bane of Arthropods targets `ARTHROPOD`, while Smite targets `UNDEAD`. Both use five levels, 24 progress items per level, and `7 / 24` bonus damage per progress item. The Smite ingredient is one consecrated-soil item per application. The maximum bonus is therefore +35 damage.
+
+TinkPort now restores the undead branch as `tinkport:legacy_smite`, with a 24-progress, five-level incremental recipe using `tconstruct:consecrated_soil`. Its melee damage hook adds the original progress-scaled bonus only when the target's mob type is undead. The modern TCon 3 `smite` remains unchanged; its two damage per level and glistering-melon recipe do not match the 1.12 formula. Projectile-hit parity remains part of the ranged-combat pass. Build and runtime verification are pending.

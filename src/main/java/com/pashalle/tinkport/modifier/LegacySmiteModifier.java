@@ -1,7 +1,7 @@
 package com.pashalle.tinkport.modifier;
 
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.LivingEntity;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -10,14 +10,18 @@ import slimeknights.tconstruct.library.module.ModuleHookMap.Builder;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-/** Restores the 1.12 progress-scaled bonus damage against undead creatures. */
+/**
+ * Restores the TCon 2 Smite progression against undead mobs.
+ * Each of 24 consecrated-soil progress items contributes 7/24 damage;
+ * five levels therefore reach +35 damage.
+ */
 public final class LegacySmiteModifier extends Modifier implements MeleeDamageModifierHook {
     private static final int ITEMS_PER_LEVEL = 24;
     private static final float DAMAGE_PER_ITEM = 7.0f / ITEMS_PER_LEVEL;
 
     @Override
     protected void registerHooks(Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MELEE_DAMAGE, ModifierHooks.MONSTER_MELEE_DAMAGE);
+        hookBuilder.addHook(this, ModifierHooks.MELEE_DAMAGE);
     }
 
     private static int getTotalProgress(ModifierEntry modifier) {
