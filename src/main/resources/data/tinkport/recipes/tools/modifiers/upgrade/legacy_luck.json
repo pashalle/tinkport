@@ -1,9 +1,18 @@
 {
   "type": "tconstruct:modifier",
   "inputs": [
-    {
-      "tag": "forge:gems/lapis"
-    }
+    { "item": "minecraft:lapis_block" },
+    { "item": "minecraft:lapis_block" },
+    { "item": "minecraft:lapis_block" },
+    { "item": "minecraft:lapis_block" },
+    { "item": "minecraft:lapis_block" },
+    { "item": "minecraft:lapis_block" },
+    { "item": "minecraft:lapis_lazuli" },
+    { "item": "minecraft:lapis_lazuli" },
+    { "item": "minecraft:lapis_lazuli" },
+    { "item": "minecraft:lapis_lazuli" },
+    { "item": "minecraft:lapis_lazuli" },
+    { "item": "minecraft:lapis_lazuli" }
   ],
   "level": 1,
   "result": "tinkport:legacy_luck",
@@ -12,7 +21,7 @@
   },
   "tools": [
     { "tag": "tconstruct:modifiable/harvest" },
-    { "tag": "tconstruct:modifiable/melee/weapon" },
-    { "tag": "tconstruct:modifiable/ammo" }
+    { "tag": "tconstruct:modifiable/melee" },
+    { "tag": "tconstruct:modifiable/ammo/thrown" }
   ]
 }
