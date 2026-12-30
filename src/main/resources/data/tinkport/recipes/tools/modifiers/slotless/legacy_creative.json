@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    {
+      "item": "tinkport:legacy_creative_modifier"
+    }
+  ],
+  "level": {
+    "max": 99
+  },
+  "result": "tinkport:legacy_creative",
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}
