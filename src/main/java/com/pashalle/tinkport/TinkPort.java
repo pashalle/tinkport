@@ -8,6 +8,7 @@ import com.pashalle.tinkport.event.LegacyFlammableEvents;
 import com.pashalle.tinkport.event.LegacyGlowingEvents;
 import com.pashalle.tinkport.event.LegacyProjectileMovementEvents;
 import com.pashalle.tinkport.event.LegacySpikyEvents;
+import com.pashalle.tinkport.event.LegacySlimeyEvents;
 import com.pashalle.tinkport.event.LegacyShockingEvents;
 import com.pashalle.tinkport.event.LegacyTastyEvents;
 import com.pashalle.tinkport.event.LegacyTimedEffectsEvents;
@@ -29,6 +30,7 @@ public final class TinkPort {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         TinkPortModifiers.register(modEventBus);
         TinkPortItems.register(modEventBus);
+        TinkPortEntities.register(modEventBus);
         TinkPortRecipes.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(new MendingMossEvents());
@@ -37,6 +39,7 @@ public final class TinkPort {
         MinecraftForge.EVENT_BUS.register(new LegacyProjectileMovementEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyAlienEvents());
         MinecraftForge.EVENT_BUS.register(new LegacySpikyEvents());
+        MinecraftForge.EVENT_BUS.register(new LegacySlimeyEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyShockingEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyTimedEffectsEvents());
         MinecraftForge.EVENT_BUS.register(new LegacyTastyEvents());
