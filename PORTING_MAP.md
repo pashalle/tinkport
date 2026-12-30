@@ -102,6 +102,23 @@ The 1.12 TinkerMaterials registry provides both materials with a head, handle, a
 
 The old durability formula is preserved for standard head/handle/binding assemblies by applying the handle percentage/flat values and pre-multiplying the binding bonus. TinkPort adds namespaced material definitions, stats, trait resources, sprite palettes, language entries, and material recipes. Ardite currently relies on the forge:ingots/ardite tag; ore generation, smeltery fluid, and the complete processing chain are not yet restored. In-game material loading, recipe usability, and parity for non-standard part layouts remain unverified. The current project build is blocked by unrelated pre-existing compile errors recorded in LEGACY_FEATURE_AUDIT.md.
 
+## Eighth concrete feature: legacy melee stats for mapped materials
+
+TCon 3 still defines several 1.12 materials but no longer gives them melee tool-part stats. TinkPort now contributes the missing head, handle, and binding stats for `tconstruct:obsidian`, `prismarine`, `magma`, `earthslime`, `skyslime`, and `blazewood`, without replacing their existing armor, slime, shell, arrow, or other native stats. It also adds the corresponding material sprite support and dynamic durability traits. Obsidian's craftable flag is restored, and the existing TCon 3 material recipes are reused.
+
+| TCon 3 material | Old head durability / mining speed / attack | Old handle multiplier / flat | Extra durability | Total durability |
+|---|---:|---:|---:|---:|
+| Obsidian | 139 / 7.07 / 4.20 | 0.90 / -100 | 90 | 106.1 |
+| Prismarine | 430 / 5.50 / 6.20 | 0.60 / -150 | 100 | 168 |
+| Magma | 600 / 2.10 / 7.00 | 0.85 / -200 | 150 | 437.5 |
+| Earthslime | 1000 / 4.24 / 1.80 | 0.70 / 0 | 350 | 945 |
+| Skyslime | 780 / 4.03 / 1.80 | 1.30 / -50 | 200 | 1224 |
+| Blazewood | 550 / 6.00 / 5.50 | 1.00 / -200 | 150 | 500 |
+
+Harvest tiers are translated from the old levels to equivalent modern tiers. For the standard head/handle/binding arrangement, handle durability is the old multiplier delta, the handle modifier supplies the old flat bonus, and the binding modifier supplies the old extra durability multiplied by the handle factor. The resulting totals match the 1.12 formula. Non-standard part layouts remain to be checked.
+
+**Not covered in this pass:** Green/Blue Slimey entity spawning, exact old bow/bowstring/shaft/fletching stat conversion, and remaining material ore/fluid/worldgen pipelines. These data resources have not been runtime-tested. Current CI still fails on the pre-existing Java compilation errors listed in LEGACY_FEATURE_AUDIT.md.
+
 ## Source areas to audit
 
 | TCon 2 source area | Porting work |
