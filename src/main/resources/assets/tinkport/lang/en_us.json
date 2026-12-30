@@ -7,5 +7,17 @@
   "modifier.tinkport.legacy_sponge_extra_durability": "Sponge Extra Durability",
   "modifier.tinkport.legacy_petramor": "Petramor",
   "modifier.tinkport.legacy_stonebound": "Stonebound",
-  "modifier.tinkport.legacy_squeaky": "Squeaky"
+  "modifier.tinkport.legacy_squeaky": "Squeaky",
+  "modifier.tinkport.legacy_obsidian_handle_durability": "Obsidian Handle Durability",
+  "modifier.tinkport.legacy_obsidian_extra_durability": "Obsidian Extra Durability",
+  "modifier.tinkport.legacy_prismarine_handle_durability": "Prismarine Handle Durability",
+  "modifier.tinkport.legacy_prismarine_extra_durability": "Prismarine Extra Durability",
+  "modifier.tinkport.legacy_magma_handle_durability": "Magma Handle Durability",
+  "modifier.tinkport.legacy_magma_extra_durability": "Magma Extra Durability",
+  "modifier.tinkport.legacy_earthslime_handle_durability": "Earthslime Handle Durability",
+  "modifier.tinkport.legacy_earthslime_extra_durability": "Earthslime Extra Durability",
+  "modifier.tinkport.legacy_skyslime_handle_durability": "Skyslime Handle Durability",
+  "modifier.tinkport.legacy_skyslime_extra_durability": "Skyslime Extra Durability",
+  "modifier.tinkport.legacy_blazewood_handle_durability": "Blazewood Handle Durability",
+  "modifier.tinkport.legacy_blazewood_extra_durability": "Blazewood Extra Durability"
 }
