@@ -1,0 +1,17 @@
+{
+  "stats": {
+    "tconstruct:binding": {},
+    "tconstruct:handle": {
+      "durability": -0.4,
+      "melee_damage": 0,
+      "melee_speed": 0,
+      "mining_speed": 0
+    },
+    "tconstruct:head": {
+      "durability": 430,
+      "melee_attack": 6.2,
+      "mining_speed": 5.5,
+      "mining_tier": "minecraft:stone"
+    }
+  }
+}
