@@ -75,5 +75,8 @@
   "item.tinkport.legacy_consecrated_soil": "Consecrated Soil (Legacy)",
   "modifier.tinkport.legacy_smite": "Smite (Legacy)",
   "modifier.tinkport.legacy_smite.flavor": "Consecrated soil grants a focused bonus against the undead.",
-  "modifier.tinkport.legacy_smite.description": "Adds 7 damage per 24 Consecrated Soil invested, up to five levels."
+  "modifier.tinkport.legacy_smite.description": "Adds 7 damage per 24 Consecrated Soil invested, up to five levels.",
+  "modifier.tinkport.legacy_luck": "Luck (Legacy)",
+  "modifier.tinkport.legacy_luck.flavor": "A lucky tool gradually gathers fortune through use.",
+  "modifier.tinkport.legacy_luck.description": "Each block broken and each full heart of melee damage has a 3% chance to add progress. Thresholds are 60, 180, and 360; harvest tools gain Fortune, weapons gain Looting."
 }

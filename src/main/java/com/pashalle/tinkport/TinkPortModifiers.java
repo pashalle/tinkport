@@ -12,6 +12,7 @@ import com.pashalle.tinkport.modifier.LegacyFinsModifier;
 import com.pashalle.tinkport.modifier.LegacyGlowingModifier;
 import com.pashalle.tinkport.modifier.LegacyHasteModifier;
 import com.pashalle.tinkport.modifier.LegacyKnockbackModifier;
+import com.pashalle.tinkport.modifier.LegacyLuckModifier;
 import com.pashalle.tinkport.modifier.LegacyNecroticModifier;
 import com.pashalle.tinkport.modifier.LegacyReinforcedModifier;
 import com.pashalle.tinkport.modifier.LegacySharpnessModifier;
@@ -49,6 +50,8 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_smite", LegacySmiteModifier::new);
     public static final StaticModifier<LegacyKnockbackModifier> LEGACY_KNOCKBACK =
             MODIFIERS.register("legacy_knockback", LegacyKnockbackModifier::new);
+    public static final StaticModifier<LegacyLuckModifier> LEGACY_LUCK =
+            MODIFIERS.register("legacy_luck", LegacyLuckModifier::new);
     public static final StaticModifier<LegacyReinforcedModifier> LEGACY_REINFORCED =
             MODIFIERS.register("legacy_reinforced", LegacyReinforcedModifier::new);
     public static final StaticModifier<LegacySharpnessModifier> LEGACY_SHARPNESS =
