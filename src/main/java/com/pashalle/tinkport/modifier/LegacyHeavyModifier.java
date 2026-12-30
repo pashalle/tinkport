@@ -13,10 +13,13 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 
-/** Restores the old 100% knockback resistance while a Heavy tool is held. */
+/** Restores the old held-tool +1 knockback resistance from Heavy. */
 public final class LegacyHeavyModifier extends Modifier implements AttributesModifierHook {
-    private static final UUID MAIN_HAND = UUID.fromString("4d69e7f3-c5b1-4a3b-8ae4-02e36a3a2a11");
-    private static final UUID OFF_HAND = UUID.fromString("a22d4458-3c29-4ba0-a7a8-fb8d8d2e3bd1");
+    private static final UUID KNOCKBACK_RESISTANCE =
+            UUID.fromString("cca17597-84ae-44fe-bf98-ca08a9047079");
+    private static final AttributeModifier MODIFIER = new AttributeModifier(
+            KNOCKBACK_RESISTANCE, "TinkPort legacy heavy", 1.0,
+            AttributeModifier.Operation.ADDITION);
 
     @Override
     protected void registerHooks(Builder hookBuilder) {
@@ -25,13 +28,9 @@ public final class LegacyHeavyModifier extends Modifier implements AttributesMod
 
     @Override
     public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot,
-                              BiConsumer<net.minecraft.world.entity.ai.attributes.Attribute, AttributeModifier> consumer) {
-        if (slot == EquipmentSlot.MAINHAND) {
-            consumer.accept(Attributes.KNOCKBACK_RESISTANCE,
-                    new AttributeModifier(MAIN_HAND, "TinkPort legacy Heavy", 1.0, AttributeModifier.Operation.ADDITION));
-        } else if (slot == EquipmentSlot.OFFHAND) {
-            consumer.accept(Attributes.KNOCKBACK_RESISTANCE,
-                    new AttributeModifier(OFF_HAND, "TinkPort legacy Heavy", 1.0, AttributeModifier.Operation.ADDITION));
+                              BiConsumer<net.minecraft.world.entity.ai.attributes.Attribute,AttributeModifier> consumer) {
+        if (slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND) {
+            consumer.accept(Attributes.KNOCKBACK_RESISTANCE, MODIFIER);
         }
     }
 }

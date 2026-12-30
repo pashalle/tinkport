@@ -12,7 +12,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap.Builder;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-/** Restores the 1.12 Poisonous successful-hit effect. */
+/** Restores TCon 2 Poisonous: Poison I for 101 ticks after a successful hit. */
 public final class LegacyPoisonousModifier extends Modifier
         implements MeleeHitModifierHook, MonsterMeleeHitModifierHook.RedirectAfter {
     @Override
