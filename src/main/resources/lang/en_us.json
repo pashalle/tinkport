@@ -123,5 +123,17 @@
   "modifier.tinkport.legacy_jagged.description": "Adds 2 × ln(durability damage / 72 + 1) melee damage.",
   "modifier.tinkport.legacy_lightweight": "Lightweight (Legacy)",
   "modifier.tinkport.legacy_lightweight.flavor": "Less mass means more speed in every working motion.",
-  "modifier.tinkport.legacy_lightweight.description": "Increases melee attack speed, mining speed, and launcher draw speed by 10%."
+  "modifier.tinkport.legacy_lightweight.description": "Increases melee attack speed, mining speed, and launcher draw speed by 10%.",
+  "modifier.tinkport.legacy_ecological": "Ecological (Legacy)",
+  "modifier.tinkport.legacy_ecological.flavor": "A living tool slowly repairs itself while carried.",
+  "modifier.tinkport.legacy_ecological.description": "While carried but not actively used, has a 1-in-800 chance each tick to repair 1 durability.",
+  "modifier.tinkport.legacy_heavy": "Heavy (Legacy)",
+  "modifier.tinkport.legacy_heavy.flavor": "The weight of the tool anchors its wielder.",
+  "modifier.tinkport.legacy_heavy.description": "Grants 100% knockback resistance while held in either hand.",
+  "modifier.tinkport.legacy_poisonous": "Poisonous (Legacy)",
+  "modifier.tinkport.legacy_poisonous.flavor": "A toxic edge leaves its mark.",
+  "modifier.tinkport.legacy_poisonous.description": "Successful melee hits poison living targets for 101 ticks.",
+  "modifier.tinkport.legacy_superheat": "Superheat (Legacy)",
+  "modifier.tinkport.legacy_superheat.flavor": "An already-burning target is easier to damage.",
+  "modifier.tinkport.legacy_superheat.description": "Deals 35% of base attack damage as bonus damage against burning targets."
 }
