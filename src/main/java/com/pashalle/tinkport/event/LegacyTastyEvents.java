@@ -26,7 +26,7 @@ public final class LegacyTastyEvents {
         Player player = event.player;
         ItemStack stack = player.getMainHandItem();
         if (stack.isEmpty() || !stack.isDamageableItem()
-                || !ToolStack.from(stack).getModifiers().getLevel(TinkPortModifiers.LEGACY_TASTY.get().getId()).equals(1)) {
+                || !ToolStack.from(stack).getModifiers().getLevel(TinkPortModifiers.LEGACY_TASTY.get().getId()) <= 0) {
             return;
         }
 
