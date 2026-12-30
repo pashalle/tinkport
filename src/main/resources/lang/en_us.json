@@ -29,5 +29,8 @@
   "modifier.tinkport.legacy_glowing.description": "While held in darkness, periodically places a temporary light nearby and takes 1 durability damage.",
   "modifier.tinkport.legacy_necrotic": "Necrotic (Legacy)",
   "modifier.tinkport.legacy_necrotic.flavor": "A weapon that feeds on the damage it deals.",
-  "modifier.tinkport.legacy_necrotic.description": "Heals the wielder for 10% of damage dealt per level. Does not consume tool durability."
+  "modifier.tinkport.legacy_necrotic.description": "Heals the wielder for 10% of damage dealt per level. Does not consume tool durability.",
+  "modifier.tinkport.legacy_bane_of_arthropods": "Bane of Arthropods (Legacy)",
+  "modifier.tinkport.legacy_bane_of_arthropods.flavor": "A concentrated bonus against arthropods.",
+  "modifier.tinkport.legacy_bane_of_arthropods.description": "Adds 7 damage per 24 fermented spider eyes invested, up to five levels."
 }

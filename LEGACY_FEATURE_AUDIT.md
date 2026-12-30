@@ -166,3 +166,10 @@ The 1.12 `ModGlowing` is not equivalent to TCon 3's modifier with the same name.
 The original 1.12 `ModNecrotic` heals the attacker for 10% of successful damage dealt per modifier level. It is a ten-level `ModifierTrait` and has no durability cost. TCon 3's native `tconstruct:necrotic` instead uses a 5% per-level lifesteal module and consumes one durability per level, so simply reusing the modern modifier would not preserve the old behavior.
 
 TinkPort registers the restored behavior as `tinkport:legacy_necrotic`. The recipe accepts the `forge:wither_bones` tag (the current tag equivalent of the old `boneWithered` ore-dictionary ingredient), allows ten levels, and consumes one upgrade slot per application. The implementation heals after successful player and monster melee hits and does not add any durability damage. Build verification and runtime parity are pending.
+
+
+## Legacy Bane of Arthropods: incremental anti-mob damage
+
+The 1.12 `ModAntiMonsterType` was instantiated for arthropods as `bane_of_arthopods` (the original identifier's spelling) and for undead as `smite`. Both used five levels, 24 progress items per level, and `7 / 24` bonus damage per item. TCon 3's `bane_of_sssss` is not a direct replacement: it adds a smaller per-level bonus, also targets creepers, and applies Slowness. TCon 3's `smite` also has a different per-level bonus and recipe.
+
+TinkPort now restores the arthropod branch as `tinkport:legacy_bane_of_arthropods`. Its incremental recipe consumes fermented spider eyes, with 24 items per level and a five-level cap. The damage hook applies the original progress-scaled bonus only to entities whose mob type is arthropod. This first adapter currently covers TCon 3 melee damage hooks; projectile parity remains part of the ranged-combat port. Build verification and runtime parity are pending.
