@@ -68,7 +68,7 @@
   "item.tinkport.legacy_creative_modifier": "Creative Modifier (Legacy)",
   "modifier.tinkport.legacy_creative": "Creative (Legacy)",
   "modifier.tinkport.legacy_creative.flavor": "A creative token that expands a tool’s modifier capacity.",
-  "modifier.tinkport.legacy_creative.description": "Adds triangularly increasing upgrade slots: level 1 grants 1, level 2 grants 3 total, and so on.",
+  "modifier.tinkport.legacy_creative.description": "Adds triangularly increasing upgrade slots: level 1 grants 1, level 2 grants 3 total, and so on.",\n  "modifier.tinkport.legacy_fins": "Fins (Legacy)",\n  "modifier.tinkport.legacy_fins.flavor": "Aquatic fins keep a projectile moving through water.",\n  "modifier.tinkport.legacy_fins.description": "In water, restores the projectile’s water drag to 0.8% per tick, matching the old Fins movement hook.",
   "modifier.tinkport.legacy_fins": "Fins (Legacy)",
   "modifier.tinkport.legacy_fins.flavor": "The projectile cuts through water with almost no loss of speed.",
   "modifier.tinkport.legacy_fins.description": "Restores the old underwater projectile damping, raising water inertia from 0.6 to the 0.99 cap. Slotless.",

@@ -4,7 +4,7 @@ import com.pashalle.tinkport.modifier.EmbossmentModifier;
 import com.pashalle.tinkport.modifier.FortifyModifier;
 import com.pashalle.tinkport.modifier.LegacyBaneOfArthropodsModifier;
 import com.pashalle.tinkport.modifier.LegacyBlastingModifier;
-import com.pashalle.tinkport.modifier.LegacyCreativeModifier;
+import com.pashalle.tinkport.modifier.LegacyCreativeModifier;\nimport com.pashalle.tinkport.modifier.LegacyFinsModifier;
 import com.pashalle.tinkport.modifier.LegacyDiamondModifier;
 import com.pashalle.tinkport.modifier.LegacyEmeraldModifier;
 import com.pashalle.tinkport.modifier.LegacyFieryModifier;
