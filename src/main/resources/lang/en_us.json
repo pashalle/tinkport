@@ -165,5 +165,14 @@
   "modifier.tinkport.legacy_squeaky.description": "Deals no melee damage, applies Silk Touch, and squeaks on attack.",
   "modifier.tinkport.legacy_spiky": "Spiky (Legacy)",
   "modifier.tinkport.legacy_spiky.flavor": "A cactus-like surface punishes attackers.",
-  "modifier.tinkport.legacy_spiky.description": "When hurt, reflects the held tool's full attack damage while blocking, or half while not blocking. Reflection bypasses armor."
+  "modifier.tinkport.legacy_spiky.description": "When hurt, reflects the held tool's full attack damage while blocking, or half while not blocking. Reflection bypasses armor.",
+  "modifier.tinkport.legacy_crude": "Crude (Legacy)",
+  "modifier.tinkport.legacy_crude.flavor": "A rough edge bites deeper against unarmored targets.",
+  "modifier.tinkport.legacy_crude.description": "Adds 5% base damage per trait level against targets with no armor.",
+  "modifier.tinkport.legacy_writable": "Writable (Legacy)",
+  "modifier.tinkport.legacy_writable.flavor": "Paper remembers another possible improvement.",
+  "modifier.tinkport.legacy_writable.description": "Adds free upgrade slots equal to the material trait level.",
+  "modifier.tinkport.legacy_tasty": "Tasty (Legacy)",
+  "modifier.tinkport.legacy_tasty.flavor": "The tool occasionally becomes a snack.",
+  "modifier.tinkport.legacy_tasty.description": "When selected while the player needs food, occasionally consumes 5 durability to restore 1 food."
 }

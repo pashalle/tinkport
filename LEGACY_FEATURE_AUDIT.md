@@ -335,3 +335,12 @@ The modern Ice and Wool traits are retained alongside the legacy defaults; Cactu
 ## Legacy Spiky: reflected damage while held
 
 The 1.12 Spiky trait is a held-tool defensive effect. When its wielder is hurt by another living entity, it reflects half the tool's actual attack damage. When the player blocks, it reflects the full attack damage instead. The reflected hit bypasses armor, is marked as thorns damage, and restores the target's prior hurt-resistance timer. The adapter uses Forge's living-hurt event, chooses the main-hand tool before the offhand tool, and guards its secondary damage event against recursive Spiky reflections. It is assigned as a default Cactus trait, while the separate Prickly trait remains on Cactus heads. Build and runtime verification are pending.
+
+
+## Legacy Crude, Writable, and Tasty
+
+- **Crude** is restored on Flint. The default material trait grants level I (5% bonus base damage against targets with zero armor); the Flint head-specific trait provides level II (10%). TCon 3's native Jagged remains in the default list, and its Tipped ammunition trait is retained.
+- **Writable** is restored on Paper. Its default trait grants one free upgrade slot; the head-specific level-II trait grants two. TCon 3's Weak ammunition trait is retained.
+- **Tasty** is restored on Pig Iron. While selected by a player who needs food, it rolls the original chance each inventory tick, raises that chance when the player is injured or hunger is low, and consumes five tool durability to restore one food point. The native Tasty trait and Pig Iron skull traits remain present alongside this legacy behavior.
+
+The Crude mapping uses the per-stat head level to mirror the old default/head distinction rather than assigning two additive copies of the same trait to head parts. The old material-source trait inventory is still being audited for traits that had no built-in assignment.
