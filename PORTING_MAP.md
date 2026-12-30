@@ -117,8 +117,15 @@ TCon 3 still defines several 1.12 materials but no longer gives them melee tool-
 
 Harvest tiers are translated from the old levels to equivalent modern tiers. TCon 3 applies the handle percentage to all accumulated stat additions, then `StatsNBT.getInt` truncates the float result. TinkPort therefore encodes the old flat handle bonus divided by its multiplier, adds the raw extra-part amount to the binding trait, and includes a small positive precision margin; Magma also needs the old half-point rounding correction. Final integer durability matches the 1.12 result for standard parts: 106 / 168 / 438 / 945 / 1224 / 500. Non-standard part layouts remain to be checked.
 
-**Not covered in this pass:** Green/Blue Slimey entity spawning, exact old bow/bowstring/shaft/fletching stat conversion, and remaining material ore/fluid/worldgen pipelines. These data resources have not been runtime-tested. Current CI still fails on the pre-existing Java compilation errors listed in LEGACY_FEATURE_AUDIT.md.
+**Not covered in this pass:** exact old bow/bowstring/shaft/fletching stat conversion and remaining material ore/fluid/worldgen pipelines. These data resources have not been runtime-tested. Current CI still fails on the pre-existing Java compilation errors listed in LEGACY_FEATURE_AUDIT.md.
 
+## Ninth concrete feature: Green and Blue Slimey
+
+The legacy Green and Blue Slimey traits each have a 0.33% chance to spawn a size-1 slime on an effective block break or after a confirmed kill. Green spawns the vanilla slime. Blue has its own registered entity, uses TCon 3's sky-slime particles, and drops the modern sky slime ball using the old 0–2 plus Looting count behavior.
+
+The modifiers are assigned to Earthslime and Skyslime respectively. Their traits are repeated in the handle and binding per-stat lists because TCon 3 stat-specific lists replace the material default list. Block-break spawning uses `BlockBreakModifierHook`; kill spawning uses `LivingDeathEvent` after death, so the roll is not made before damage is applied. Projectile kill attribution and mixed main/offhand cases remain runtime verification items.
+
+The blue entity has a client `SlimeRenderer` registration and its loot table is supplied by TinkPort. The code and datapack resources are committed but not yet runtime-tested.
 ## Source areas to audit
 
 | TCon 2 source area | Porting work |
