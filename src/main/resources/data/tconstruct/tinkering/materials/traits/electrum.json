@@ -1,0 +1,6 @@
+{
+  "default": [
+    { "level": 1, "name": "tconstruct:shock" },
+    { "level": 1, "name": "tinkport:legacy_shocking" }
+  ]
+}

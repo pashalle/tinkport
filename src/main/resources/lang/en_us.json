@@ -201,5 +201,8 @@
   "modifier.tinkport.legacy_endspeed.description": "Reduces launch velocity to one tenth, disables gravity, and compensates for projectile drag with a tiny downward drift.",
   "modifier.tinkport.legacy_splitting": "Splitting (Legacy)",
   "modifier.tinkport.legacy_splitting.flavor": "A brittle shaft may split into a second projectile.",
-  "modifier.tinkport.legacy_splitting.description": "On each shot, has a 50% chance to create a second arrow without consuming extra ammo or bow durability. The extra shot receives additional spread."
+  "modifier.tinkport.legacy_splitting.description": "On each shot, has a 50% chance to create a second arrow without consuming extra ammo or bow durability. The extra shot receives additional spread.",
+  "modifier.tinkport.legacy_shocking": "Shocking (Legacy)",
+  "modifier.tinkport.legacy_shocking.flavor": "Movement and combat charge the tool until it releases a lightning strike.",
+  "modifier.tinkport.legacy_shocking.description": "Charges through movement, block breaks, and cooled melee hits. At 100 charge, a block break grants Haste III or a successful charged hit deals 5 lightning damage and grants Speed VI."
 }
