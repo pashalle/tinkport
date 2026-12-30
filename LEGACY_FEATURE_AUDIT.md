@@ -224,3 +224,10 @@ The 1.12 `ModHaste(50)` has five levels and 50 redstone progress per level. It e
 TCon 3's native Haste applies different mining-speed behavior, so TinkPort restores the old curves as `tinkport:legacy_haste` through `ToolStatsModifierHook`. It queries the tool's current stat builder value so the harvest curve starts from the speed already contributed by its material parts and earlier stat modifiers. The two incremental recipes accept redstone dust (one progress) and redstone blocks (nine progress) and retain the five-level, 50-per-level progression.
 
 The implementation uses current TCon 3 tags for harvest, melee weapon, and ranged tools in place of the old `Category` set. That mapping and the exclusion behavior for legacy `NO_MELEE` tool categories need runtime verification against special tools. Build and runtime verification are pending.
+
+
+## Legacy Soulbound: death retention
+
+The 1.12 `ModSoulbound` is a single-application `ToolModifier` with only `DataAspect` and `SingleAspect`; unlike the modifiers registered with `ModifierAspect.freeModifier`, it does not consume an upgrade slot. Its recipe ingredient is one Nether Star. On normal player death it removes the tool from the drops before other death-inventory modifiers run, then transfers it from the old player instance to the respawned player. It deliberately does nothing when `keepInventory` is enabled and ignores fake players.
+
+TCon 3 already provides the equivalent soulbound volatile flag and death-retention handler. TinkPort registers `tinkport:legacy_soulbound` with the same `tconstruct:soulbound` volatile flag, but preserves the old Nether Star ingredient and slotless recipe instead of the modern Echo Shard and upgrade-slot cost. This reuses the current engine's death transfer rather than duplicating two overlapping player-death event handlers. Build and runtime verification are pending.

@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:modifier",
+  "inputs": [
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "level": 1,
+  "result": "tinkport:legacy_soulbound",
+  "tools": {
+    "tag": "tconstruct:modifiable"
+  }
+}
