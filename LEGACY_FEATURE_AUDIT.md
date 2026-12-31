@@ -438,3 +438,16 @@ The pinned 1.12 source is `tools/traits/TraitFreezing.java`. Its `onHit` callbac
 TinkPort's `legacy_freezing` modifier now registers player melee, monster melee, and projectile-hit hooks. Ranged impacts apply the same 30-tick amplifier progression, rather than relying on the unrelated modern TCon 3 freezing module's accumulated freeze ticks. The projectile implementation uses the regular projectile-hit callback, so TCon 3's hook dispatcher suppresses it for shield-blocked hits.
 
 The existing Ice material overlay retains TCon 3's native Frostshield and modern ammo Freezing entries while adding the legacy modifier. Client/server synchronization, shield interactions, and non-arrow projectile types still need runtime verification.
+
+## Legacy fletching stats: Feather and Leaves
+
+The 1.12 `FletchingMaterialStats` stores an accuracy value and a durability multiplier. `ProjectileNBT.fletchings()` averages those values across the arrow's fletching parts, clamps accuracy to 0–1, and multiplies projectile durability by the averaged durability factor. Tinkers' Construct 2's Arrow uses one fletching part, so no averaging ambiguity applies to its normal recipe.
+
+TinkPort restores the currently available equivalent materials:
+
+- **Feather:** accuracy 1.0; durability multiplier 1.0.
+- **Leaves** (the TCon 3 equivalent of legacy Leaf): accuracy 0.5; durability multiplier 1.5.
+
+The new `legacy_fletching_feather` and `legacy_fletching_leaves` material traits write those values through TCon 3's tool-stat hook. Accuracy is offset from TCon 3's 0.75 ammo default so the final value matches the legacy value; durability uses the legacy multiplier. The Leaves overlay explicitly retains TCon 3's native Cheap trait.
+
+The legacy blue, orange, and purple slime-leaf fletching materials are still absent from this port and need their material definitions, source items/world content, and matching fletching values restored separately. Resource loading, rounding parity, and projectile accuracy in-game remain unverified.
