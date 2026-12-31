@@ -84,9 +84,9 @@ public final class LegacyFletchingModifier extends Modifier
 
         Vec3 direction = projectile.getDeltaMovement().normalize();
         double spread = 0.0075 * extraInaccuracy;
-        double x = direction.x + projectile.getRandom().nextGaussian() * spread;
-        double y = direction.y + projectile.getRandom().nextGaussian() * spread;
-        double z = direction.z + projectile.getRandom().nextGaussian() * spread;
+        double x = direction.x + projectile.level().getRandom().nextGaussian() * spread;
+        double y = direction.y + projectile.level().getRandom().nextGaussian() * spread;
+        double z = direction.z + projectile.level().getRandom().nextGaussian() * spread;
         projectile.setDeltaMovement(x * speed, y * speed, z * speed);
     }
 
