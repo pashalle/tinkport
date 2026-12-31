@@ -12,6 +12,17 @@
       "melee_speed": 0,
       "mining_speed": 0
     },
-    "tconstruct:binding": {}
+    "tconstruct:binding": {},
+    "tconstruct:limb": {
+      "accuracy": 0.05,
+      "draw_speed": 0.05,
+      "durability": 100,
+      "velocity": -0.05
+    },
+    "tconstruct:grip": {
+      "accuracy": 0.05,
+      "durability": -0.25,
+      "melee_damage": 1.25
+    }
   }
 }
