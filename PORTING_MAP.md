@@ -161,9 +161,9 @@ Two alternative material recipes now preserve the original one-item/one-value co
 | Blue | `tconstruct:sky_slime_leaves` | `tconstruct:skyslime` |
 | Purple | `tconstruct:ender_slime_leaves` | `tconstruct:enderslime` |
 
-The Blue, Orange, and Purple leaf items now each have matching 1:1 material recipes. Leaves use the modern Sky, Ichor, and Ender colour palettes, but preserve the old decay-only slime-ball drops and four-percent base sapling drop chance. Saplings grow a 5–8 block non-vined TCon slime tree on TCon slime soil. Blue trees are added to modern Ender island biomes, Purple trees to Sky island biomes, and Orange trees to Blood island biomes. The modern Bloodshroom log substitutes for the removed Magma congealed-slime trunk; the original Orange tree material is not recreated exactly.
+The Blue, Orange, and Purple leaf items now each have matching 1:1 material recipes. Leaves use the modern Sky, Ichor, and Ender colour palettes, but preserve the old decay-only slime-ball drops and four-percent base sapling drop chance. Saplings grow a 5–8 block non-vined TCon slime tree on TCon slime soil. Survival recipes craft each sapling from an Oak Sapling and its matching Sky/Ichor/Ender slimeball. These are compatibility bootstrap recipes, not original 1.12 recipes. The configured tree features are used by planted saplings only. The broad TCon `islands/*` biome tags denote candidate biomes rather than island-only locations, so they are not used for natural tree placement; the old island distribution remains unported. The modern Bloodshroom log substitutes for the removed Magma congealed-slime trunk; the original Orange tree material is not recreated exactly.
 
-These recipes restore usable material acquisition paths, not the original shared metadata leaves block. The old block's colour-specific sapling/fruit drops, Orange magma-tree growth, and legacy island distribution remain separate porting work.
+The old shared metadata block is represented by three modern block IDs with matching saplings. Sapling growth and colour-specific decay drops are implemented; survival bootstrap recipes provide the first saplings. The exact legacy natural island distribution and Green/Magma congealed-slime trunks remain separate porting work.
 
 ## Source areas to audit
 

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:oak_sapling"
+    },
+    {
+      "item": "tconstruct:ender_slime_ball"
+    }
+  ],
+  "result": {
+    "item": "tinkport:purple_slime_sapling",
+    "count": 1
+  }
+}

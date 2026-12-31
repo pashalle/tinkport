@@ -1,8 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#tconstruct:islands/enderslime",
-  "features": [
-    "tinkport:blue_slime_tree"
-  ],
-  "step": "vegetal_decoration"
-}
