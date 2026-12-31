@@ -72,6 +72,7 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
     private static final float LEGACY_LONG_BOW_DAMAGE_MULTIPLIER = 1.25f;
     private static final float LEGACY_LONG_BOW_INACCURACY = 1.2f;
     private static final float LEGACY_LONG_BOW_DURABILITY_MULTIPLIER = 1.4f;
+    private static final float TCON3_LONG_BOW_INTERNAL_DURABILITY_MULTIPLIER = 1.5f;
     private static final float TCON3_LONG_BOW_BASE_DURABILITY = 120.0f;
 
     @Override
@@ -151,14 +152,16 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
         }
 
         // TCon 2: (average head durability + one large-plate extra) * 1.4.
-        // Remove TCon 3's two limb contributions, grip percentage, base 120, and 1.5x.
+        // Remove TCon 3's two limb contributions, grip percentage, base 120,
+        // local 1.5x multiplier, and global 1.5x multiplier.
         ToolStats.DURABILITY.percent(builder, -gripData.durability());
+        ToolStats.DURABILITY.multiply(builder, 1.0f / TCON3_LONG_BOW_INTERNAL_DURABILITY_MULTIPLIER);
         ToolStats.DURABILITY.add(builder, -firstData.durability() - secondData.durability()
                 - TCON3_LONG_BOW_BASE_DURABILITY);
         int averageHeadDurability = (first.headDurability() + second.headDurability()) / 2;
-        int oldBowDurability = (int)((averageHeadDurability + grip.extraDurability())
-                * LEGACY_LONG_BOW_DURABILITY_MULTIPLIER);
-        ToolStats.DURABILITY.add(builder, oldBowDurability / LEGACY_LONG_BOW_DURABILITY_MULTIPLIER);
+        // Let TCon 3's final integer stat read truncate the same 1.4 multiplication
+        // that TCon 2 applied with compound assignment to its integer durability.
+        ToolStats.DURABILITY.add(builder, averageHeadDurability + grip.extraDurability());
 
         float currentDurabilityMultiplier = builder.getMultiplier(ToolStats.DURABILITY);
         if (currentDurabilityMultiplier > 0) {
