@@ -12,6 +12,17 @@
       "melee_attack": 7,
       "mining_speed": 2.1,
       "mining_tier": "minecraft:wood"
+    },
+    "tconstruct:limb": {
+      "durability": 1,
+      "draw_speed": 0,
+      "velocity": 0,
+      "accuracy": 0
+    },
+    "tconstruct:grip": {
+      "durability": 0,
+      "accuracy": 0,
+      "melee_damage": 0
     }
   }
 }
