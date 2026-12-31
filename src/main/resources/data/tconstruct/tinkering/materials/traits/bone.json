@@ -87,6 +87,24 @@
         "level": 1,
         "name": "tinkport:legacy_bow_stats"
       }
+    ],
+    "tconstruct:arrow_shaft": [
+      {
+        "level": 1,
+        "name": "tconstruct:spike"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_splitting"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_fractured"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_arrow_shaft"
+      }
     ]
   }
 }
