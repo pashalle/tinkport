@@ -57,6 +57,20 @@
         "level": 1,
         "name": "tinkport:legacy_bow_stats"
       }
+    ],
+    "tconstruct:arrow_shaft": [
+      {
+        "level": 1,
+        "name": "tconstruct:economical"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_ecological"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_arrow_shaft"
+      }
     ]
   }
 }
