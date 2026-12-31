@@ -61,11 +61,24 @@ public final class LegacyArrowShaftModifier extends Modifier
         hookBuilder.addHook(this, ModifierHooks.TOOL_STATS, ModifierHooks.PROJECTILE_SHOT);
     }
 
+    /** True when all three arrow parts have exact TCon 2 durability equivalents. */
+    static boolean hasLegacyCapacity(IToolContext context) {
+        if (!(context.getItem() instanceof ModifiableArrowItem)
+                || context.getMaterials().size() != 3) {
+            return false;
+        }
+        String headId = context.getMaterials().get(0).getId().toString();
+        String shaftId = context.getMaterials().get(1).getId().toString();
+        String fletchingId = context.getMaterials().get(2).getId().toString();
+        return LegacyBowStatsModifier.getLegacyHeadDurability(headId) >= 1
+                && SHAFTS.containsKey(shaftId)
+                && FLETCHING_DURABILITY.containsKey(fletchingId);
+    }
+
     @Override
     public void addToolStats(IToolContext context, ModifierEntry modifier,
                              ModifierStatsBuilder builder) {
-        if (!(context.getItem() instanceof ModifiableArrowItem)
-                || context.getMaterials().size() != 3) {
+        if (!hasLegacyCapacity(context)) {
             return;
         }
 
@@ -76,10 +89,6 @@ public final class LegacyArrowShaftModifier extends Modifier
         int headDurability = LegacyBowStatsModifier.getLegacyHeadDurability(headId);
         ShaftStats shaft = SHAFTS.get(shaftId);
         Float fletchingDurability = FLETCHING_DURABILITY.get(fletchingId);
-        if (headDurability < 1 || shaft == null || fletchingDurability == null) {
-            // Leave native TCon 3 arrow stats unchanged for any non-legacy combination.
-            return;
-        }
 
         // TCon 2 ProjectileNBT order:
         //   head durability
