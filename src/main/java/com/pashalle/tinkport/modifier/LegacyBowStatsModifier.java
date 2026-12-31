@@ -1,6 +1,5 @@
 package com.pashalle.tinkport.modifier;
 
-import com.google.common.collect.ImmutableMap;
 import net.minecraft.world.item.Item;
 import slimeknights.tconstruct.library.materials.MaterialRegistry;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
@@ -13,51 +12,67 @@ import slimeknights.tconstruct.library.tools.item.ranged.ModifiableLauncherItem;
 import slimeknights.tconstruct.library.tools.nbt.IToolContext;
 import slimeknights.tconstruct.library.tools.stat.ModifierStatsBuilder;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
+import slimeknights.tconstruct.tools.stats.GripMaterialStats;
 import slimeknights.tconstruct.tools.stats.LimbMaterialStats;
+import slimeknights.tconstruct.tools.stats.StatlessMaterialStats;
 
 import java.util.Map;
+import java.util.Set;
 
 /**
- * Restores TCon 2 BowMaterialStats on TCon 3 launchers.
+ * Restores the TCon 2 LongBow material calculations on TCon 3's four-part Longbow.
  *
- * TCon 2 averaged draw speed, range, and bonus damage across its two bow
- * limbs. TCon 3 accumulates limb contributions, so this hook converts the
- * assembled limb materials back to the legacy averages. It only runs on
- * TCon 3 launcher items; other tools that happen to contain a limb part are
- * left unchanged.
+ * The source LongBow uses two head/bow limbs, one ExtraMaterialStats large plate,
+ * and one bowstring. TCon 3 uses two LimbMaterialStats parts, a GripMaterialStats
+ * part, and a statless bowstring. This adapter maps the legacy four-part formula
+ * without changing the newer Crossbow's different three-part design.
  */
 public final class LegacyBowStatsModifier extends Modifier implements ToolStatsModifierHook {
-    private record BowStats(float drawSpeed, float range, float bonusDamage) {}
+    private record BowStats(int headDurability, int extraDurability,
+                            float drawSpeed, float range, float bonusDamage) {}
 
-    private static final Map<String, BowStats> LEGACY_STATS = ImmutableMap.<String, BowStats>builder()
-            .put("tconstruct:wood", new BowStats(1.00f, 1.00f, 0.0f))
-            .put("tconstruct:rock", new BowStats(0.20f, 0.40f, -1.0f))
-            .put("tconstruct:flint", new BowStats(0.20f, 0.40f, -1.0f))
-            .put("tconstruct:cactus", new BowStats(1.05f, 0.90f, 0.0f))
-            .put("tconstruct:bone", new BowStats(0.95f, 1.15f, 0.0f))
-            .put("tconstruct:obsidian", new BowStats(0.20f, 0.40f, -1.0f))
-            .put("tconstruct:prismarine", new BowStats(0.20f, 0.40f, -1.0f))
-            .put("tconstruct:whitestone", new BowStats(0.20f, 0.40f, -1.0f))
-            .put("tconstruct:paper", new BowStats(1.50f, 0.40f, -2.0f))
-            .put("tinkport:sponge", new BowStats(1.15f, 0.75f, 0.0f))
-            .put("tconstruct:blazewood", new BowStats(1.00f, 1.00f, 0.0f))
-            .put("tconstruct:earthslime", new BowStats(0.85f, 1.30f, 0.0f))
-            .put("tconstruct:skyslime", new BowStats(1.05f, 1.00f, 0.0f))
-            .put("tconstruct:knightslime", new BowStats(0.40f, 2.00f, 2.0f))
-            .put("tconstruct:magma", new BowStats(1.10f, 1.05f, 1.0f))
-            .put("tconstruct:scorched_stone", new BowStats(0.20f, 0.40f, -1.0f))
-            .put("tconstruct:cobalt", new BowStats(0.75f, 1.30f, 3.0f))
-            .put("tinkport:ardite", new BowStats(0.45f, 0.80f, 1.0f))
-            .put("tconstruct:manyullyn", new BowStats(0.65f, 1.20f, 4.0f))
-            .put("tconstruct:iron", new BowStats(0.50f, 1.50f, 7.0f))
-            .put("tconstruct:pig_iron", new BowStats(0.60f, 1.40f, 7.0f))
-            .put("tconstruct:copper", new BowStats(0.60f, 1.45f, 5.0f))
-            .put("tconstruct:bronze", new BowStats(0.55f, 1.50f, 6.0f))
-            .put("tconstruct:lead", new BowStats(0.40f, 1.30f, 3.0f))
-            .put("tconstruct:silver", new BowStats(1.20f, 0.80f, 2.0f))
-            .put("tconstruct:electrum", new BowStats(1.50f, 1.00f, 4.0f))
-            .put("tconstruct:steel", new BowStats(0.40f, 2.00f, 9.0f))
-            .build();
+    private static final Map<String, BowStats> LEGACY_STATS = Map.ofEntries(
+            Map.entry("tconstruct:wood", new BowStats(35, 15, 1.00f, 1.00f, 0.0f)),
+            Map.entry("tconstruct:rock", new BowStats(120, 20, 0.20f, 0.40f, -1.0f)),
+            Map.entry("tconstruct:flint", new BowStats(150, 40, 0.20f, 0.40f, -1.0f)),
+            Map.entry("tconstruct:cactus", new BowStats(210, 50, 1.05f, 0.90f, 0.0f)),
+            Map.entry("tconstruct:bone", new BowStats(200, 65, 0.95f, 1.15f, 0.0f)),
+            Map.entry("tconstruct:obsidian", new BowStats(139, 90, 0.20f, 0.40f, -1.0f)),
+            Map.entry("tconstruct:prismarine", new BowStats(430, 100, 0.20f, 0.40f, -1.0f)),
+            Map.entry("tconstruct:whitestone", new BowStats(420, 42, 0.20f, 0.40f, -1.0f)),
+            Map.entry("tconstruct:paper", new BowStats(12, 15, 1.50f, 0.40f, -2.0f)),
+            Map.entry("tinkport:sponge", new BowStats(1050, 250, 1.15f, 0.75f, 0.0f)),
+            Map.entry("tconstruct:blazewood", new BowStats(550, 150, 1.00f, 1.00f, 0.0f)),
+            Map.entry("tconstruct:earthslime", new BowStats(1000, 350, 0.85f, 1.30f, 0.0f)),
+            Map.entry("tconstruct:skyslime", new BowStats(780, 200, 1.05f, 1.00f, 0.0f)),
+            Map.entry("tconstruct:knightslime", new BowStats(850, 125, 0.40f, 2.00f, 2.0f)),
+            Map.entry("tconstruct:magma", new BowStats(600, 150, 1.10f, 1.05f, 1.0f)),
+            Map.entry("tconstruct:scorched_stone", new BowStats(270, 75, 0.20f, 0.40f, -1.0f)),
+            Map.entry("tconstruct:cobalt", new BowStats(780, 300, 0.75f, 1.30f, 3.0f)),
+            Map.entry("tinkport:ardite", new BowStats(990, 450, 0.45f, 0.80f, 1.0f)),
+            Map.entry("tconstruct:manyullyn", new BowStats(820, 50, 0.65f, 1.20f, 4.0f)),
+            Map.entry("tconstruct:iron", new BowStats(204, 50, 0.50f, 1.50f, 7.0f)),
+            Map.entry("tconstruct:pig_iron", new BowStats(380, 170, 0.60f, 1.40f, 7.0f)),
+            Map.entry("tconstruct:copper", new BowStats(210, 100, 0.60f, 1.45f, 5.0f)),
+            Map.entry("tconstruct:bronze", new BowStats(430, 80, 0.55f, 1.50f, 6.0f)),
+            Map.entry("tconstruct:lead", new BowStats(434, 100, 0.40f, 1.30f, 3.0f)),
+            Map.entry("tconstruct:silver", new BowStats(250, 150, 1.20f, 0.80f, 2.0f)),
+            Map.entry("tconstruct:electrum", new BowStats(50, 250, 1.50f, 1.00f, 4.0f)),
+            Map.entry("tconstruct:steel", new BowStats(540, 25, 0.40f, 2.00f, 9.0f));
+
+    private static final Set<String> LEGACY_BOWSTRINGS = Set.of(
+            "tconstruct:string", "tconstruct:vine",
+            "tconstruct:skyslime_vine", "tconstruct:enderslime_vine");
+
+    private static final float LEGACY_LONG_BOW_DRAW_TIME = 30.0f;
+    private static final float TCON3_DRAW_TIME = 20.0f;
+    private static final float LEGACY_LONG_BOW_SPEED = 5.5f;
+    private static final float TCON3_ARROW_SPEED = 3.0f;
+    private static final float LEGACY_LONG_BOW_BASE_DAMAGE = 2.5f;
+    private static final float LEGACY_LONG_BOW_DAMAGE_MULTIPLIER = 1.25f;
+    private static final float LEGACY_LONG_BOW_INACCURACY = 1.2f;
+    private static final float LEGACY_LONG_BOW_DURABILITY_MULTIPLIER = 1.4f;
+    private static final float TCON3_LONG_BOW_BASE_DURABILITY = 120.0f;
 
     @Override
     protected void registerHooks(Builder hookBuilder) {
@@ -66,53 +81,89 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
 
     @Override
     public int getPriority() {
-        // Convert the assembled material stats before ordinary modifiers apply.
+        // Normalize the Longbow's part and definition stats before other modifiers run.
         return 1000;
     }
 
     @Override
     public void addToolStats(IToolContext context, ModifierEntry modifier,
                              ModifierStatsBuilder builder) {
-        Item item = context.getItem();
-        if (!(item instanceof ModifiableLauncherItem)) {
+        if (!(context.getItem() instanceof ModifiableLauncherItem)
+                || context.getMaterials().size() != 4) {
             return;
         }
 
-        // TCon 3's Crossbow has [limb, grip, string]; its Longbow has
-        // [limb, limb, grip, string]. The last two parts are not bow limbs.
-        int limbCount = context.getMaterials().size() - 2;
-        if (limbCount < 1 || limbCount > 2) {
+        MaterialVariant firstLimb = context.getMaterials().get(0);
+        MaterialVariant secondLimb = context.getMaterials().get(1);
+        MaterialVariant largePlate = context.getMaterials().get(2);
+        MaterialVariant bowstring = context.getMaterials().get(3);
+
+        BowStats first = LEGACY_STATS.get(firstLimb.getId().toString());
+        BowStats second = LEGACY_STATS.get(secondLimb.getId().toString());
+        BowStats grip = LEGACY_STATS.get(largePlate.getId().toString());
+        if (first == null || second == null || grip == null
+                || !LEGACY_BOWSTRINGS.contains(bowstring.getId().toString())) {
+            // Keep native TCon 3 stats for mixed or non-legacy material combinations.
             return;
         }
 
-        float drawSpeed = 0.0f;
-        float range = 0.0f;
-        float bonusDamage = 0.0f;
-
-        for (int i = 0; i < limbCount; i++) {
-            MaterialVariant material = context.getMaterials().get(i);
-            if (MaterialRegistry.getInstance()
-                    .getMaterialStats(material.getId(), LimbMaterialStats.ID).isEmpty()) {
-                return;
-            }
-
-            BowStats stats = LEGACY_STATS.get(material.getId().toString());
-            // Do not partially override a launcher containing a non-legacy material.
-            if (stats == null) {
-                return;
-            }
-
-            drawSpeed += stats.drawSpeed();
-            range += stats.range();
-            bonusDamage += stats.bonusDamage();
+        var registry = MaterialRegistry.getInstance();
+        var firstLimbStat = registry.getMaterialStats(firstLimb.getId(), LimbMaterialStats.ID);
+        var secondLimbStat = registry.getMaterialStats(secondLimb.getId(), LimbMaterialStats.ID);
+        var gripStat = registry.getMaterialStats(largePlate.getId(), GripMaterialStats.ID);
+        var stringStat = registry.getMaterialStats(
+                bowstring.getId(), StatlessMaterialStats.BOWSTRING.getType().getId());
+        if (firstLimbStat.isEmpty() || secondLimbStat.isEmpty()
+                || gripStat.isEmpty() || stringStat.isEmpty()) {
+            return;
         }
 
-        drawSpeed /= limbCount;
-        range /= limbCount;
-        bonusDamage /= limbCount;
+        LimbMaterialStats firstData = (LimbMaterialStats)firstLimbStat.get();
+        LimbMaterialStats secondData = (LimbMaterialStats)secondLimbStat.get();
+        GripMaterialStats gripData = (GripMaterialStats)gripStat.get();
 
-        ToolStats.DRAW_SPEED.add(builder, drawSpeed - builder.getStat(ToolStats.DRAW_SPEED));
-        ToolStats.VELOCITY.add(builder, range - builder.getStat(ToolStats.VELOCITY));
-        ToolStats.PROJECTILE_DAMAGE.add(builder, bonusDamage);
+        float averageDrawSpeed = (first.drawSpeed() + second.drawSpeed()) / 2.0f;
+        float averageRange = (first.range() + second.range()) / 2.0f;
+        float averageBonusDamage = (first.bonusDamage() + second.bonusDamage()) / 2.0f;
+
+        // TCon 2 draws over 30 ticks. TCon 3 uses a 20-tick base drawtime.
+        float targetDrawSpeed = averageDrawSpeed * TCON3_DRAW_TIME / LEGACY_LONG_BOW_DRAW_TIME;
+        float currentDrawSpeed = builder.getStat(ToolStats.DRAW_SPEED);
+        ToolStats.DRAW_SPEED.add(builder, targetDrawSpeed - currentDrawSpeed);
+
+        // TCon 2 launches at 5.5 * range. TCon 3 multiplies velocity by 3.
+        float targetVelocity = LEGACY_LONG_BOW_SPEED / TCON3_ARROW_SPEED * averageRange;
+        float currentVelocity = builder.getStat(ToolStats.VELOCITY);
+        ToolStats.VELOCITY.add(builder, targetVelocity - currentVelocity);
+
+        // TCon 2 uses a fixed base inaccuracy of 1.2; convert it to TCon 3 accuracy.
+        float targetAccuracy = 1.0f / (1.0f + LEGACY_LONG_BOW_INACCURACY / 3.0f);
+        ToolStats.ACCURACY.add(builder, targetAccuracy - builder.getStat(ToolStats.ACCURACY));
+
+        // TCon 2 adds limb bonus damage to its 2.5 base, then applies 1.25x damage.
+        float targetProjectileDamage = LEGACY_LONG_BOW_BASE_DAMAGE + averageBonusDamage;
+        ToolStats.PROJECTILE_DAMAGE.add(builder,
+                targetProjectileDamage - builder.getStat(ToolStats.PROJECTILE_DAMAGE));
+        float currentDamageMultiplier = builder.getMultiplier(ToolStats.PROJECTILE_DAMAGE);
+        if (currentDamageMultiplier > 0) {
+            builder.multiplier(ToolStats.PROJECTILE_DAMAGE,
+                    LEGACY_LONG_BOW_DAMAGE_MULTIPLIER / currentDamageMultiplier);
+        }
+
+        // TCon 2: (average head durability + one large-plate extra) * 1.4.
+        // Remove TCon 3's two limb contributions, grip percentage, base 120, and 1.5x.
+        ToolStats.DURABILITY.percent(builder, -gripData.durability());
+        ToolStats.DURABILITY.add(builder, -firstData.durability() - secondData.durability()
+                - TCON3_LONG_BOW_BASE_DURABILITY);
+        int averageHeadDurability = (first.headDurability() + second.headDurability()) / 2;
+        int oldBowDurability = (int)((averageHeadDurability + grip.extraDurability())
+                * LEGACY_LONG_BOW_DURABILITY_MULTIPLIER);
+        ToolStats.DURABILITY.add(builder, oldBowDurability / LEGACY_LONG_BOW_DURABILITY_MULTIPLIER);
+
+        float currentDurabilityMultiplier = builder.getMultiplier(ToolStats.DURABILITY);
+        if (currentDurabilityMultiplier > 0) {
+            builder.multiplier(ToolStats.DURABILITY,
+                    LEGACY_LONG_BOW_DURABILITY_MULTIPLIER / currentDurabilityMultiplier);
+        }
     }
 }
