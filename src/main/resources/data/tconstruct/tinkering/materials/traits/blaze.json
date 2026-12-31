@@ -1,7 +1,24 @@
 {
   "perStat": {
     "tconstruct:ammo": [
-      { "level": 1, "name": "tinkport:legacy_hovering" }
+      {
+        "level": 1,
+        "name": "tinkport:legacy_hovering"
+      }
+    ],
+    "tconstruct:arrow_shaft": [
+      {
+        "level": 1,
+        "name": "tconstruct:fiery"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_hovering"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_arrow_shaft"
+      }
     ]
   }
 }
