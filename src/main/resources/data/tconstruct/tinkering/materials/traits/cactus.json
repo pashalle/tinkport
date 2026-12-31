@@ -53,6 +53,20 @@
         "level": 1,
         "name": "tinkport:legacy_cactus_extra_durability"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:spiny"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_spiky"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
