@@ -65,5 +65,6 @@
   "modifier.tinkport.legacy_sharpness": "Sharp",
   "modifier.tinkport.legacy_fletching_feather": "Legacy Fletching (Feather)",
   "modifier.tinkport.legacy_fletching_leaves": "Legacy Fletching (Leaves)",
-  "modifier.tinkport.legacy_squeaky.error.incompatible": "Squeaky cannot coexist with %s."
+  "modifier.tinkport.legacy_squeaky.error.incompatible": "Squeaky cannot coexist with %s.",
+  "modifier.tinkport.legacy_bow_stats": "Legacy Bow Material Stats"
 }
