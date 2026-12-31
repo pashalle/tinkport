@@ -23,6 +23,7 @@
       "accuracy": 0,
       "durability": 0.1,
       "melee_damage": 2.25
-    }
+    },
+    "tconstruct:arrow_head": {}
   }
 }
