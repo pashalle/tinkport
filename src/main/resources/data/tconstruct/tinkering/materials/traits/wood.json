@@ -43,6 +43,20 @@
         "level": 1,
         "name": "tinkport:legacy_wood_extra_durability"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:cultivated"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_ecological"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
