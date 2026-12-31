@@ -37,6 +37,16 @@
         "level": 1,
         "name": "tinkport:legacy_paper_extra_durability"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_writable"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
