@@ -31,6 +31,16 @@
         "level": 1,
         "name": "tinkport:legacy_ardite_extra_durability"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_petramor"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
