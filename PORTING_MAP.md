@@ -117,7 +117,7 @@ TCon 3 still defines several 1.12 materials but no longer gives them melee tool-
 
 Harvest tiers are translated from the old levels to equivalent modern tiers. TCon 3 applies the handle percentage to all accumulated stat additions, then `StatsNBT.getInt` truncates the float result. TinkPort therefore encodes the old flat handle bonus divided by its multiplier, adds the raw extra-part amount to the binding trait, and includes a small positive precision margin; Magma also needs the old half-point rounding correction. Final integer durability matches the 1.12 result for standard parts: 106 / 168 / 438 / 945 / 1224 / 500. Non-standard part layouts remain to be checked.
 
-**Remaining gaps:** TCon 2's Shortbow has no direct TCon 3 counterpart; TCon 3's three-part Crossbow remains native rather than being treated as the Shortbow. The blue/orange/purple slime-leaf fletching stats are mapped to TCon 3's Sky Slime, Ichor, and Ender Slime materials; the original leaf-block/drop content and remaining ore/fluid/worldgen pipelines are outstanding. Longbow material stats, all 27 legacy Arrow head damage values, Feather/Leaves fletching spread/durability, and the six standard arrow-shaft capacity mappings now have source-level adapters. These resources have not been runtime-tested; current CI still fails on the pre-existing Java compilation errors listed in LEGACY_FEATURE_AUDIT.md.
+**Remaining gaps:** the old shared metadata slime-leaves block, exact sapling/fruit drops, Orange magma-tree growth, and remaining ore/fluid/worldgen pipelines are outstanding. The Blue and Purple legacy fletching inputs now accept Sky and Ender slime leaves at one item per material unit; Orange uses TCon 3's normal Ichor crystal material recipe because its deprecated Ichor foliage has no natural worldgen. TCon 3's three-part Crossbow remains native and is not treated as the Shortbow. Longbow/Shortbow stats, all 27 legacy Arrow head damage values, Feather/Leaves/slime-leaf fletching spread/durability, and the six standard arrow-shaft capacity mappings now have source-level adapters. These resources have not been runtime-tested; current CI still fails on pre-existing Java compilation errors listed in LEGACY_FEATURE_AUDIT.md.
 
 ## Ninth concrete feature: Green and Blue Slimey
 
@@ -149,6 +149,21 @@ TinkPort registers an independent `tinkport:shortbow` using TCon 3's `Modifiable
 The stat adapter maps the two-limb legacy averages and average-head durability. The projectile adapter reproduces the old `ItemBow.getArrowVelocity((int)(progress * 20)) * progress * baseSpeed * range` curve, including its twentieth-step truncation. It also restores Longbow's charge-scaled 2.5 base damage and Shortbow's negative bonus-damage cases that TCon 3's non-negative projectile stat cannot represent. Legacy fletching spread uses the expected old launch speed before the final velocity correction. TCon 3's 0.1 minimum-power rejection is bypassed only for releases of at least five ticks; the projectile is then scaled back to the 1.12 result. Shortbow draw movement restores the source's half-speed behavior.
 
 The old `damagePotential() = 0.7` helper has no direct TCon 3 tool-stat equivalent and is recorded for later tooltip/metadata parity review; it is not substituted for combat damage. Model loading, five-tick release behavior, movement, ammo, durability, repair, and combat parity still require runtime testing. TCon 3's Crossbow remains unchanged and native.
+
+## Twelfth concrete feature: slime-leaf material acquisition
+
+The 1.12 source assigns each Blue, Orange, and Purple slime-leaf fletching material a value of one shard. The modern material mappings are Blue → `tconstruct:skyslime`, Orange → `tconstruct:ichor`, and Purple → `tconstruct:enderslime`.
+
+Two alternative material recipes now preserve the original one-item/one-value cost using obtainable TCon 3 tree foliage:
+
+| Legacy colour | TCon 3 ingredient | Result |
+|---|---|---|
+| Blue | `tconstruct:sky_slime_leaves` | `tconstruct:skyslime` |
+| Purple | `tconstruct:ender_slime_leaves` | `tconstruct:enderslime` |
+
+Orange deliberately does not use `tconstruct:ichor_slime_leaves`: TCon 3 labels its Ichor fungus feature deprecated, has no placed feature or structure for it, and hides the Ichor foliage items. Orange instead remains mapped to Ichor, which is obtainable through the normal Ichor crystal material recipe from Ichor geodes. No inaccessible ingredient recipe is introduced.
+
+These recipes restore usable material acquisition paths, not the original shared metadata leaves block. The old block's colour-specific sapling/fruit drops, Orange magma-tree growth, and legacy island distribution remain separate porting work.
 
 ## Source areas to audit
 
