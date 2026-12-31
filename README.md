@@ -47,7 +47,7 @@ See [PORTING_MAP.md](PORTING_MAP.md) for the initial source-to-target map and [L
 
 ## Implemented features
 
-**Webbed:** restores the TCon 2 cobweb modifier. It applies Slowness II for 20 ticks per level on melee and projectile hits, supports three levels, and consumes one upgrade slot per level. Each application uses one cobweb. Its hook implementation avoids TCon 3's fully-charged restriction on the generic weapon-effect module.
+**Legacy Freezing:** restores the TCon 2 Ice trait's 30-tick Slowness progression on player melee, monster melee, and projectile hits. Each application advances an existing Slowness amplifier up to Slowness V. The ranged path uses the TCon 3 projectile-hit hook; runtime parity remains pending.\n\n**Webbed:** restores the TCon 2 cobweb modifier. It applies Slowness II for 20 ticks per level on melee and projectile hits, supports three levels, and consumes one upgrade slot per level. Each application uses one cobweb. Its hook implementation avoids TCon 3's fully-charged restriction on the generic weapon-effect module.
 
 **Shulking (Legacy):** restores the old offensive Shulker effect under a separate modifier ID, because TCon 3's existing `shulking` is a defensive armor modifier. Each popped chorus fruit advances the legacy modifier; 50 fruit complete its single level and consume one upgrade slot. Hits apply Levitation I for `progress / 2 + 10` ticks, reaching 35 ticks at full progress.
 
