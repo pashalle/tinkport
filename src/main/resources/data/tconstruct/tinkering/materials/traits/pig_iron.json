@@ -75,6 +75,20 @@
         "level": 1,
         "name": "tinkport:legacy_bow_stats"
       }
+    ],
+    "tconstruct:arrow_head": [
+      {
+        "level": 1,
+        "name": "tconstruct:tasty"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_tasty"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_arrow_head"
+      }
     ]
   }
 }
