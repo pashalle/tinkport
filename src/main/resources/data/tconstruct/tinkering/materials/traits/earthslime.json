@@ -19,6 +19,16 @@
         "level": 1,
         "name": "tinkport:legacy_earthslime_extra_durability"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_slimey_green"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   },
   "default": [
