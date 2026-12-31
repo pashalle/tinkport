@@ -52,6 +52,7 @@ import com.pashalle.tinkport.modifier.LegacySlimeyGreenModifier;
 import com.pashalle.tinkport.modifier.LegacySlimeyBlueModifier;
 import com.pashalle.tinkport.modifier.LegacySpikyModifier;
 import com.pashalle.tinkport.modifier.LegacyFinsModifier;
+import com.pashalle.tinkport.modifier.LegacyFletchingModifier;
 import com.pashalle.tinkport.modifier.LegacyFracturedModifier;
 import com.pashalle.tinkport.modifier.LegacyGlowingModifier;
 import com.pashalle.tinkport.modifier.LegacyHasteModifier;
@@ -119,6 +120,12 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_creative", LegacyCreativeModifier::new);
     public static final StaticModifier<LegacyFinsModifier> LEGACY_FINS =
             MODIFIERS.register("legacy_fins", LegacyFinsModifier::new);
+    public static final StaticModifier<LegacyFletchingModifier> LEGACY_FLETCHING_FEATHER =
+            MODIFIERS.register("legacy_fletching_feather",
+                    () -> new LegacyFletchingModifier(1.0f, 1.0f));
+    public static final StaticModifier<LegacyFletchingModifier> LEGACY_FLETCHING_LEAVES =
+            MODIFIERS.register("legacy_fletching_leaves",
+                    () -> new LegacyFletchingModifier(0.5f, 1.5f));
     public static final StaticModifier<LegacyBreakableModifier> LEGACY_BREAKABLE =
             MODIFIERS.register("legacy_breakable", LegacyBreakableModifier::new);
 
