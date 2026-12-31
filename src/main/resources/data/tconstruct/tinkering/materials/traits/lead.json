@@ -67,6 +67,24 @@
         "level": 1,
         "name": "tinkport:legacy_bow_stats"
       }
+    ],
+    "tconstruct:arrow_head": [
+      {
+        "level": 1,
+        "name": "tconstruct:heavy"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_heavy"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_poisonous"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_arrow_head"
+      }
     ]
   }
 }
