@@ -430,3 +430,11 @@ TCon 3's `FloatToolStat` computes `(base + additions) × (1 + percentage) × mul
 The 1.12 Enderference trait applies a 100-tick, amplifier-II Enderference effect to Endermen on successful melee or projectile hits. The TinkPort adapter now registers the melee, monster-melee, and projectile hit hooks. Player melee only applies the effect after positive damage; monster melee uses TCon 3's guaranteed-hit redirect; projectile hits skip shield-blocked impacts. The existing Forge teleport-event adapter cancels Enderman teleportation while the native TCon 3 Enderference effect is active.
 
 This covers the old material's melee and ranged tool paths without replacing TCon 3's effect or teleport event. Projectile interactions with invulnerability frames and modded projectile implementations still require runtime parity testing.
+
+## Legacy Freezing: ranged hit restoration
+
+The pinned 1.12 source is `tools/traits/TraitFreezing.java`. Its `onHit` callback applies Slowness for 30 ticks. A target without Slowness receives amplifier 0 (Slowness I); a target already affected receives the next amplifier, capped at 4 (Slowness V). The trait is assigned to Ice, whose relevant legacy material stat is the projectile shaft.
+
+TinkPort's `legacy_freezing` modifier now registers player melee, monster melee, and projectile-hit hooks. Ranged impacts apply the same 30-tick amplifier progression, rather than relying on the unrelated modern TCon 3 freezing module's accumulated freeze ticks. The projectile implementation uses the regular projectile-hit callback, so TCon 3's hook dispatcher suppresses it for shield-blocked hits.
+
+The existing Ice material overlay retains TCon 3's native Frostshield and modern ammo Freezing entries while adding the legacy modifier. Client/server synchronization, shield interactions, and non-arrow projectile types still need runtime verification.
