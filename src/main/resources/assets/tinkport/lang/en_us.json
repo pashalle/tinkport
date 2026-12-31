@@ -62,5 +62,7 @@
   "modifier.tinkport.legacy_steel_handle_durability": "Steel Handle Durability",
   "modifier.tinkport.legacy_steel_extra_durability": "Steel Extra Durability",
   "modifier.tinkport.legacy_enderference": "Enderference",
-  "modifier.tinkport.legacy_sharpness": "Sharp"
+  "modifier.tinkport.legacy_sharpness": "Sharp",
+  "modifier.tinkport.legacy_fletching_feather": "Legacy Fletching (Feather)",
+  "modifier.tinkport.legacy_fletching_leaves": "Legacy Fletching (Leaves)"
 }
