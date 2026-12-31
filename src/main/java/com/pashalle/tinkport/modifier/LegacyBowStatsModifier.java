@@ -58,7 +58,7 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
             Map.entry("tconstruct:lead", new BowStats(434, 100, 0.40f, 1.30f, 3.0f)),
             Map.entry("tconstruct:silver", new BowStats(250, 150, 1.20f, 0.80f, 2.0f)),
             Map.entry("tconstruct:electrum", new BowStats(50, 250, 1.50f, 1.00f, 4.0f)),
-            Map.entry("tconstruct:steel", new BowStats(540, 25, 0.40f, 2.00f, 9.0f));
+            Map.entry("tconstruct:steel", new BowStats(540, 25, 0.40f, 2.00f, 9.0f)));
 
     private static final Set<String> LEGACY_BOWSTRINGS = Set.of(
             "tconstruct:string", "tconstruct:vine",
