@@ -45,7 +45,12 @@ public final class LegacyFletchingModifier extends Modifier
     @Override
     public void addToolStats(IToolContext context, ModifierEntry modifier,
                              ModifierStatsBuilder builder) {
-        ToolStats.DURABILITY.multiply(builder, durabilityMultiplier);
+        // Complete legacy arrow combinations receive this multiplier inside the
+        // shaft/quiver calculation. Mixed combinations still get the standalone
+        // TCon 2 fletching durability modifier.
+        if (!LegacyArrowShaftModifier.hasLegacyCapacity(context)) {
+            ToolStats.DURABILITY.multiply(builder, durabilityMultiplier);
+        }
     }
 
     /**
