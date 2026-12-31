@@ -1,11 +1,34 @@
 {
   "perStat": {
     "tconstruct:ammo": [
-      { "level": 1, "name": "tconstruct:hover" },
-      { "level": 1, "name": "tinkport:legacy_endspeed" }
+      {
+        "level": 1,
+        "name": "tconstruct:hover"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_endspeed"
+      }
     ],
     "tconstruct:ribcage": [
-      { "level": 1, "name": "tconstruct:float" }
+      {
+        "level": 1,
+        "name": "tconstruct:float"
+      }
+    ],
+    "tconstruct:arrow_shaft": [
+      {
+        "level": 1,
+        "name": "tconstruct:hover"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_endspeed"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_arrow_shaft"
+      }
     ]
   }
 }
