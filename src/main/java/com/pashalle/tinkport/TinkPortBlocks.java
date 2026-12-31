@@ -48,11 +48,11 @@ public final class TinkPortBlocks {
                 .strength(1.0F)
                 .randomTicks()
                 .noOcclusion()
-                .isValidSpawn(Blocks::never)
-                .isSuffocating(Blocks::never)
-                .isViewBlocking(Blocks::never)
+                .isValidSpawn((state, level, pos, entityType) -> false)
+                .isSuffocating((state, level, pos) -> false)
+                .isViewBlocking((state, level, pos) -> false)
                 .pushReaction(PushReaction.DESTROY)
-                .isRedstoneConductor(Blocks::never);
+                .isRedstoneConductor((state, level, pos) -> false);
     }
 
     private static BlockBehaviour.Properties saplingProperties(FoliageType type) {
