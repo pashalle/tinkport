@@ -47,6 +47,20 @@
         "level": 1,
         "name": "tinkport:legacy_whitestone_extra_durability"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:stoneshield"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_enderference"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
