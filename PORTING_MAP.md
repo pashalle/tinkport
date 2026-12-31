@@ -163,7 +163,20 @@ Two alternative material recipes now preserve the original one-item/one-value co
 
 The Blue, Orange, and Purple leaf items now each have matching 1:1 material recipes. Leaves use the modern Sky, Ichor, and Ender colour palettes, but preserve the old decay-only slime-ball drops and four-percent base sapling drop chance. Saplings grow a 5–8 block non-vined TCon slime tree on TCon slime soil. Survival recipes craft each sapling from an Oak Sapling and its matching Sky/Ichor/Ender slimeball. These are compatibility bootstrap recipes, not original 1.12 recipes. The configured tree features are used by planted saplings only. The broad TCon `islands/*` biome tags denote candidate biomes rather than island-only locations, so they are not used for natural tree placement; the old island distribution remains unported. The modern Bloodshroom log substitutes for the removed Magma congealed-slime trunk; the original Orange tree material is not recreated exactly.
 
-The old shared metadata block is represented by three modern block IDs with matching saplings. Sapling growth and colour-specific decay drops are implemented; survival bootstrap recipes provide the first saplings. The exact legacy natural island distribution and Green/Magma congealed-slime trunks remain separate porting work.
+The old shared metadata block is represented by three modern block IDs with matching saplings. Sapling growth and colour-specific decay drops are implemented; survival bootstrap recipes provide the first saplings. The crossed Blue/Green/Purple natural island distribution is now restored for Sky/Earth/Ender island candidates with a slime-soil filter. Orange/Blood natural placement still needs Nether-specific height handling; Green/Magma congealed-slime trunk blocks are not exact modern equivalents.
+
+## Thirteenth concrete feature: natural crossed-colour island trees
+
+The 1.12 generator makes three tree attempts per island and deliberately crosses tree colours: Blue and Green slime-island families receive Purple trees; Purple slime islands receive Blue trees. This is not a same-colour assignment.
+
+The 1.20.1 mapping is:
+- Sky and Earth slime-island biome candidates → Purple tree.
+- Ender slime-island biome candidates → Blue tree.
+- Blood/Magma islands → Orange tree (still pending).
+
+The Sky/Earth/Ender placed features use `WORLD_SURFACE_WG` to find a candidate surface and then require `tconstruct:slimy_soil` immediately below the origin through a block-predicate filter. The tag-based biome modifier therefore does not plant trees across ordinary Overworld/End biomes: a candidate is rejected unless its surface is actual TCon slime soil. A rarity filter of 2 gives approximately one attempt per two eligible chunks; exact per-island density differs from the old three-attempt generator and needs world testing.
+
+The Nether/Blood case is deliberately not given a `WORLD_SURFACE_WG` feature. That heightmap can select the Nether roof instead of the floating Blood island, so Orange natural placement awaits a Nether sea-level-aware modifier/placement path. Orange saplings remain plantable on TCon slime soil.
 
 ## Source areas to audit
 

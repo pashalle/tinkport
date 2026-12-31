@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#tconstruct:islands/skyslime",
+    "#tconstruct:islands/earthslime"
+  ]
+}

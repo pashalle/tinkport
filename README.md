@@ -74,3 +74,5 @@ GitHub Actions compiled and packaged embossment (run [51306860326](https://githu
 This is an incremental port. The remaining legacy feature areas are tracked in [LEGACY_FEATURE_AUDIT.md](LEGACY_FEATURE_AUDIT.md); no feature is considered complete merely because it compiles.
 
 **Legacy Shortbow:** restores the 1.12 three-part bow as a separate TinkPort tool using two bow limbs and one bowstring. It maps the old two-limb draw/range/bonus averages, 12-tick draw, 3.0 launch speed, 1.0 inaccuracy, 0.8 damage multiplier, and average-head durability. Its half-speed draw movement and legacy quiver capacity are included. TCon 3's Crossbow remains a separate native tool. Source mapping is committed; build and runtime verification remain pending.
+
+**Natural slime-island trees:** the old Blue/Green island families receive Purple trees, and the old Purple island family receives Blue trees. TinkPort restores the corresponding Sky/Earth/Ender-island placements with soil-filtered placed features; Orange/Magma island placement remains pending a Nether-specific height strategy.

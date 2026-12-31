@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#tinkport:legacy_blue_island_biomes",
+  "features": [
+    "tinkport:legacy_blue_island_tree"
+  ],
+  "step": "vegetal_decoration"
+}
