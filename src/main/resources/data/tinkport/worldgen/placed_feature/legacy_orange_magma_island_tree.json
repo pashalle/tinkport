@@ -1,0 +1,44 @@
+{
+  "feature": "tinkport:orange_slime_tree_natural",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": 127
+        },
+        "max_inclusive": {
+          "absolute": 127
+        }
+      }
+    },
+    {
+      "type": "minecraft:environment_scan",
+      "direction": "down",
+      "max_steps": 128,
+      "target_condition": {
+        "type": "minecraft:matching_block_tag",
+        "tag": "tconstruct:slimy_soil",
+        "offset": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "allowed_search_condition": {
+        "type": "minecraft:always_true"
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

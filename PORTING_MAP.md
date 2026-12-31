@@ -172,11 +172,11 @@ The 1.12 generator makes three tree attempts per island and deliberately crosses
 The 1.20.1 mapping is:
 - Sky and Earth slime-island biome candidates → Purple tree.
 - Ender slime-island biome candidates → Blue tree.
-- Blood/Magma islands → Orange tree (still pending).
+- Blood/Magma islands → Orange tree (Nether-height scan to the first slime-soil surface).
 
 The Sky/Earth/Ender placed features use `WORLD_SURFACE_WG` to find a candidate surface and then require `tconstruct:slimy_soil` immediately below the origin through a block-predicate filter. The tag-based biome modifier therefore does not plant trees across ordinary Overworld/End biomes: a candidate is rejected unless its surface is actual TCon slime soil. A rarity filter of 2 gives approximately one attempt per two eligible chunks; exact per-island density differs from the old three-attempt generator and needs world testing.
 
-The Nether/Blood case is deliberately not given a `WORLD_SURFACE_WG` feature. That heightmap can select the Nether roof instead of the floating Blood island, so Orange natural placement awaits a Nether sea-level-aware modifier/placement path. Orange saplings remain plantable on TCon slime soil.
+The Nether/Blood case uses a separate `environment_scan`: it starts at absolute Y=127, scans down through any roof blocks, and stops at the first position whose block below is tagged `tconstruct:slimy_soil`. This avoids treating the Nether roof as the tree surface. Orange saplings remain plantable on TCon slime soil.
 
 ## Source areas to audit
 
