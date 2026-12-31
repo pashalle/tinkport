@@ -489,3 +489,14 @@ The missing TCon 3 `arrow_shaft` stat was added to Ice. Each shaft's explicit `a
 TCon 3 stores arrows as individual modifiable projectile items rather than TCon 2's durability-backed quiver. The `legacy_bow_stats` hook intercepts arrow ammunition only on the mapped four-part legacy Longbow. It stores shots-used on the inventory arrow stack, decrements the stack only when one quiver's computed capacity is exhausted, and clears the counter on the projectile copy before it can be recovered as a fresh arrow. This does not retrofit TCon 3's three-part Crossbow or the missing TCon 2 Shortbow.
 
 For complete legacy arrow combinations, the shaft adapter computes the old head → fletching → shaft → bonus-ammo order and writes the resulting capacity into the ammo tool's durability stat. Feather and Leaves fletching values are supported; the three legacy slime-leaf fletching materials remain outstanding. The minimum-one target durability stat means an old material combination that calculated zero ammunition is clamped to one shot. Item-stack, projectile recovery, multishot, and runtime behavior still need in-game verification.
+
+
+## Legacy Arrow head projectile damage
+
+The pinned 1.12 `Arrow.buildTagData` reads the Arrow head's `HeadMaterialStats`, calls `ProjectileNBT.head(head)`, and then adds exactly 2 to the projectile's attack stat. For the standard one-head Arrow, the final projectile damage stat is therefore `HeadMaterialStats.attack + 2`. It is separate from the Longbow's `BowMaterialStats.bonusDamage`.
+
+TCon 3's `ToolStats.PROJECTILE_DAMAGE` has a default value of 2 and is the stat passed to `ModifiableArrow.setBaseDamage`. TinkPort's `legacy_arrow_head` adapter sets this stat to the old head attack plus 2, and only runs for `ModifiableArrowItem` tools.
+
+The mapping covers all 27 head materials from the pinned 1.12 `TinkerMaterials.registerToolMaterialStats` source: Wood, Stone, Flint, Cactus, Bone, Obsidian, Prismarine, Endstone, Paper, Sponge, Firewood, Green Slime, Blue Slime, Knightslime, Magmaslime, Netherrack, Cobalt, Ardite, Manyullyn, Iron, Pig Iron, Copper, Bronze, Lead, Silver, Electrum, and Steel. The TCon 3 arrowhead stat is added to any mapped material that did not previously expose it, allowing the material to occupy the arrowhead part. Each arrowhead trait overlay retains its effective ammo trait list and appends the adapter.
+
+This is a source-level stat mapping only. Arrowhead material assembly, projectile damage after enchantments/modifiers, mixed third-party head materials, and in-game combat parity remain unverified.
