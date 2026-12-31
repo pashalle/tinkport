@@ -441,13 +441,23 @@ The existing Ice material overlay retains TCon 3's native Frostshield and modern
 
 ## Legacy fletching stats: Feather and Leaves
 
-The 1.12 `FletchingMaterialStats` stores an accuracy value and a durability multiplier. `ProjectileNBT.fletchings()` averages those values across the arrow's fletching parts, clamps accuracy to 0–1, and multiplies projectile durability by the averaged durability factor. Tinkers' Construct 2's Arrow uses one fletching part, so no averaging ambiguity applies to its normal recipe.
+The 1.12 `FletchingMaterialStats` stores an accuracy value and a durability multiplier. The legacy projectile calculation adjusts arrow spread using projectile speed and the averaged fletching accuracy; a value below 1 increases spread. Tinkers' Construct 2's standard Arrow uses one fletching part.
 
-TinkPort restores the currently available equivalent materials:
+TinkPort restores the currently available equivalents:
 
-- **Feather:** accuracy 1.0; durability multiplier 1.0.
-- **Leaves** (the TCon 3 equivalent of legacy Leaf): accuracy 0.5; durability multiplier 1.5.
+- **Feather:** legacy accuracy 1.0; durability multiplier 1.0.
+- **Leaves** (the TCon 3 equivalent of legacy Leaf): legacy accuracy 0.5; durability multiplier 1.5.
 
-The new `legacy_fletching_feather` and `legacy_fletching_leaves` material traits write those values through TCon 3's tool-stat hook. Accuracy is offset from TCon 3's 0.75 ammo default so the final value matches the legacy value; durability uses the legacy multiplier. The Leaves overlay explicitly retains TCon 3's native Cheap trait.
+TCon 3's `ToolStats.ACCURACY` controls launcher inaccuracy differently, so the port does not force that stat to the legacy fletching value. Instead, `LegacyFletchingModifier` applies the additional speed-dependent spread in the projectile-shot hook, using the actual launch speed and active launcher inaccuracy. It adds independent Gaussian spread with the variance needed to match the legacy combined spread variance. Durability uses the legacy material multiplier. The Leaves overlay explicitly retains TCon 3's native Cheap trait.
 
-The legacy blue, orange, and purple slime-leaf fletching materials are still absent from this port and need their material definitions, source items/world content, and matching fletching values restored separately. Resource loading, rounding parity, and projectile accuracy in-game remain unverified.
+The legacy blue, orange, and purple slime-leaf fletching materials remain absent and still need their material definitions, source items/world content, and matching fletching values. The distribution and durability rounding are not yet verified in a running Forge game.
+
+## Legacy Longbow material stats
+
+The pinned 1.12 `LongBow` uses two bow limbs, one large plate, and one bowstring. It averages the two limbs' draw speed, range, and bonus damage; takes the average head durability and adds the large plate's extra durability; applies the bowstring durability modifier; and finally multiplies durability by 1.4. Its launcher constants are a 30-tick draw time, projectile speed 5.5, base projectile damage 2.5, base inaccuracy 1.2, and projectile damage multiplier 1.25. All legacy bowstring materials use durability multiplier 1.0.
+
+TinkPort registers `legacy_bow_stats` as a material-limb trait for all 27 legacy materials mapped in `LegacyBowStatsModifier`. The addon adds missing TCon 3 limb and grip stat records where the old materials otherwise could not be selected for those part slots, and preserves existing TCon 3 limb/grip records where they already exist. The adapter runs only for four-part TCon 3 launcher tools with mapped legacy material IDs and a supported legacy bowstring.
+
+The adapter translates the source calculations into TCon 3's four-part Longbow: it normalizes draw speed for TCon 3's 20-tick draw base, converts legacy range against TCon 3's 3× arrow launch factor, derives TCon 3 accuracy from the old 1.2 inaccuracy, and applies the legacy base-plus-bonus projectile damage and 1.25 multiplier. For durability it removes the target Longbow's two limb contributions, grip percentage, fixed 120 base, and both of TCon 3's 1.5 multipliers before applying the legacy average-head-plus-large-plate formula and 1.4 multiplier.
+
+This maps the legacy Longbow path only. TCon 2's Shortbow has no direct TCon 3 counterpart, and TCon 3's three-part Crossbow remains on its native stat path. Mixed/third-party part combinations, exact launch spread, resource loading, and all in-game results still require runtime verification.
