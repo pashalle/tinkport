@@ -51,6 +51,16 @@
         "level": 1,
         "name": "tconstruct:overslime_friend"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_flammable"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
