@@ -1,0 +1,9 @@
+{
+  "perStat": {
+    "tconstruct:arrow_shaft": [
+      { "level": 1, "name": "tconstruct:woodwind" },
+      { "level": 1, "name": "tinkport:legacy_breakable" },
+      { "level": 1, "name": "tinkport:legacy_arrow_shaft" }
+    ]
+  }
+}
