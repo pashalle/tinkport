@@ -28,7 +28,7 @@ import java.util.Map;
  * In 1.12 an Arrow item represented a quiver: its durability was converted to
  * shots at ten durability per arrow. TCon 3 stores arrows as stackable,
  * individual items, so the calculated legacy capacity is kept as a tool stat
- * and the matching Longbow adapter consumes one stack item only after that
+ * and the matching Longbow/Shortbow adapters consume one stack item only after that
  * many projectile launches.
  */
 public final class LegacyArrowShaftModifier extends Modifier

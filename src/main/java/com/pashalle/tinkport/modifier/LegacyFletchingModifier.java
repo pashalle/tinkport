@@ -8,11 +8,14 @@ import net.minecraft.world.phys.Vec3;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.hook.build.ConditionalStatModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileShootModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap.Builder;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
+import slimeknights.tconstruct.library.tools.item.ModifiableArrowItem;
 import slimeknights.tconstruct.library.tools.item.ModifiableItem;
+import slimeknights.tconstruct.library.tools.item.ranged.ModifiableLauncherItem;
 import slimeknights.tconstruct.library.tools.nbt.IToolContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
@@ -73,15 +76,23 @@ public final class LegacyFletchingModifier extends Modifier
         }
 
         double speed = projectile.getDeltaMovement().length();
+        float legacyBowPower = shooter == null ? -1.0f
+                : LegacyBowStatsModifier.getLegacyLaunchPower(shooter);
+        if (legacyBowPower >= 0.0f && tool.getItem() instanceof ModifiableArrowItem) {
+            speed = legacyBowPower
+                    * ConditionalStatModifierHook.getModifiedStat(tool, shooter, ToolStats.VELOCITY);
+        }
         if (speed <= 1.0E-6 || !Double.isFinite(speed)) {
             return;
         }
 
         float launcherInaccuracy = getLauncherInaccuracy(shooter);
+        float projectileInaccuracy = ModifierUtil.getInaccuracy(tool, shooter);
         double legacyExtra = (1.0 / legacyAccuracy - 1.0) * speed / 2.0;
-        double totalInaccuracy = launcherInaccuracy + legacyExtra;
-        double extraVariance = totalInaccuracy * totalInaccuracy
-                - launcherInaccuracy * launcherInaccuracy;
+        double targetInaccuracy = launcherInaccuracy + legacyExtra;
+        double currentInaccuracy = launcherInaccuracy * projectileInaccuracy;
+        double extraVariance = targetInaccuracy * targetInaccuracy
+                - currentInaccuracy * currentInaccuracy;
         double extraInaccuracy = Math.sqrt(Math.max(0.0, extraVariance));
         if (extraInaccuracy <= 0.0) {
             return;
@@ -101,20 +112,25 @@ public final class LegacyFletchingModifier extends Modifier
         }
 
         ItemStack used = shooter.getUseItem();
-        if (!(used.getItem() instanceof ModifiableItem)) {
+        if (!isModifiableToolOrLauncher(used)) {
             ItemStack mainHand = shooter.getMainHandItem();
             ItemStack offHand = shooter.getOffhandItem();
-            if (mainHand.getItem() instanceof ModifiableItem) {
+            if (isModifiableToolOrLauncher(mainHand)) {
                 used = mainHand;
-            } else if (offHand.getItem() instanceof ModifiableItem) {
+            } else if (isModifiableToolOrLauncher(offHand)) {
                 used = offHand;
             }
         }
 
-        if (used.getItem() instanceof ModifiableItem) {
+        if (isModifiableToolOrLauncher(used)) {
             return Math.max(0.0f,
                     ModifierUtil.getInaccuracy(ToolStack.from(used), shooter));
         }
         return 1.0f;
+    }
+
+    private static boolean isModifiableToolOrLauncher(ItemStack stack) {
+        return stack.getItem() instanceof ModifiableItem
+                || stack.getItem() instanceof ModifiableLauncherItem;
     }
 }

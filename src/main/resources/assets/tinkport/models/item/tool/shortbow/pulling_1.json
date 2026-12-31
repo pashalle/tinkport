@@ -1,0 +1,42 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "tconstruct:item/base/bow",
+  "textures": {
+    "limb_bottom": "tconstruct:item/tool/longbow/limb_bottom_1",
+    "limb_top": "tconstruct:item/tool/longbow/limb_top_1",
+    "bowstring": "tconstruct:item/tool/longbow/bowstring_1"
+  },
+  "modifier_maps": [
+    "tconstruct:longbow/1",
+    "tconstruct:longbow"
+  ],
+  "modifier_roots": {
+    "small": [
+      "tconstruct:item/tool/longbow/modifiers/1/",
+      "tconstruct:item/tool/longbow/modifiers/"
+    ]
+  },
+  "parts": [
+    {
+      "name": "limb_bottom",
+      "index": 0
+    },
+    {
+      "name": "limb_top",
+      "index": 1
+    },
+    {
+      "name": "bowstring",
+      "index": 2
+    }
+  ],
+  "ammo": {
+    "key": "tconstruct:drawback_ammo",
+    "flip": true,
+    "left": true,
+    "small_offset": [
+      -3,
+      -4
+    ]
+  }
+}

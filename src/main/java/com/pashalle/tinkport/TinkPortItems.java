@@ -1,10 +1,13 @@
 package com.pashalle.tinkport;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
+import slimeknights.tconstruct.library.tools.item.ranged.ModifiableBowItem;
 
 /**
  * Standalone items restored from Tinkers' Construct 2.
@@ -12,6 +15,12 @@ import net.minecraftforge.registries.RegistryObject;
 public final class TinkPortItems {
     private static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, TinkPort.MOD_ID);
+    private static final ToolDefinition SHORTBOW_DEFINITION =
+            ToolDefinition.create(new ResourceLocation(TinkPort.MOD_ID, "shortbow"));
+
+    public static final RegistryObject<ModifiableBowItem> SHORTBOW =
+            ITEMS.register("shortbow", () -> new ModifiableBowItem(
+                    new Item.Properties(), SHORTBOW_DEFINITION, true));
 
     public static final RegistryObject<Item> MOSS =
             ITEMS.register("moss", () -> new Item(new Item.Properties()));

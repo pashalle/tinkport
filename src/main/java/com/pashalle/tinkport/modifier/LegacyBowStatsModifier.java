@@ -1,21 +1,28 @@
 package com.pashalle.tinkport.modifier;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import slimeknights.tconstruct.library.materials.MaterialRegistry;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.hook.build.ConditionalStatModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.ranged.BowAmmoModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap.Builder;
 import slimeknights.tconstruct.library.tools.item.ModifiableArrowItem;
+import slimeknights.tconstruct.library.tools.item.ranged.ModifiableBowItem;
 import slimeknights.tconstruct.library.tools.item.ranged.ModifiableLauncherItem;
 import slimeknights.tconstruct.library.tools.nbt.IToolContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+import slimeknights.tconstruct.library.tools.stat.FloatToolStat;
 import slimeknights.tconstruct.library.tools.stat.ModifierStatsBuilder;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 import slimeknights.tconstruct.tools.stats.GripMaterialStats;
@@ -26,6 +33,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import javax.annotation.Nullable;
+
 /**
  * Restores the TCon 2 LongBow material calculations on TCon 3's four-part Longbow.
  *
@@ -34,7 +43,8 @@ import java.util.function.Predicate;
  * part, and a statless bowstring. This adapter maps the legacy four-part formula
  * without changing the newer Crossbow's different three-part design.
  */
-public final class LegacyBowStatsModifier extends Modifier implements ToolStatsModifierHook, BowAmmoModifierHook {
+public final class LegacyBowStatsModifier extends Modifier implements ToolStatsModifierHook,
+        BowAmmoModifierHook, ConditionalStatModifierHook, ProjectileLaunchModifierHook {
     private record BowStats(int headDurability, int extraDurability,
                             float drawSpeed, float range, float bonusDamage) {}
 
@@ -71,20 +81,27 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
             "tconstruct:string", "tconstruct:vine",
             "tconstruct:skyslime_vine", "tconstruct:enderslime_vine");
 
+    private static final ResourceLocation SHORTBOW_ID = new ResourceLocation("tinkport", "shortbow");
     private static final float LEGACY_LONG_BOW_DRAW_TIME = 30.0f;
+    private static final float LEGACY_SHORT_BOW_DRAW_TIME = 12.0f;
     private static final float TCON3_DRAW_TIME = 20.0f;
     private static final float LEGACY_LONG_BOW_SPEED = 5.5f;
+    private static final float LEGACY_SHORT_BOW_SPEED = 3.0f;
     private static final float TCON3_ARROW_SPEED = 3.0f;
     private static final float LEGACY_LONG_BOW_BASE_DAMAGE = 2.5f;
     private static final float LEGACY_LONG_BOW_DAMAGE_MULTIPLIER = 1.25f;
     private static final float LEGACY_LONG_BOW_INACCURACY = 1.2f;
+    private static final float LEGACY_SHORT_BOW_DAMAGE_MULTIPLIER = 0.8f;
+    private static final float LEGACY_SHORT_BOW_INACCURACY = 1.0f;
+    private static final float MIN_MODERN_BOW_POWER = 0.1001f;
     private static final float LEGACY_LONG_BOW_DURABILITY_MULTIPLIER = 1.4f;
     private static final float TCON3_LONG_BOW_INTERNAL_DURABILITY_MULTIPLIER = 1.5f;
     private static final float TCON3_LONG_BOW_BASE_DURABILITY = 120.0f;
 
     @Override
     protected void registerHooks(Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.TOOL_STATS, ModifierHooks.BOW_AMMO);
+        hookBuilder.addHook(this, ModifierHooks.TOOL_STATS, ModifierHooks.BOW_AMMO,
+                ModifierHooks.CONDITIONAL_STAT, ModifierHooks.PROJECTILE_LAUNCH);
     }
 
     /** Legacy head durability used by the old TCon 2 Arrow quiver calculation. */
@@ -94,7 +111,7 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
     }
 
     /** True only for the original four-part TCon 2-style Longbow material layout. */
-    private static boolean isLegacyLongbow(IToolStackView tool) {
+    static boolean isLegacyLongbow(IToolStackView tool) {
         if (!(tool.getItem() instanceof ModifiableLauncherItem) || tool.getMaterials().size() != 4) {
             return false;
         }
@@ -104,10 +121,67 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
                 && LEGACY_BOWSTRINGS.contains(tool.getMaterials().get(3).getId().toString());
     }
 
+    /** True only for the separately registered three-part TinkPort Shortbow. */
+    static boolean isLegacyShortbow(IToolStackView tool) {
+        if (!(tool.getItem() instanceof ModifiableBowItem bow)
+                || !SHORTBOW_ID.equals(bow.getToolDefinition().getId())
+                || tool.getMaterials().size() != 3) {
+            return false;
+        }
+        return LEGACY_STATS.containsKey(tool.getMaterials().get(0).getId().toString())
+                && LEGACY_STATS.containsKey(tool.getMaterials().get(1).getId().toString())
+                && LEGACY_BOWSTRINGS.contains(tool.getMaterials().get(2).getId().toString());
+    }
+
+    static boolean isLegacyBow(IToolStackView tool) {
+        return isLegacyLongbow(tool) || isLegacyShortbow(tool);
+    }
+
+    /** Returns the exact 1.12 projectile speed for the currently used legacy bow, or -1. */
+    static float getLegacyLaunchPower(LivingEntity shooter) {
+        ItemStack using = shooter.getUseItem();
+        if (using.isEmpty() || !(using.getItem() instanceof ModifiableLauncherItem)) {
+            return -1.0f;
+        }
+        return getLegacyLaunchPower(ToolStack.from(using), shooter.getTicksUsingItem());
+    }
+
+    static float getLegacyLaunchPower(IToolStackView tool, int elapsedTicks) {
+        boolean shortbow = isLegacyShortbow(tool);
+        if (!shortbow && !isLegacyLongbow(tool)) {
+            return -1.0f;
+        }
+        BowStats first = LEGACY_STATS.get(tool.getMaterials().get(0).getId().toString());
+        BowStats second = LEGACY_STATS.get(tool.getMaterials().get(1).getId().toString());
+        float averageDrawSpeed = (first.drawSpeed() + second.drawSpeed()) / 2.0f;
+        float averageRange = (first.range() + second.range()) / 2.0f;
+        float drawTime = shortbow ? LEGACY_SHORT_BOW_DRAW_TIME : LEGACY_LONG_BOW_DRAW_TIME;
+        float baseSpeed = shortbow ? LEGACY_SHORT_BOW_SPEED : LEGACY_LONG_BOW_SPEED;
+        float progress = Math.min(1.0f, averageDrawSpeed * Math.max(0, elapsedTicks) / drawTime);
+        // 1.12 truncates progress to twentieths before passing it to ItemBow.getArrowVelocity.
+        float quantized = (int)(progress * 20.0f) / 20.0f;
+        float vanillaCharge = (quantized * quantized + 2.0f * quantized) / 3.0f;
+        return Math.min(1.0f, vanillaCharge) * progress * baseSpeed * averageRange;
+    }
+
+    private static float getAverageBonusDamage(IToolStackView tool) {
+        BowStats first = LEGACY_STATS.get(tool.getMaterials().get(0).getId().toString());
+        BowStats second = LEGACY_STATS.get(tool.getMaterials().get(1).getId().toString());
+        return (first.bonusDamage() + second.bonusDamage()) / 2.0f;
+    }
+
+    private static float getAmmoVelocity(ItemStack ammo, LivingEntity shooter) {
+        if (!ammo.isEmpty() && ammo.getItem() instanceof ModifiableArrowItem) {
+            return ConditionalStatModifierHook.getModifiedStat(
+                    ToolStack.from(ammo), shooter, ToolStats.VELOCITY);
+        }
+        return 1.0f;
+    }
+
     @Override
     public ItemStack findAmmo(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
                               ItemStack standardAmmo, Predicate<ItemStack> ammoPredicate) {
-        if (!isLegacyLongbow(tool) || standardAmmo.isEmpty()
+        if (!isLegacyBow(tool) || standardAmmo.isEmpty()
                 || !(standardAmmo.getItem() instanceof ModifiableArrowItem)
                 || !ammoPredicate.test(standardAmmo)) {
             return ItemStack.EMPTY;
@@ -149,15 +223,18 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
 
     @Override
     public int getPriority() {
-        // Normalize the Longbow's part and definition stats before other modifiers run.
+        // Normalize legacy ranged stats before downstream modifiers run.
         return 1000;
     }
 
     @Override
     public void addToolStats(IToolContext context, ModifierEntry modifier,
                              ModifierStatsBuilder builder) {
-        if (!(context.getItem() instanceof ModifiableLauncherItem)
-                || context.getMaterials().size() != 4) {
+        if (isLegacyShortbow(context)) {
+            addShortbowStats(context, builder);
+            return;
+        }
+        if (!isLegacyLongbow(context)) {
             return;
         }
 
@@ -234,6 +311,133 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
         if (currentDurabilityMultiplier > 0) {
             builder.multiplier(ToolStats.DURABILITY,
                     LEGACY_LONG_BOW_DURABILITY_MULTIPLIER / currentDurabilityMultiplier);
+        }
+    }
+    /** Reproduces the old two-limb Shortbow stats on TCon 3's three-part definition. */
+    private static void addShortbowStats(IToolContext context, ModifierStatsBuilder builder) {
+        MaterialVariant firstLimb = context.getMaterials().get(0);
+        MaterialVariant secondLimb = context.getMaterials().get(1);
+        MaterialVariant bowstring = context.getMaterials().get(2);
+        BowStats first = LEGACY_STATS.get(firstLimb.getId().toString());
+        BowStats second = LEGACY_STATS.get(secondLimb.getId().toString());
+        if (first == null || second == null
+                || !LEGACY_BOWSTRINGS.contains(bowstring.getId().toString())) {
+            return;
+        }
+        var registry = MaterialRegistry.getInstance();
+        var firstStat = registry.getMaterialStats(firstLimb.getId(), LimbMaterialStats.ID);
+        var secondStat = registry.getMaterialStats(secondLimb.getId(), LimbMaterialStats.ID);
+        var stringStat = registry.getMaterialStats(
+                bowstring.getId(), StatlessMaterialStats.BOWSTRING.getType().getId());
+        if (firstStat.isEmpty() || secondStat.isEmpty() || stringStat.isEmpty()) {
+            return;
+        }
+
+        LimbMaterialStats firstData = (LimbMaterialStats)firstStat.get();
+        LimbMaterialStats secondData = (LimbMaterialStats)secondStat.get();
+        float averageDraw = (first.drawSpeed() + second.drawSpeed()) / 2.0f;
+        float averageRange = (first.range() + second.range()) / 2.0f;
+        float averageBonus = (first.bonusDamage() + second.bonusDamage()) / 2.0f;
+
+        float targetDrawSpeed = averageDraw * TCON3_DRAW_TIME / LEGACY_SHORT_BOW_DRAW_TIME;
+        ToolStats.DRAW_SPEED.add(builder, targetDrawSpeed - builder.getStat(ToolStats.DRAW_SPEED));
+        ToolStats.VELOCITY.add(builder, averageRange - builder.getStat(ToolStats.VELOCITY));
+        float targetAccuracy = 1.0f / (1.0f + LEGACY_SHORT_BOW_INACCURACY / 3.0f);
+        ToolStats.ACCURACY.add(builder, targetAccuracy - builder.getStat(ToolStats.ACCURACY));
+
+        // TCon 3 clamps this stat at zero; the launch hook restores negative legacy averages.
+        float targetDamage = Math.max(0.0f, averageBonus);
+        ToolStats.PROJECTILE_DAMAGE.add(builder,
+                targetDamage - builder.getStat(ToolStats.PROJECTILE_DAMAGE));
+        float damageMultiplier = builder.getMultiplier(ToolStats.PROJECTILE_DAMAGE);
+        if (damageMultiplier > 0) {
+            builder.multiplier(ToolStats.PROJECTILE_DAMAGE,
+                    LEGACY_SHORT_BOW_DAMAGE_MULTIPLIER / damageMultiplier);
+        }
+
+        // Old Shortbow repair parts are the two limbs; its statless string adds no durability.
+        int averageHeadDurability = (first.headDurability() + second.headDurability()) / 2;
+        ToolStats.DURABILITY.add(builder,
+                averageHeadDurability - builder.getStat(ToolStats.DURABILITY));
+        float durabilityMultiplier = builder.getMultiplier(ToolStats.DURABILITY);
+        if (durabilityMultiplier > 0) {
+            builder.multiplier(ToolStats.DURABILITY, 1.0f / durabilityMultiplier);
+        }
+    }
+
+    /**
+     * TCon 2 rejects releases shorter than five ticks. TCon 3 instead rejects
+     * launch power below 0.1; adjust only its pre-launch gate, then restore the
+     * exact 1.12 launch speed in onProjectileLaunch.
+     */
+    @Override
+    public float modifyStat(IToolStackView tool, ModifierEntry modifier, LivingEntity living,
+                            FloatToolStat stat, float baseValue, float multiplier) {
+        if (stat != ToolStats.VELOCITY || !isLegacyBow(tool)) {
+            return baseValue;
+        }
+        ItemStack using = living.getUseItem();
+        if (using.isEmpty() || using.getItem() != tool.getItem()) {
+            return baseValue;
+        }
+        int elapsed = living.getTicksUsingItem();
+        float charge = GeneralInteractionModifierHook.getToolCharge(tool, elapsed);
+        if (charge <= 1.0E-6f) {
+            return baseValue;
+        }
+        if (elapsed < 5) {
+            return Math.min(baseValue, 0.099f / charge);
+        }
+        if (charge * baseValue < MIN_MODERN_BOW_POWER) {
+            return Math.max(baseValue, MIN_MODERN_BOW_POWER / charge);
+        }
+        return baseValue;
+    }
+
+    @Override
+    @Deprecated
+    public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
+                                  Projectile projectile, @Nullable AbstractArrow arrow,
+                                  ModDataNBT persistentData, boolean primary) {
+        onProjectileLaunch(tool, modifier, shooter, ItemStack.EMPTY,
+                projectile, arrow, persistentData, primary);
+    }
+
+    @Override
+    public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
+                                  ItemStack ammo, Projectile projectile, @Nullable AbstractArrow arrow,
+                                  ModDataNBT persistentData, boolean primary) {
+        if (projectile.level().isClientSide || !isLegacyBow(tool)) {
+            return;
+        }
+        float legacyPower = getLegacyLaunchPower(tool, shooter.getTicksUsingItem());
+        if (legacyPower < 0.0f || !Float.isFinite(legacyPower)) {
+            return;
+        }
+        double targetSpeed = legacyPower * getAmmoVelocity(ammo, shooter);
+        var motion = projectile.getDeltaMovement();
+        double currentSpeed = motion.length();
+        if (currentSpeed > 1.0E-6 && Double.isFinite(currentSpeed)) {
+            projectile.setDeltaMovement(motion.scale(targetSpeed / currentSpeed));
+        } else if (targetSpeed <= 1.0E-6) {
+            projectile.setDeltaMovement(motion.scale(0.0));
+        }
+        if (arrow == null) {
+            return;
+        }
+
+        if (isLegacyLongbow(tool)) {
+            // The 2.5 base scales with draw power before the 1.25 damage multiplier.
+            double correction = LEGACY_LONG_BOW_BASE_DAMAGE
+                    * (legacyPower - 1.0f) * LEGACY_LONG_BOW_DAMAGE_MULTIPLIER;
+            arrow.setBaseDamage(arrow.getBaseDamage() + correction);
+        } else {
+            // Restore negative Shortbow bonuses hidden by TCon 3's non-negative projectile stat.
+            float averageBonus = getAverageBonusDamage(tool);
+            if (averageBonus < 0.0f) {
+                arrow.setBaseDamage(arrow.getBaseDamage()
+                        + averageBonus * LEGACY_SHORT_BOW_DAMAGE_MULTIPLIER);
+            }
         }
     }
 }

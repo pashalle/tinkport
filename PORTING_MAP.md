@@ -140,6 +140,16 @@ One shared `LegacyFletchingModifier` restores the legacy speed-dependent spread 
 
 This restores the fletching statistics using materials that already support TCon 3's fletching part; it does not recreate the old blue/orange/purple slime-leaf blocks, their drops, or their world content. Build verification is still blocked by the existing unrelated Java/API errors, and runtime behavior is pending.
 
+## Eleventh concrete feature: legacy Shortbow
+
+The pinned 1.12 `ShortBow` is a three-part ranged tool: two bow limbs followed by one bowstring. Its source averages the two limbs' draw speed, range, bonus damage, and head durability; reads the bowstring durability multiplier; and uses a 12-tick draw, 3.0 base launch speed, 1.0 base inaccuracy, zero base projectile damage, and a 0.8 damage multiplier. It reports `damagePotential() = 0.7`, uses attack speed 1.5, and repairs through either limb (part indices 0 and 1). While drawing, its client movement input is multiplied by 2.5 to offset vanilla's 0.2 bow slowdown, resulting in half-speed movement.
+
+TinkPort registers an independent `tinkport:shortbow` using TCon 3's `ModifiableBowItem`, not the three-part TCon 3 Crossbow. Its tool definition uses two `bow_limb` parts and one `bowstring`; the building recipe, station layout, ranged-bow tag, model, and three pulling-stage models are included. TCon 3's part-stat repair discovery makes the two repairable limb parts valid repair materials while the statless bowstring is excluded.
+
+The stat adapter maps the two-limb legacy averages and average-head durability. The projectile adapter reproduces the old `ItemBow.getArrowVelocity((int)(progress * 20)) * progress * baseSpeed * range` curve, including its twentieth-step truncation. It also restores Longbow's charge-scaled 2.5 base damage and Shortbow's negative bonus-damage cases that TCon 3's non-negative projectile stat cannot represent. Legacy fletching spread uses the expected old launch speed before the final velocity correction. TCon 3's 0.1 minimum-power rejection is bypassed only for releases of at least five ticks; the projectile is then scaled back to the 1.12 result. Shortbow draw movement restores the source's half-speed behavior.
+
+The old `damagePotential() = 0.7` helper has no direct TCon 3 tool-stat equivalent and is recorded for later tooltip/metadata parity review; it is not substituted for combat damage. Model loading, five-tick release behavior, movement, ammo, durability, repair, and combat parity still require runtime testing. TCon 3's Crossbow remains unchanged and native.
+
 ## Source areas to audit
 
 | TCon 2 source area | Porting work |
