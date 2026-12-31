@@ -424,3 +424,9 @@ TCon 3's `FloatToolStat` computes `(base + additions) × (1 + percentage) × mul
 **Still not restored by this material pass:** exact TCon 2 bow, bowstring, shaft, and fletching stat conversions; repeated/unusual tool-part layouts; and any missing material processing, fluids, ore generation, or worldgen. Blazewood uses TCon 3's native `autosmelt` modifier alongside its native `spectral` trait. These resources have not been tested in a running Forge game.
 
 **Build status:** GitHub Actions run [52717985986](https://github.com/pashalle/tinkport/actions/runs/52717985986) fails during `compileJava` with the same 18 pre-existing Java API/type errors in other TinkPort classes. The newly added Slimey classes, blue slime entity registration, renderer registration, and death-event adapter produced no additional compiler diagnostics in that run. Resource loading and in-game behavior remain unverified.
+
+## Legacy Enderference: melee and projectile coverage
+
+The 1.12 Enderference trait applies a 100-tick, amplifier-II Enderference effect to Endermen on successful melee or projectile hits. The TinkPort adapter now registers the melee, monster-melee, and projectile hit hooks. Player melee only applies the effect after positive damage; monster melee uses TCon 3's guaranteed-hit redirect; projectile hits skip shield-blocked impacts. The existing Forge teleport-event adapter cancels Enderman teleportation while the native TCon 3 Enderference effect is active.
+
+This covers the old material's melee and ranged tool paths without replacing TCon 3's effect or teleport event. Projectile interactions with invulnerability frames and modded projectile implementations still require runtime parity testing.
