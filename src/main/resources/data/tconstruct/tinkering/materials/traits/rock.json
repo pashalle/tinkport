@@ -47,6 +47,20 @@
         "level": 1,
         "name": "tinkport:legacy_rock_extra_durability"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:stonebound"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_cheap"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
