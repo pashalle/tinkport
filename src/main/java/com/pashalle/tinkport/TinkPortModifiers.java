@@ -34,6 +34,7 @@ import com.pashalle.tinkport.modifier.LegacyPoisonousModifier;
 import com.pashalle.tinkport.modifier.LegacySuperheatModifier;
 import com.pashalle.tinkport.modifier.LegacyBaconliciousModifier;
 import com.pashalle.tinkport.modifier.LegacyBowStatsModifier;
+import com.pashalle.tinkport.modifier.LegacyArrowShaftModifier;
 import com.pashalle.tinkport.modifier.LegacyPetramorModifier;
 import com.pashalle.tinkport.modifier.LegacyStiffModifier;
 import com.pashalle.tinkport.modifier.LegacyEstablishedModifier;
@@ -121,6 +122,8 @@ public final class TinkPortModifiers {
             MODIFIERS.register("legacy_creative", LegacyCreativeModifier::new);
     public static final StaticModifier<LegacyBowStatsModifier> LEGACY_BOW_STATS =
             MODIFIERS.register("legacy_bow_stats", LegacyBowStatsModifier::new);
+    public static final StaticModifier<LegacyArrowShaftModifier> LEGACY_ARROW_SHAFT =
+            MODIFIERS.register("legacy_arrow_shaft", LegacyArrowShaftModifier::new);
     public static final StaticModifier<LegacyFinsModifier> LEGACY_FINS =
             MODIFIERS.register("legacy_fins", LegacyFinsModifier::new);
     public static final StaticModifier<LegacyFletchingModifier> LEGACY_FLETCHING_FEATHER =
