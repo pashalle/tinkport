@@ -37,6 +37,20 @@
         "level": 1,
         "name": "tinkport:legacy_bronze_extra_durability"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:maintained"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_dense"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
