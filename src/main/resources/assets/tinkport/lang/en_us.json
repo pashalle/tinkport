@@ -67,5 +67,6 @@
   "modifier.tinkport.legacy_fletching_leaves": "Legacy Fletching (Leaves)",
   "modifier.tinkport.legacy_squeaky.error.incompatible": "Squeaky cannot coexist with %s.",
   "modifier.tinkport.legacy_bow_stats": "Legacy Bow Material Stats",
-  "modifier.tinkport.legacy_arrow_shaft": "Legacy Arrow Shaft"
+  "modifier.tinkport.legacy_arrow_shaft": "Legacy Arrow Shaft",
+  "modifier.tinkport.legacy_arrow_head": "Legacy Arrowhead Damage"
 }
