@@ -49,6 +49,24 @@
         "level": 1,
         "name": "tinkport:legacy_lead_extra_durability"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:heavy"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_heavy"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_poisonous"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
