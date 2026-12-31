@@ -1,7 +1,6 @@
 package com.pashalle.tinkport.modifier;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -31,6 +30,8 @@ public final class LegacySqueakyModifier extends Modifier implements Enchantment
         MonsterMeleeHitModifierHook.RedirectAfter {
     private static final ModifierId LEGACY_SILK_TOUCH =
             new ModifierId("tinkport", "legacy_silktouch");
+    private static final ModifierId NATIVE_LUCK =
+            new ModifierId("tconstruct", "luck");
     private static final ModifierId NATIVE_SILKY =
             new ModifierId("tconstruct", "silky");
     private static final ModifierId NATIVE_FORTUNE =
@@ -78,6 +79,7 @@ public final class LegacySqueakyModifier extends Modifier implements Enchantment
     public Component validate(IToolStackView tool, ModifierEntry modifier) {
         ModifierId[] incompatible = {
                 LegacyLuckModifier.ID,
+                NATIVE_LUCK,
                 LEGACY_SILK_TOUCH,
                 NATIVE_SILKY,
                 NATIVE_FORTUNE,
