@@ -51,6 +51,16 @@
         "level": 1,
         "name": "tconstruct:thorns_shell"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_aquadynamic"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
