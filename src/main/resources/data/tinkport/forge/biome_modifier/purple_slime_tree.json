@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#tconstruct:islands/skyslime",
+  "features": [
+    "tinkport:purple_slime_tree"
+  ],
+  "step": "vegetal_decoration"
+}

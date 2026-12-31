@@ -30,6 +30,7 @@ public final class TinkPort {
     public TinkPort() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         TinkPortModifiers.register(modEventBus);
+        TinkPortBlocks.register(modEventBus);
         TinkPortItems.register(modEventBus);
         TinkPortEntities.register(modEventBus);
         TinkPortRecipes.register(modEventBus);

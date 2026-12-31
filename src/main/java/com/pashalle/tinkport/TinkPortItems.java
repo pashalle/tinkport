@@ -1,6 +1,7 @@
 package com.pashalle.tinkport;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -21,6 +22,19 @@ public final class TinkPortItems {
     public static final RegistryObject<ModifiableBowItem> SHORTBOW =
             ITEMS.register("shortbow", () -> new ModifiableBowItem(
                     new Item.Properties(), SHORTBOW_DEFINITION, true));
+
+    public static final RegistryObject<Item> BLUE_SLIME_LEAVES =
+            ITEMS.register("blue_slime_leaves", () -> new BlockItem(TinkPortBlocks.BLUE_SLIME_LEAVES.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ORANGE_SLIME_LEAVES =
+            ITEMS.register("orange_slime_leaves", () -> new BlockItem(TinkPortBlocks.ORANGE_SLIME_LEAVES.get(), new Item.Properties()));
+    public static final RegistryObject<Item> PURPLE_SLIME_LEAVES =
+            ITEMS.register("purple_slime_leaves", () -> new BlockItem(TinkPortBlocks.PURPLE_SLIME_LEAVES.get(), new Item.Properties()));
+    public static final RegistryObject<Item> BLUE_SLIME_SAPLING =
+            ITEMS.register("blue_slime_sapling", () -> new BlockItem(TinkPortBlocks.BLUE_SLIME_SAPLING.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ORANGE_SLIME_SAPLING =
+            ITEMS.register("orange_slime_sapling", () -> new BlockItem(TinkPortBlocks.ORANGE_SLIME_SAPLING.get(), new Item.Properties()));
+    public static final RegistryObject<Item> PURPLE_SLIME_SAPLING =
+            ITEMS.register("purple_slime_sapling", () -> new BlockItem(TinkPortBlocks.PURPLE_SLIME_SAPLING.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> MOSS =
             ITEMS.register("moss", () -> new Item(new Item.Properties()));

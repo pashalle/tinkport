@@ -152,7 +152,7 @@ The old `damagePotential() = 0.7` helper has no direct TCon 3 tool-stat equivale
 
 ## Twelfth concrete feature: slime-leaf material acquisition
 
-The 1.12 source assigns each Blue, Orange, and Purple slime-leaf fletching material a value of one shard. The modern material mappings are Blue → `tconstruct:skyslime`, Orange → `tconstruct:ichor`, and Purple → `tconstruct:enderslime`.
+The 1.12 source assigns each Blue, Orange, and Purple slime-leaf fletching material a value of one shard. The modern material mappings are Blue → `tconstruct:skyslime`, Orange → `tconstruct:ichor`, and Purple → `tconstruct:enderslime`. The old metadata leaves block is now represented by three registry blocks with matching saplings because 1.20.1 uses distinct block IDs rather than the old sub-block metadata.
 
 Two alternative material recipes now preserve the original one-item/one-value cost using obtainable TCon 3 tree foliage:
 
@@ -161,7 +161,7 @@ Two alternative material recipes now preserve the original one-item/one-value co
 | Blue | `tconstruct:sky_slime_leaves` | `tconstruct:skyslime` |
 | Purple | `tconstruct:ender_slime_leaves` | `tconstruct:enderslime` |
 
-Orange deliberately does not use `tconstruct:ichor_slime_leaves`: TCon 3 labels its Ichor fungus feature deprecated, has no placed feature or structure for it, and hides the Ichor foliage items. Orange instead remains mapped to Ichor, which is obtainable through the normal Ichor crystal material recipe from Ichor geodes. No inaccessible ingredient recipe is introduced.
+The Blue, Orange, and Purple leaf items now each have matching 1:1 material recipes. Leaves use the modern Sky, Ichor, and Ender colour palettes, but preserve the old decay-only slime-ball drops and four-percent base sapling drop chance. Saplings grow a 5–8 block non-vined TCon slime tree on TCon slime soil. Blue trees are added to modern Ender island biomes, Purple trees to Sky island biomes, and Orange trees to Blood island biomes. The modern Bloodshroom log substitutes for the removed Magma congealed-slime trunk; the original Orange tree material is not recreated exactly.
 
 These recipes restore usable material acquisition paths, not the original shared metadata leaves block. The old block's colour-specific sapling/fruit drops, Orange magma-tree growth, and legacy island distribution remain separate porting work.
 
