@@ -1,15 +1,21 @@
 package com.pashalle.tinkport.modifier;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import slimeknights.tconstruct.library.materials.MaterialRegistry;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.ranged.BowAmmoModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap.Builder;
+import slimeknights.tconstruct.library.tools.item.ModifiableArrowItem;
 import slimeknights.tconstruct.library.tools.item.ranged.ModifiableLauncherItem;
 import slimeknights.tconstruct.library.tools.nbt.IToolContext;
+import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import slimeknights.tconstruct.library.tools.stat.ModifierStatsBuilder;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 import slimeknights.tconstruct.tools.stats.GripMaterialStats;
@@ -18,6 +24,7 @@ import slimeknights.tconstruct.tools.stats.StatlessMaterialStats;
 
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 
 /**
  * Restores the TCon 2 LongBow material calculations on TCon 3's four-part Longbow.
@@ -27,7 +34,7 @@ import java.util.Set;
  * part, and a statless bowstring. This adapter maps the legacy four-part formula
  * without changing the newer Crossbow's different three-part design.
  */
-public final class LegacyBowStatsModifier extends Modifier implements ToolStatsModifierHook {
+public final class LegacyBowStatsModifier extends Modifier implements ToolStatsModifierHook, BowAmmoModifierHook {
     private record BowStats(int headDurability, int extraDurability,
                             float drawSpeed, float range, float bonusDamage) {}
 
@@ -77,7 +84,67 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
 
     @Override
     protected void registerHooks(Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.TOOL_STATS);
+        hookBuilder.addHook(this, ModifierHooks.TOOL_STATS, ModifierHooks.BOW_AMMO);
+    }
+
+    /** Legacy head durability used by the old TCon 2 Arrow quiver calculation. */
+    static int getLegacyHeadDurability(String materialId) {
+        BowStats stats = LEGACY_STATS.get(materialId);
+        return stats == null ? -1 : stats.headDurability();
+    }
+
+    /** True only for the original four-part TCon 2-style Longbow material layout. */
+    private static boolean isLegacyLongbow(IToolStackView tool) {
+        if (!(tool.getItem() instanceof ModifiableLauncherItem) || tool.getMaterials().size() != 4) {
+            return false;
+        }
+        return LEGACY_STATS.containsKey(tool.getMaterials().get(0).getId().toString())
+                && LEGACY_STATS.containsKey(tool.getMaterials().get(1).getId().toString())
+                && LEGACY_STATS.containsKey(tool.getMaterials().get(2).getId().toString())
+                && LEGACY_BOWSTRINGS.contains(tool.getMaterials().get(3).getId().toString());
+    }
+
+    @Override
+    public ItemStack findAmmo(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
+                              ItemStack standardAmmo, Predicate<ItemStack> ammoPredicate) {
+        if (!isLegacyLongbow(tool) || standardAmmo.isEmpty()
+                || !(standardAmmo.getItem() instanceof ModifiableArrowItem)
+                || !ammoPredicate.test(standardAmmo)) {
+            return ItemStack.EMPTY;
+        }
+
+        int capacity = ToolStack.from(standardAmmo).getStats().getInt(ToolStats.DURABILITY);
+        return capacity > 1 ? standardAmmo : ItemStack.EMPTY;
+    }
+
+    @Override
+    public void shrinkAmmo(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
+                           ItemStack ammo, int needed) {
+        if (ammo.isEmpty() || needed <= 0 || !(ammo.getItem() instanceof ModifiableArrowItem)) {
+            return;
+        }
+
+        ToolStack arrow = ToolStack.from(ammo);
+        int capacity = arrow.getStats().getInt(ToolStats.DURABILITY);
+        if (capacity <= 1) {
+            ammo.shrink(needed);
+            return;
+        }
+
+        var data = arrow.getPersistentData();
+        int spent = Math.max(0, data.getInt(LegacyArrowShaftModifier.SPENT_KEY));
+        long totalSpent = (long)spent + needed;
+        int consumed = (int)Math.min(ammo.getCount(), totalSpent / capacity);
+        int remaining = (int)(totalSpent % capacity);
+
+        if (consumed > 0) {
+            ammo.shrink(consumed);
+        }
+        if (ammo.isEmpty() || remaining == 0) {
+            data.remove(LegacyArrowShaftModifier.SPENT_KEY);
+        } else {
+            data.putInt(LegacyArrowShaftModifier.SPENT_KEY, remaining);
+        }
     }
 
     @Override
