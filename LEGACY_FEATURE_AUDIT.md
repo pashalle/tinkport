@@ -421,7 +421,7 @@ Old harvest tiers are mapped to the equivalent modern Minecraft tier IDs: Stone�
 
 TCon 3's `FloatToolStat` computes `(base + additions) × (1 + percentage) × multiplier`; all `stat_boost` ADD modules therefore receive the handle percentage. TinkPort divides the old flat handle bonus by the handle multiplier before adding it, and adds the raw extra-part amount on the binding trait. This algebraically produces the old post-multiplier flat bonus. Because TCon 3's `StatsNBT.getInt` truncates instead of rounding, the binding amount carries a small positive precision margin; Magma also receives the additional half-point needed to reproduce 1.12's `Math.round(637.5) = 638`. For the standard part arrangement the final integer durability matches the old calculation: Obsidian 106, Prismarine 168, Magma 438, Earthslime 945, Skyslime 1224, and Blazewood 500.
 
-**Still not restored by this material pass:** exact TCon 2 bow, bowstring, shaft, and fletching stat conversions; repeated/unusual tool-part layouts; and any missing material processing, fluids, ore generation, or worldgen. Blazewood uses TCon 3's native `autosmelt` modifier alongside its native `spectral` trait. These resources have not been tested in a running Forge game.
+**Remaining ranged/material work:** TCon 2's Shortbow has no direct TCon 3 counterpart yet; TCon 3's three-part Crossbow remains on its native stat path. The old blue/orange/purple slime-leaf fletching materials are also outstanding. Repeated/unusual tool-part layouts and missing material processing, fluids, ore generation, and worldgen remain. Blazewood uses TCon 3's native `autosmelt` modifier alongside its native `spectral` trait. The Longbow, Feather/Leaves fletching, and standard arrow-shaft adapters are source-mapped but have not been tested in a running Forge game.
 
 **Build status:** GitHub Actions run [52717985986](https://github.com/pashalle/tinkport/actions/runs/52717985986) fails during `compileJava` with the same 18 pre-existing Java API/type errors in other TinkPort classes. The newly added Slimey classes, blue slime entity registration, renderer registration, and death-event adapter produced no additional compiler diagnostics in that run. Resource loading and in-game behavior remain unverified.
 
@@ -448,7 +448,7 @@ TinkPort restores the currently available equivalents:
 - **Feather:** legacy accuracy 1.0; durability multiplier 1.0.
 - **Leaves** (the TCon 3 equivalent of legacy Leaf): legacy accuracy 0.5; durability multiplier 1.5.
 
-TCon 3's `ToolStats.ACCURACY` controls launcher inaccuracy differently, so the port does not force that stat to the legacy fletching value. Instead, `LegacyFletchingModifier` applies the additional speed-dependent spread in the projectile-shot hook, using the actual launch speed and active launcher inaccuracy. It adds independent Gaussian spread with the variance needed to match the legacy combined spread variance. Durability uses the legacy material multiplier. The Leaves overlay explicitly retains TCon 3's native Cheap trait.
+TCon 3's `ToolStats.ACCURACY` controls launcher inaccuracy differently, so the port does not force that stat to the legacy fletching value. Instead, `LegacyFletchingModifier` applies the additional speed-dependent spread in the projectile-shot hook, using the actual launch speed and active launcher inaccuracy. It adds independent Gaussian spread with the variance needed to match the legacy combined spread variance. For complete legacy arrow head/shaft/fletching combinations, the shared arrow-capacity adapter incorporates the fletching multiplier in the original durability formula, avoiding a second multiplier application. Mixed combinations retain the standalone fletching durability modifier. The Leaves overlay explicitly retains TCon 3's native Cheap trait.
 
 The legacy blue, orange, and purple slime-leaf fletching materials remain absent and still need their material definitions, source items/world content, and matching fletching values. The distribution and durability rounding are not yet verified in a running Forge game.
 
@@ -461,3 +461,31 @@ TinkPort registers `legacy_bow_stats` as a material-limb trait for all 27 legacy
 The adapter translates the source calculations into TCon 3's four-part Longbow: it normalizes draw speed for TCon 3's 20-tick draw base, converts legacy range against TCon 3's 3× arrow launch factor, derives TCon 3 accuracy from the old 1.2 inaccuracy, and applies the legacy base-plus-bonus projectile damage and 1.25 multiplier. For durability it removes the target Longbow's two limb contributions, grip percentage, fixed 120 base, and both of TCon 3's 1.5 multipliers before applying the legacy average-head-plus-large-plate formula and 1.4 multiplier.
 
 This maps the legacy Longbow path only. TCon 2's Shortbow has no direct TCon 3 counterpart, and TCon 3's three-part Crossbow remains on its native stat path. Mixed/third-party part combinations, exact launch spread, resource loading, and all in-game results still require runtime verification.
+
+
+## Legacy arrow shaft stats: quiver capacity
+
+The 1.12 `ArrowShaftMaterialStats` stores a durability multiplier and bonus ammo. For the standard TCon 2 Arrow, `ProjectileCore` uses ten durability per arrow. The source calculation runs in this order:
+
+1. Start with the head's durability (one head on the old Arrow).
+2. Multiply by the fletching durability modifier and round.
+3. Multiply by the shaft modifier and round.
+4. Add `bonusAmmo × 10`, then clamp the result to at least one durability.
+5. Convert to ammunition capacity with integer division by 10.
+
+TinkPort restores the shaft values and target material mappings:
+
+| TCon 2 shaft | TCon 3 material | Durability multiplier | Bonus ammo |
+|---|---|---:|---:|
+| Wood | `tconstruct:wood` | 1.00 | 0 |
+| Bone | `tconstruct:bone` | 0.90 | 5 |
+| Blaze | `tconstruct:blaze` | 0.80 | 3 |
+| Reed | `tconstruct:bamboo` | 1.50 | 20 |
+| Ice | `tconstruct:ice` | 0.95 | 0 |
+| End Rod | `tconstruct:end_rod` | 0.70 | 1 |
+
+The missing TCon 3 `arrow_shaft` stat was added to Ice. Each shaft's explicit `arrow_shaft` trait list carries forward the corresponding TCon 3 ammo traits while adding its legacy behavior and the capacity modifier. In particular, Wood retains Economical plus legacy Ecological; Bone retains Spike and legacy Splitting while restoring Fractured; Blaze retains Fiery and legacy Hovering; Bamboo retains Woodwind and legacy Breakable; Ice retains modern and legacy Freezing; End Rod retains Hover and legacy Endspeed.
+
+TCon 3 stores arrows as individual modifiable projectile items rather than TCon 2's durability-backed quiver. The `legacy_bow_stats` hook intercepts arrow ammunition only on the mapped four-part legacy Longbow. It stores shots-used on the inventory arrow stack, decrements the stack only when one quiver's computed capacity is exhausted, and clears the counter on the projectile copy before it can be recovered as a fresh arrow. This does not retrofit TCon 3's three-part Crossbow or the missing TCon 2 Shortbow.
+
+For complete legacy arrow combinations, the shaft adapter computes the old head → fletching → shaft → bonus-ammo order and writes the resulting capacity into the ammo tool's durability stat. Feather and Leaves fletching values are supported; the three legacy slime-leaf fletching materials remain outstanding. The minimum-one target durability stat means an old material combination that calculated zero ammunition is clamped to one shot. Item-stack, projectile recovery, multishot, and runtime behavior still need in-game verification.
