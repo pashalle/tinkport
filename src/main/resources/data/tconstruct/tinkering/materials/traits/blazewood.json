@@ -51,6 +51,20 @@
         "level": 1,
         "name": "tinkport:legacy_bow_stats"
       }
+    ],
+    "tconstruct:arrow_head": [
+      {
+        "level": 1,
+        "name": "tconstruct:spectral"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:autosmelt"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_arrow_head"
+      }
     ]
   }
 }
