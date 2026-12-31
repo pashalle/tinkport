@@ -29,6 +29,16 @@
         "level": 1,
         "name": "tinkport:legacy_bow_stats"
       }
+    ],
+    "tconstruct:arrow_head": [
+      {
+        "level": 1,
+        "name": "tconstruct:drawback"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_arrow_head"
+      }
     ]
   },
   "default": [
