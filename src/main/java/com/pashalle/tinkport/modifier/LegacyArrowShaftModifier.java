@@ -51,7 +51,10 @@ public final class LegacyArrowShaftModifier extends Modifier
     /** Legacy fletching durability multipliers; accuracy is handled by LegacyFletchingModifier. */
     private static final Map<String, Float> FLETCHING_DURABILITY = Map.of(
             "tconstruct:feather", 1.0f,
-            "tconstruct:leaves", 1.5f
+            "tconstruct:leaves", 1.5f,
+            "tconstruct:skyslime", 1.25f,
+            "tconstruct:ichor", 1.25f,
+            "tconstruct:enderslime", 1.25f
     );
 
     private static final int LEGACY_DURABILITY_PER_ARROW = 10;

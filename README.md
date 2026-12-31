@@ -49,7 +49,7 @@ See [PORTING_MAP.md](PORTING_MAP.md) for the initial source-to-target map and [L
 
 **Legacy Freezing:** restores the TCon 2 Ice trait's 30-tick Slowness progression on player melee, monster melee, and projectile hits. Each application advances an existing Slowness amplifier up to Slowness V. The ranged path uses the TCon 3 projectile-hit hook; runtime parity remains pending.
 
-**Legacy fletching stats:** restores Feather and Leaves durability multipliers and the TCon 2 speed-dependent projectile spread. The spread is applied in the projectile-shot hook rather than mapped onto TCon 3's differently defined accuracy stat. Legacy slime-leaf fletching materials remain outstanding.
+**Legacy fletching stats:** restores Feather and Leaves durability multipliers and the TCon 2 speed-dependent projectile spread. The spread is applied in the projectile-shot hook rather than mapped onto TCon 3's differently defined accuracy stat. Blue/orange/purple slime-leaf fletching stats are restored through TCon 3's Sky Slime, Ichor, and Ender Slime materials, respectively (legacy accuracy 0.8 and durability multiplier 1.25). Their native material traits are retained; the original leaf blocks and acquisition content remain outstanding.
 
 **Legacy Arrow material stats:** restores all 27 legacy head attack values plus the Arrow's fixed 2 damage, and restores the ten-durability-per-shot quiver calculation for Wood, Bone, Blaze, Reed (Bamboo), Ice, and End Rod shafts. Head durability, Feather/Leaves durability, shaft multiplier, and bonus ammo are combined in the original order. The legacy Longbow keeps a per-stack shot counter and consumes an arrow item only when its capacity is exhausted; recovered projectiles are reset to fresh arrows. Runtime verification is pending.
 

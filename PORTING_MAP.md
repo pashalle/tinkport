@@ -117,7 +117,7 @@ TCon 3 still defines several 1.12 materials but no longer gives them melee tool-
 
 Harvest tiers are translated from the old levels to equivalent modern tiers. TCon 3 applies the handle percentage to all accumulated stat additions, then `StatsNBT.getInt` truncates the float result. TinkPort therefore encodes the old flat handle bonus divided by its multiplier, adds the raw extra-part amount to the binding trait, and includes a small positive precision margin; Magma also needs the old half-point rounding correction. Final integer durability matches the 1.12 result for standard parts: 106 / 168 / 438 / 945 / 1224 / 500. Non-standard part layouts remain to be checked.
 
-**Remaining gaps:** TCon 2's Shortbow has no direct TCon 3 counterpart; TCon 3's three-part Crossbow remains native rather than being treated as the Shortbow. The old blue/orange/purple slime-leaf fletching materials and remaining ore/fluid/worldgen pipelines are outstanding. Longbow material stats, all 27 legacy Arrow head damage values, Feather/Leaves fletching spread/durability, and the six standard arrow-shaft capacity mappings now have source-level adapters. These resources have not been runtime-tested; current CI still fails on the pre-existing Java compilation errors listed in LEGACY_FEATURE_AUDIT.md.
+**Remaining gaps:** TCon 2's Shortbow has no direct TCon 3 counterpart; TCon 3's three-part Crossbow remains native rather than being treated as the Shortbow. The blue/orange/purple slime-leaf fletching stats are mapped to TCon 3's Sky Slime, Ichor, and Ender Slime materials; the original leaf-block/drop content and remaining ore/fluid/worldgen pipelines are outstanding. Longbow material stats, all 27 legacy Arrow head damage values, Feather/Leaves fletching spread/durability, and the six standard arrow-shaft capacity mappings now have source-level adapters. These resources have not been runtime-tested; current CI still fails on the pre-existing Java compilation errors listed in LEGACY_FEATURE_AUDIT.md.
 
 ## Ninth concrete feature: Green and Blue Slimey
 
@@ -126,6 +126,20 @@ The legacy Green and Blue Slimey traits each have a 0.33% chance to spawn a size
 The modifiers are assigned to Earthslime and Skyslime respectively. Their traits are repeated in the handle and binding per-stat lists because TCon 3 stat-specific lists replace the material default list. Block-break spawning uses `BlockBreakModifierHook`; kill spawning uses `LivingDeathEvent` after death, so the roll is not made before damage is applied. Projectile kill attribution and mixed main/offhand cases remain runtime verification items.
 
 The blue entity has a client `SlimeRenderer` registration and its loot table is supplied by TinkPort. The code and datapack resources are committed but not yet runtime-tested.
+## Tenth concrete feature: legacy slime-leaf fletching
+
+The 1.12 source registers Blue, Orange, and Purple slime-leaf fletching with the same `FletchingMaterialStats(0.8f, 1.25f)`. TinkPort maps those colours to TCon 3's existing fletching-capable materials:
+
+| 1.12 fletching material | TCon 3 material | Legacy accuracy | Durability multiplier |
+|---|---|---:|---:|
+| Blue slime leaf | `tconstruct:skyslime` | 0.8 | 1.25 |
+| Orange slime leaf | `tconstruct:ichor` | 0.8 | 1.25 |
+| Purple slime leaf | `tconstruct:enderslime` | 0.8 | 1.25 |
+
+One shared `LegacyFletchingModifier` restores the legacy speed-dependent spread and durability multiplier. The Arrow capacity adapter recognizes all three modern material IDs and folds the 1.25 multiplier into the original head → fletching → shaft → bonus-ammo calculation exactly once. The material trait overlays retain the target version's native ammo and slime traits while adding the legacy behavior.
+
+This restores the fletching statistics using materials that already support TCon 3's fletching part; it does not recreate the old blue/orange/purple slime-leaf blocks, their drops, or their world content. Build verification is still blocked by the existing unrelated Java/API errors, and runtime behavior is pending.
+
 ## Source areas to audit
 
 | TCon 2 source area | Porting work |

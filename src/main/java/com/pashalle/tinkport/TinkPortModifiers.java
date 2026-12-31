@@ -135,6 +135,9 @@ public final class TinkPortModifiers {
     public static final StaticModifier<LegacyFletchingModifier> LEGACY_FLETCHING_LEAVES =
             MODIFIERS.register("legacy_fletching_leaves",
                     () -> new LegacyFletchingModifier(0.5f, 1.5f));
+    public static final StaticModifier<LegacyFletchingModifier> LEGACY_FLETCHING_SLIMELEAF =
+            MODIFIERS.register("legacy_fletching_slimeleaf",
+                    () -> new LegacyFletchingModifier(0.8f, 1.25f));
     public static final StaticModifier<LegacyBreakableModifier> LEGACY_BREAKABLE =
             MODIFIERS.register("legacy_breakable", LegacyBreakableModifier::new);
 
