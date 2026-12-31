@@ -134,6 +134,29 @@ public final class LegacyBowStatsModifier extends Modifier implements ToolStatsM
                 && LEGACY_BOWSTRINGS.contains(tool.getMaterials().get(2).getId().toString());
     }
 
+    /** Context overload used while TCon 3 is constructing tool stats. */
+    private static boolean isLegacyLongbow(IToolContext tool) {
+        if (!(tool.getItem() instanceof ModifiableLauncherItem) || tool.getMaterials().size() != 4) {
+            return false;
+        }
+        return LEGACY_STATS.containsKey(tool.getMaterials().get(0).getId().toString())
+                && LEGACY_STATS.containsKey(tool.getMaterials().get(1).getId().toString())
+                && LEGACY_STATS.containsKey(tool.getMaterials().get(2).getId().toString())
+                && LEGACY_BOWSTRINGS.contains(tool.getMaterials().get(3).getId().toString());
+    }
+
+    /** Context overload used while TCon 3 is constructing the Shortbow's stats. */
+    private static boolean isLegacyShortbow(IToolContext tool) {
+        if (!(tool.getItem() instanceof ModifiableBowItem bow)
+                || !SHORTBOW_ID.equals(bow.getToolDefinition().getId())
+                || tool.getMaterials().size() != 3) {
+            return false;
+        }
+        return LEGACY_STATS.containsKey(tool.getMaterials().get(0).getId().toString())
+                && LEGACY_STATS.containsKey(tool.getMaterials().get(1).getId().toString())
+                && LEGACY_BOWSTRINGS.contains(tool.getMaterials().get(2).getId().toString());
+    }
+
     static boolean isLegacyBow(IToolStackView tool) {
         return isLegacyLongbow(tool) || isLegacyShortbow(tool);
     }
