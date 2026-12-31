@@ -61,6 +61,16 @@
         "level": 1,
         "name": "tinkport:legacy_bow_stats"
       }
+    ],
+    "tconstruct:arrow_head": [
+      {
+        "level": 1,
+        "name": "tinkport:legacy_holy"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_arrow_head"
+      }
     ]
   }
 }
