@@ -73,6 +73,24 @@
         "level": 1,
         "name": "tinkport:legacy_knightslime_extra_durability"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:overwield"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:overslime"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_unnatural"
+      },
+      {
+        "level": 1,
+        "name": "tinkport:legacy_bow_stats"
+      }
     ]
   }
 }
